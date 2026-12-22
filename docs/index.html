@@ -32,7 +32,7 @@
         var(--bg);
       color: var(--ink);
       min-height: 100vh;
-      padding-bottom: 132px;
+      padding-bottom: 136px;
       overflow-x: hidden;
     }
 
@@ -47,16 +47,11 @@
       padding: 9px 14px;
       display: flex; align-items: center; justify-content: space-between;
     }
-
-    .brand-logo-img {
-      height: 36px; width: auto; max-width: 150px; object-fit: contain; display: block;
-    }
-
+    .brand-logo-img { height: 34px; width: auto; max-width: 150px; object-fit: contain; display: block; }
     .header-pill {
       background: linear-gradient(135deg, #0284c7, #2563eb);
       color: #fff; text-decoration: none; padding: 7px 13px; border-radius: 999px;
       font-size: 11.5px; font-weight: 700;
-      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.25);
     }
 
     .container { max-width: 500px; margin: 0 auto; padding: 14px; }
@@ -68,48 +63,43 @@
     }
 
     /* Balls */
-    .ball-strip { display: flex; gap: 7px; }
     .ball {
-      width: 30px; height: 30px; border-radius: 50%; color: #fff;
-      font-weight: 800; font-size: 12.5px; display: flex; align-items: center; justify-content: center;
+      width: 40px; height: 40px; border-radius: 50%; color: #fff;
+      font-weight: 800; font-size: 15px; display: flex; align-items: center; justify-content: center;
       box-shadow: inset 0 -2px 5px rgba(0,0,0,0.28), 0 4px 10px rgba(15,23,42,0.14);
       flex-shrink: 0;
     }
-    .ball-lg { width: 40px; height: 40px; font-size: 15px; }
     .b1 { background: radial-gradient(circle at 30% 25%, #ff9999, #ef4444); }
     .b2 { background: radial-gradient(circle at 30% 25%, #6ee7b7, #10b981); }
     .b3 { background: radial-gradient(circle at 30% 25%, #c4b5fd, #8b5cf6); }
     .b4 { background: radial-gradient(circle at 30% 25%, #fde047, #f59e0b); }
     .b5 { background: radial-gradient(circle at 30% 25%, #7dd3fc, #0284c7); }
 
-    /* Notice Card */
-    .notice {
-      background: linear-gradient(135deg, #eff6ff, #f0fdf4);
-      border: 1.5px solid #93c5fd; border-radius: 20px;
-      padding: 15px; margin-bottom: 12px;
-      box-shadow: 0 8px 22px rgba(2, 132, 199, 0.08);
-    }
-    .notice-top {
-      display: flex; align-items: center; gap: 8px;
-      font-size: 13.5px; font-weight: 800; color: #0369a1; margin-bottom: 7px;
-    }
-    .notice ul { padding-left: 18px; font-size: 12.5px; color: #1e293b; line-height: 1.65; }
-
-    /* Cards */
+    /* Cards & Home Details */
     .card {
       background: var(--card); border: 1px solid var(--line); border-radius: 22px;
       padding: 15px; margin-bottom: 12px; box-shadow: 0 10px 26px rgba(15, 23, 42, 0.05);
     }
-    .card-title { font-size: 15px; font-weight: 800; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; }
+    .card-title { font-size: 15.5px; font-weight: 800; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; }
 
-    .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+    .detail-box {
+      background: #f8fafc; border: 1px solid var(--line); border-radius: 16px;
+      padding: 13px; margin-bottom: 10px;
+    }
+    .detail-box:last-child { margin-bottom: 0; }
+    .detail-head {
+      font-size: 13.5px; font-weight: 800; color: #0369a1;
+      margin-bottom: 5px; display: flex; align-items: center; gap: 7px;
+    }
+    .detail-box p { font-size: 13px; color: #1e293b; line-height: 1.62; }
+
+    .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .btn-glow {
       background: linear-gradient(135deg, #0284c7, #06b6d4, #10b981);
       background-size: 200% 200%; animation: shine 3.5s ease infinite;
       color: #fff; border: none; border-radius: 13px; padding: 11px 14px;
       font-size: 13px; font-weight: 800; cursor: pointer; text-decoration: none;
       display: inline-flex; align-items: center; justify-content: center; gap: 7px;
-      box-shadow: 0 8px 20px rgba(2, 132, 199, 0.25);
     }
     @keyframes shine {
       0%, 100% { background-position: 0% 50%; }
@@ -153,11 +143,10 @@
       background: linear-gradient(135deg, #f97316, #ef4444); color: #fff; text-decoration: none;
       padding: 7px 13px; border-radius: 10px; font-size: 12px; font-weight: 800; text-align: center;
       animation: strongPop 1.15s ease-in-out infinite;
-      box-shadow: 0 6px 18px rgba(239, 68, 68, 0.42);
     }
     @keyframes strongPop {
       0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.14); }
+      50% { transform: scale(1.13); }
     }
 
     /* Deposit */
@@ -176,7 +165,6 @@
     .badge { position: absolute; top: 5px; right: 6px; font-size: 9px; padding: 2px 6px; border-radius: 6px; }
     .badge.on { background: #d1fae5; color: #065f46; }
     .badge.off { background: #fee2e2; color: #991b1b; }
-
     .mode-box {
       background: #fffbeb; border: 1px solid #fde68a; border-radius: 14px;
       padding: 11px 12px; margin-bottom: 11px; font-size: 12px; color: #78350f; line-height: 1.55;
@@ -191,7 +179,6 @@
       width: 100%; background: #fff; border: 1px solid var(--line); border-radius: 12px;
       padding: 11px 12px; font-size: 13.5px; outline: none;
     }
-    .fc:focus { border-color: var(--blue); }
     .upload {
       display: block; border: 1.5px dashed #7dd3fc; background: #f8fafc;
       border-radius: 13px; padding: 13px; text-align: center; cursor: pointer; font-size: 12px; color: var(--muted);
@@ -203,39 +190,55 @@
       width: 100%; margin-bottom: 10px; padding: 15px; border-radius: 16px;
       text-decoration: none; color: #fff; font-size: 14.5px; font-weight: 800;
       display: flex; align-items: center; justify-content: space-between;
-      box-shadow: 0 8px 20px rgba(2, 132, 199, 0.22);
     }
     .sup-bot { background: linear-gradient(135deg, #0ea5e9, #10b981); }
     .sup-adm1 { background: linear-gradient(135deg, #2563eb, #0284c7); }
     .sup-adm2 { background: linear-gradient(135deg, #7c3aed, #ec4899); }
+    .sup-chan { background: linear-gradient(135deg, #0f172a, #0284c7); }
     .sup-note { font-size: 12px; color: var(--muted); margin: -4px 0 12px; padding-left: 4px; }
 
-    /* Stats */
+    /* Stats Smart Cards */
     .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
     .stat-card {
       background: linear-gradient(160deg, #ffffff, #f1f5f9);
-      border: 1px solid var(--line); border-radius: 18px; padding: 14px 10px; text-align: center;
+      border: 1px solid var(--line); border-radius: 18px; padding: 13px 10px; text-align: center;
     }
-    .stat-card h3 { font-size: 21px; font-weight: 800; color: var(--blue); }
+    .stat-card h3 { font-size: 20px; font-weight: 800; color: var(--blue); }
     .stat-card p { font-size: 11.5px; color: var(--muted); font-weight: 700; margin-top: 2px; }
 
-    .feed-card {
-      background: #f8fafc; border: 1px solid var(--line); border-radius: 16px;
-      padding: 11px 12px; margin-bottom: 8px; transition: all 0.25s ease;
+    .spotlight-card {
+      background: linear-gradient(135deg, #eff6ff, #ecfdf5);
+      border: 1.5px solid #34d399; border-radius: 20px;
+      padding: 16px; margin-bottom: 12px;
+      box-shadow: 0 10px 24px rgba(16, 185, 129, 0.14);
+      animation: cardSlide 0.35s ease;
     }
-    .feed-card.pulse { background: #ecfdf5; border-color: #34d399; }
-    .bar-wrap { width: 100%; height: 6px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin-top: 6px; }
-    .bar-fill { height: 100%; background: linear-gradient(90deg, #10b981, #0284c7); border-radius: 999px; }
+    @keyframes cardSlide {
+      from { opacity: 0; transform: translateX(14px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    .spot-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .spot-tag { background: #059669; color: #fff; font-size: 10.5px; font-weight: 800; padding: 3px 9px; border-radius: 999px; }
+    .spot-phone { font-size: 16px; font-weight: 800; color: var(--ink); }
+    .spot-meta { display: flex; flex-wrap: wrap; gap: 7px; font-size: 12px; font-weight: 700; }
+    .chip { background: #fff; border: 1px solid var(--line); padding: 5px 10px; border-radius: 10px; color: #0f172a; }
 
-    /* Floating Support */
+    .mini-card {
+      background: #f8fafc; border: 1px solid var(--line); border-radius: 14px;
+      padding: 10px 12px; margin-bottom: 8px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      font-size: 12px; font-weight: 700;
+    }
+
+    /* Floating Support (Corner safe) */
     .float-support {
-      position: fixed; right: 14px; bottom: 76px; z-index: 95;
-      width: 48px; height: 48px; border-radius: 50%;
+      position: fixed; right: 12px; bottom: 72px; z-index: 95;
+      width: 44px; height: 44px; border-radius: 50%;
       background: linear-gradient(135deg, #0ea5e9, #10b981);
       color: #fff; text-decoration: none;
       display: flex; align-items: center; justify-content: center;
-      font-size: 19px; box-shadow: 0 10px 24px rgba(2, 132, 199, 0.36);
-      border: 2.5px solid #fff;
+      font-size: 18px; box-shadow: 0 8px 20px rgba(2, 132, 199, 0.35);
+      border: 2px solid #fff;
     }
 
     /* Bottom Nav */
@@ -296,21 +299,32 @@
 
   <main class="container">
 
-    <!-- HOME -->
+    <!-- HOME (Full Details) -->
     <section id="page-home" class="page active">
-      <div class="notice">
-        <div class="notice-top"><i class="fa-solid fa-shield-halved"></i> গুরুত্বপূর্ণ নোটিশ ও নিয়মাবলি</div>
-        <ul>
-          <li><strong>অ্যাক্টিভ:</strong> প্যানেল ১–৫ চালু আছে (রেট ৳২০–৳২০০)।</li>
-          <li><strong>বন্ধ সার্ভার:</strong> Aviator, Crash, WinBox ও Binary আপাতত মেইনটেনেন্সে আছে।</li>
-          <li><strong>ডিপোজিট:</strong> সঠিক শেষ ৪ সংখ্যা, TrxID ও স্ক্রিনশট ছাড়া কী দেওয়া হয় না।</li>
-          <li><strong>ভবিষ্যৎ আপডেট:</strong> নতুন প্যানেল আসলে এখানে ও চ্যানেলে জানানো হবে।</li>
-        </ul>
-      </div>
-
       <div class="card">
-        <div class="card-title"><span>দ্রুত অ্যাক্সেস</span></div>
-        <div class="hero-grid" style="margin-top:0;">
+        <div class="card-title"><span>PulseRent — সম্পূর্ণ গাইড ও নোটিশ</span></div>
+
+        <div class="detail-box">
+          <div class="detail-head"><i class="fa-solid fa-circle-check"></i> কী চালু আছে</div>
+          <p>বর্তমানে <strong>১ থেকে ৫ নম্বর প্যানেল</strong> (ST-TEAM-X1 থেকে X5) সম্পূর্ণ চালু আছে। প্যাকেজ রেট <strong>৳২০ থেকে ৳২০০</strong> এর মধ্যে এবং সময় <strong>৪০ থেকে ২৪০ মিনিট</strong>।</p>
+        </div>
+
+        <div class="detail-box">
+          <div class="detail-head"><i class="fa-solid fa-circle-xmark"></i> কী বন্ধ আছে</div>
+          <p><strong>Aviator, Crash, WinBox ও Binary</strong> সার্ভার আপাতত মেইনটেনেন্সে বন্ধ আছে। নতুন আপডেট আসলে অফিসিয়াল চ্যানেলে জানানো হবে।</p>
+        </div>
+
+        <div class="detail-box">
+          <div class="detail-head"><i class="fa-solid fa-money-bill-transfer"></i> পেমেন্ট নিয়ম</div>
+          <p><strong>Nagad</strong> ও <strong>Rocket</strong> চালু আছে—উভয় মাধ্যমেই <strong>Send Money</strong> অথবা <strong>Cash Out</strong> করতে পারবেন। bKash ও Binance আপাতত বন্ধ। পেমেন্টের পর নাম্বারের শেষ ৪ সংখ্যা, Transaction ID ও স্ক্রিনশট জমা দিতে হবে।</p>
+        </div>
+
+        <div class="detail-box">
+          <div class="detail-head"><i class="fa-solid fa-headset"></i> সমস্যা হলে কী করবেন</div>
+          <p>সাধারণ প্রশ্ন বা স্ট্যাটাসের জন্য <strong>Live Support Bot</strong> ব্যবহার করুন। পেমেন্ট ভেরিফিকেশন বা কী/অ্যাক্সেস সমস্যায় <strong>Admin 1</strong> বা <strong>Admin 2</strong>-এ যোগাযোগ করুন।</p>
+        </div>
+
+        <div class="hero-grid" style="margin-top:12px;">
           <button class="btn-glow" onclick="go('panels')"><i class="fa-solid fa-layer-group"></i> প্যানেলসমূহ</button>
           <button class="btn-warm" onclick="go('deposit')"><i class="fa-solid fa-wallet"></i> ডিপোজিট</button>
         </div>
@@ -402,10 +416,11 @@
       </div>
     </section>
 
-    <!-- SUPPORT -->
+    <!-- SUPPORT (4 Buttons) -->
     <section id="page-support" class="page">
       <div class="card">
         <div class="card-title"><span>সাপোর্ট সেন্টার</span></div>
+
         <a href="https://t.me/PulseRentSupport_bot" target="_blank" class="sup-btn sup-bot">
           <span><i class="fa-solid fa-robot"></i> Live Support Bot</span>
           <i class="fa-solid fa-chevron-right"></i>
@@ -421,23 +436,32 @@
           <i class="fa-solid fa-chevron-right"></i>
         </a>
         <div class="sup-note">জরুরি প্রয়োজন বা কী/অ্যাক্সেস সমস্যায় অ্যাডমিনে যোগাযোগ করুন।</div>
+
+        <a href="https://t.me/PulseRentOfficial" target="_blank" class="sup-btn sup-chan">
+          <span><i class="fa-brands fa-telegram"></i> Official Channel</span>
+          <i class="fa-solid fa-chevron-right"></i>
+        </a>
+        <div class="sup-note">নতুন প্যানেল ও আপডেট পেতে অফিসিয়াল চ্যানেলে যুক্ত থাকুন।</div>
       </div>
     </section>
 
-    <!-- STATS (100 Random Entries Rotating) -->
+    <!-- STATS (Smart Cards Rotating) -->
     <section id="page-stats" class="page">
       <div class="card">
         <div class="card-title">
           <span>লাইভ অ্যাক্টিভিটি (100 Feed)</span>
-          <button class="btn-rent" onclick="rotateFeed()">Next Batch</button>
+          <button class="btn-rent" onclick="nextCard()">Next</button>
         </div>
+
         <div class="stat-grid">
           <div class="stat-card"><h3>1,480+</h3><p>Active Buyers</p></div>
           <div class="stat-card"><h3>100</h3><p>Feed Pool</p></div>
           <div class="stat-card"><h3>99.4%</h3><p>Accuracy Rate</p></div>
           <div class="stat-card"><h3>24/7</h3><p>Instant Reply</p></div>
         </div>
-        <div id="statsFeed"></div>
+
+        <div id="spotlightCard"></div>
+        <div id="recentCards"></div>
       </div>
     </section>
 
@@ -463,9 +487,8 @@
       { num: 5, cls: "b5", name: "ST-TEAM-X5", mins: "240 Min", price: 200, url: "https://stteam88.github.io/ST-TEAM-X5/" }
     ];
 
-    // Generate 100 shuffled entries
     const prefixes = ["017", "018", "019", "016", "013", "014"];
-    const methods = ["Nagad (Send Money / Cash Out)", "Rocket (Send Money / Cash Out)"];
+    const methods = ["Nagad • Send Money / Cash Out", "Rocket • Send Money / Cash Out"];
     const feed100 = Array.from({ length: 100 }, (_, idx) => {
       const p = panels[(idx * 7 + Math.floor(Math.random() * 5)) % panels.length];
       const pre = prefixes[Math.floor(Math.random() * prefixes.length)];
@@ -473,12 +496,11 @@
       return {
         phone: `${pre}****${last3}`,
         p,
-        method: methods[Math.floor(Math.random() * methods.length)],
-        bar: Math.floor(72 + Math.random() * 27)
+        method: methods[Math.floor(Math.random() * methods.length)]
       };
     }).sort(() => Math.random() - 0.5);
 
-    let feedOffset = 0;
+    let feedIdx = 0;
     let curPay = "Nagad";
     let curPanel = panels[0];
     let channelClicked = false;
@@ -487,7 +509,7 @@
       const html = panels.map(p => `
         <div class="panel-item">
           <div class="panel-left">
-            <span class="ball ball-lg ${p.cls}">${p.num}</span>
+            <span class="ball ${p.cls}">${p.num}</span>
             <div class="panel-meta">
               <h4>${p.name}</h4>
               <div class="panel-rate">${p.mins} • ৳${p.price}</div>
@@ -504,20 +526,30 @@
     }
 
     function renderStats() {
-      const slice = [];
-      for (let i = 0; i < 6; i++) slice.push(feed100[(feedOffset + i) % feed100.length]);
-      document.getElementById("statsFeed").innerHTML = slice.map((b, i) => `
-        <div class="feed-card ${i === 0 ? 'pulse' : ''}">
-          <div style="display:flex;justify-content:space-between;gap:8px;font-size:12px;font-weight:800;">
-            <span>${b.phone} • ${b.p.name}</span>
-            <span style="color:#059669;white-space:nowrap;">${b.method} • ৳${b.p.price}</span>
+      const cur = feed100[feedIdx % feed100.length];
+      document.getElementById("spotlightCard").innerHTML = `
+        <div class="spotlight-card" key="${feedIdx}">
+          <div class="spot-top">
+            <span class="spot-tag">LIVE ORDER #${(feedIdx % 100) + 1}</span>
+            <strong style="color:#059669;font-size:15px;">৳${cur.p.price}</strong>
           </div>
-          <div class="bar-wrap"><div class="bar-fill" style="width:${b.bar}%"></div></div>
+          <div class="spot-phone">${cur.phone}</div>
+          <div class="spot-meta" style="margin-top:8px;">
+            <span class="chip">${cur.p.name} (${cur.p.mins})</span>
+            <span class="chip">${cur.method}</span>
+          </div>
+        </div>`;
+
+      const next3 = [1, 2, 3].map(k => feed100[(feedIdx + k) % feed100.length]);
+      document.getElementById("recentCards").innerHTML = next3.map(b => `
+        <div class="mini-card">
+          <span>${b.phone} • ${b.p.name}</span>
+          <span style="color:#0369a1;">${b.method.split(" • ")[0]} • ৳${b.p.price}</span>
         </div>`).join("");
     }
 
-    function rotateFeed() {
-      feedOffset = (feedOffset + 6) % feed100.length;
+    function nextCard() {
+      feedIdx = (feedIdx + 1) % feed100.length;
       renderStats();
     }
 
@@ -623,7 +655,7 @@
     }
 
     renderPanels();
-    setInterval(rotateFeed, 4500);
+    setInterval(nextCard, 3000);
   </script>
 </body>
 </html>
