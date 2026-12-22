@@ -8,16 +8,17 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <style>
     :root {
-      --bg: #070a0f;
-      --surface: #0e141d;
-      --surface-2: #141c28;
-      --cyan: #00f0ff;
-      --gold: #f5b942;
-      --emerald: #00e68a;
-      --crimson: #ff3b5c;
-      --text: #f1f5f9;
-      --muted: #8b9bb4;
-      --line: rgba(0, 240, 255, 0.14);
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --soft: #eef3f9;
+      --ink: #0f172a;
+      --muted: #5b687c;
+      --blue: #0284c7;
+      --cyan: #06b6d4;
+      --emerald: #059669;
+      --amber: #d97706;
+      --crimson: #dc2626;
+      --line: #dbe4ef;
     }
 
     * {
@@ -29,11 +30,8 @@
     }
 
     body {
-      background:
-        radial-gradient(circle at 15% 0%, rgba(0, 240, 255, 0.12), transparent 40%),
-        radial-gradient(circle at 85% 90%, rgba(245, 185, 66, 0.09), transparent 40%),
-        var(--bg);
-      color: var(--text);
+      background: var(--bg);
+      color: var(--ink);
       min-height: 100vh;
       padding-bottom: 92px;
       overflow-x: hidden;
@@ -43,261 +41,207 @@
 
     /* Header */
     .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 60;
-      background: rgba(7, 10, 15, 0.88);
-      backdrop-filter: blur(16px);
+      position: sticky; top: 0; z-index: 60;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--line);
       padding: 12px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+      display: flex; align-items: center; justify-content: space-between;
     }
 
     .logo-wrap { display: flex; align-items: center; gap: 10px; }
-    .logo-wrap h1 {
-      font-size: 17px; font-weight: 800; letter-spacing: 0.6px;
-      background: linear-gradient(90deg, #ffffff, var(--cyan));
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent; line-height: 1.1;
-    }
+    .logo-wrap h1 { font-size: 16.5px; font-weight: 800; color: var(--ink); line-height: 1.1; }
     .logo-wrap small {
       display: flex; align-items: center; gap: 5px;
-      font-size: 11px; color: var(--emerald); font-weight: 600;
+      font-size: 11px; color: var(--emerald); font-weight: 700;
     }
     .logo-wrap small::before {
-      content: ''; width: 6px; height: 6px; border-radius: 50%;
-      background: var(--emerald); box-shadow: 0 0 8px var(--emerald);
+      content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--emerald);
     }
 
-    .vip-pill {
-      background: linear-gradient(135deg, rgba(245, 185, 66, 0.18), rgba(245, 185, 66, 0.05));
-      border: 1px solid rgba(245, 185, 66, 0.45);
-      color: var(--gold); padding: 6px 11px; border-radius: 999px;
-      font-size: 11.5px; font-weight: 700; display: flex; align-items: center; gap: 5px;
+    .bot-pill {
+      background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd;
+      padding: 6px 11px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
+      text-decoration: none; display: inline-flex; align-items: center; gap: 5px;
     }
 
     .container { max-width: 500px; margin: 0 auto; padding: 14px; }
-    .page { display: none; animation: up 0.22s ease; }
+    .page { display: none; animation: up 0.2s ease; }
     .page.active { display: block; }
     @keyframes up {
-      from { opacity: 0; transform: translateY(8px); }
+      from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
     /* Ticker */
-    .live-ticker {
-      background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    .ticker {
+      background: var(--card); border: 1px solid var(--line); border-radius: 12px;
       padding: 8px 12px; margin-bottom: 14px; display: flex; align-items: center; gap: 8px;
-      font-size: 12px; overflow: hidden;
+      font-size: 12px; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
     }
-    .live-badge {
+    .live-chip {
       background: var(--crimson); color: #fff; font-size: 10px; font-weight: 800;
-      padding: 2px 7px; border-radius: 6px; flex-shrink: 0; letter-spacing: 0.5px;
+      padding: 2px 7px; border-radius: 6px; flex-shrink: 0;
     }
-    .ticker-text { color: #cbd5e1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ticker-text { color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     /* Hero */
     .hero {
-      background: linear-gradient(145deg, #111c2b, #0b1018);
-      border: 1px solid rgba(0, 240, 255, 0.25); border-radius: 20px;
-      padding: 18px; margin-bottom: 14px; position: relative; overflow: hidden;
+      background: linear-gradient(135deg, #ffffff, #e0f2fe);
+      border: 1px solid #bae6fd; border-radius: 20px; padding: 18px; margin-bottom: 14px;
     }
-    .hero-tag {
-      display: inline-flex; align-items: center; gap: 6px; font-size: 11px;
-      color: var(--cyan); background: rgba(0, 240, 255, 0.1);
-      padding: 4px 10px; border-radius: 8px; font-weight: 700; margin-bottom: 8px;
-    }
-    .hero h2 { font-size: 19px; font-weight: 800; margin-bottom: 6px; }
+    .hero h2 { font-size: 19px; font-weight: 800; margin-bottom: 6px; color: var(--ink); }
     .hero p { font-size: 13px; color: var(--muted); line-height: 1.55; margin-bottom: 14px; }
-    .hero-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .hero-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
-    .btn-cyan {
-      background: linear-gradient(135deg, var(--cyan), #0099ff); color: #050911;
-      border: none; padding: 11px 14px; border-radius: 12px; font-size: 13px; font-weight: 800;
+    .btn-main {
+      background: linear-gradient(135deg, var(--blue), var(--cyan)); color: #fff;
+      border: none; padding: 11px 14px; border-radius: 12px; font-size: 13px; font-weight: 700;
       cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 7px; text-decoration: none;
     }
-    .btn-ghost {
-      background: rgba(255, 255, 255, 0.05); color: var(--text);
-      border: 1px solid rgba(255, 255, 255, 0.12); padding: 11px 14px; border-radius: 12px;
-      font-size: 13px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 7px; text-decoration: none;
+    .btn-light {
+      background: #fff; color: var(--ink); border: 1px solid var(--line);
+      padding: 11px 14px; border-radius: 12px; font-size: 13px; font-weight: 700;
+      cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 7px; text-decoration: none;
     }
 
-    /* Card */
-    .panel-box {
-      background: var(--surface); border: 1px solid var(--line);
-      border-radius: 20px; padding: 16px; margin-bottom: 14px;
+    /* Card Box */
+    .box {
+      background: var(--card); border: 1px solid var(--line); border-radius: 20px;
+      padding: 16px; margin-bottom: 14px; box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
     }
     .box-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
-    .box-head h3 { font-size: 15.5px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
-    .pill-gold {
-      background: rgba(245, 185, 66, 0.14); color: var(--gold);
-      border: 1px solid rgba(245, 185, 66, 0.35); font-size: 11px; font-weight: 700;
-      padding: 3px 9px; border-radius: 999px;
-    }
+    .box-head h3 { font-size: 15.5px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
 
-    /* Category Tabs */
+    /* Packages Grid */
+    .pkg-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+    .pkg-card {
+      background: var(--soft); border: 1.5px solid var(--line); border-radius: 14px;
+      padding: 12px; cursor: pointer; transition: all 0.15s;
+    }
+    .pkg-card.active { border-color: var(--blue); background: #e0f2fe; }
+    .pkg-time { font-size: 11.5px; font-weight: 700; color: #0369a1; }
+    .pkg-price { font-size: 18px; font-weight: 800; color: var(--ink); margin: 3px 0; }
+    .pkg-note { font-size: 11px; color: var(--muted); }
+
+    /* Tabs */
     .tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 12px; scrollbar-width: none; }
     .tabs::-webkit-scrollbar { display: none; }
     .tab {
-      white-space: nowrap; background: var(--surface-2);
-      border: 1px solid rgba(255, 255, 255, 0.08); color: var(--muted);
-      padding: 8px 13px; border-radius: 11px; font-size: 12px; font-weight: 700; cursor: pointer;
+      white-space: nowrap; background: var(--soft); border: 1px solid var(--line);
+      color: var(--muted); padding: 8px 13px; border-radius: 11px; font-size: 12px; font-weight: 700; cursor: pointer;
     }
-    .tab.active { background: linear-gradient(135deg, var(--cyan), #0088ff); color: #050911; border-color: transparent; }
+    .tab.active { background: var(--blue); color: #fff; border-color: var(--blue); }
 
-    /* Item Row */
-    .row-card {
-      background: var(--surface-2); border: 1px solid rgba(255, 255, 255, 0.07);
-      border-radius: 15px; padding: 13px; display: flex; align-items: center; justify-content: space-between;
+    /* Rows */
+    .row {
+      background: var(--soft); border: 1px solid var(--line); border-radius: 14px;
+      padding: 12px; display: flex; align-items: center; justify-content: space-between;
       gap: 10px; margin-bottom: 10px;
     }
-    .row-card:last-child { margin-bottom: 0; }
-    .row-left { display: flex; align-items: center; gap: 11px; min-width: 0; flex: 1; }
-    .row-ico {
-      width: 42px; height: 42px; border-radius: 12px;
-      background: rgba(0, 240, 255, 0.12); color: var(--cyan);
-      display: flex; align-items: center; justify-content: center; font-size: 17px; flex-shrink: 0;
+    .row:last-child { margin-bottom: 0; }
+    .row-l { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
+    .ico {
+      width: 40px; height: 40px; border-radius: 11px; background: #e0f2fe; color: var(--blue);
+      display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0;
     }
-    .row-meta { min-width: 0; }
-    .row-meta h4 { font-size: 14px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .row-meta p { font-size: 11.5px; color: var(--muted); display: flex; align-items: center; gap: 6px; margin-top: 2px; }
-    .dot-live { width: 7px; height: 7px; border-radius: 50%; background: var(--emerald); display: inline-block; }
-    .btn-open {
-      background: linear-gradient(135deg, var(--cyan), #0088ff); color: #050911;
-      text-decoration: none; font-size: 12px; font-weight: 800; padding: 8px 14px;
-      border-radius: 10px; flex-shrink: 0; display: inline-flex; align-items: center; gap: 5px; border: none; cursor: pointer;
+    .meta h4 { font-size: 14px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .meta p { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+    .btn-sm {
+      background: var(--blue); color: #fff; text-decoration: none; font-size: 12px; font-weight: 700;
+      padding: 8px 13px; border-radius: 10px; border: none; cursor: pointer; flex-shrink: 0;
     }
 
-    /* Support Cards */
-    .sup-card {
-      background: var(--surface-2); border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 16px; padding: 14px; margin-bottom: 12px;
+    /* Payment */
+    .pay-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+    .pay-tile {
+      background: var(--soft); border: 1.5px solid var(--line); border-radius: 13px;
+      padding: 11px; text-align: center; cursor: pointer; position: relative; font-weight: 700; font-size: 13px;
     }
-    .sup-card.featured { border-color: rgba(0, 240, 255, 0.45); background: linear-gradient(145deg, #132133, #111824); }
-    .sup-top { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
-    .sup-avatar {
-      width: 46px; height: 46px; border-radius: 13px;
-      background: linear-gradient(135deg, rgba(0, 240, 255, 0.2), rgba(245, 185, 66, 0.15));
-      border: 1px solid var(--line); display: flex; align-items: center; justify-content: center;
-      font-size: 19px; color: var(--cyan); flex-shrink: 0;
+    .pay-tile.selected { border-color: var(--blue); background: #e0f2fe; color: #0369a1; }
+    .pay-tile.off { opacity: 0.55; }
+    .st { position: absolute; top: 5px; right: 6px; font-size: 9px; padding: 2px 6px; border-radius: 6px; font-weight: 800; }
+    .st.on { background: #d1fae5; color: #065f46; }
+    .st.off { background: #fee2e2; color: #991b1b; }
+
+    .num-box {
+      background: #f0f9ff; border: 1px solid #bae6fd; border-radius: 13px;
+      padding: 12px; display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;
     }
-    .sup-info h4 { font-size: 15px; font-weight: 700; }
-    .sup-info span { font-size: 12.5px; color: var(--cyan); font-weight: 600; word-break: break-all; }
-    .btn-tg-direct {
-      width: 100%; background: #229ED9; color: #fff; text-decoration: none;
-      padding: 11px; border-radius: 11px; font-size: 13.5px; font-weight: 700;
-      display: flex; align-items: center; justify-content: center; gap: 8px;
+    .num-box strong { font-size: 17px; color: var(--ink); }
+
+    .fg { margin-bottom: 11px; }
+    .fg label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 5px; color: var(--ink); }
+    .fc {
+      width: 100%; background: #fff; border: 1px solid var(--line); color: var(--ink);
+      padding: 11px 12px; border-radius: 11px; font-size: 13.5px; outline: none;
     }
-    .btn-tg-direct.live { background: linear-gradient(135deg, var(--emerald), #00a86b); color: #05110b; }
+    .fc:focus { border-color: var(--blue); }
+    .upload {
+      display: block; border: 1.5px dashed #93c5fd; background: #f8fafc;
+      border-radius: 12px; padding: 13px; text-align: center; cursor: pointer; font-size: 12px; color: var(--muted);
+    }
+    .upload input { display: none; }
+
+    /* Support */
+    .sup { background: var(--soft); border: 1px solid var(--line); border-radius: 15px; padding: 13px; margin-bottom: 11px; }
+    .sup-top { display: flex; align-items: center; gap: 11px; margin-bottom: 10px; }
+    .sup-top h4 { font-size: 14.5px; font-weight: 700; }
+    .sup-top span { font-size: 12px; color: var(--blue); font-weight: 600; word-break: break-all; }
+    .btn-tg {
+      width: 100%; background: #0284c7; color: #fff; text-decoration: none;
+      padding: 10px; border-radius: 10px; font-size: 13px; font-weight: 700;
+      display: flex; align-items: center; justify-content: center; gap: 7px;
+    }
 
     /* Offline */
-    .offline-box {
-      text-align: center; padding: 28px 16px; background: var(--surface-2);
-      border: 1px dashed rgba(255, 59, 92, 0.45); border-radius: 16px;
-    }
-    .offline-box i { font-size: 32px; color: var(--gold); margin-bottom: 10px; }
-    .offline-box h4 { font-size: 15.5px; margin-bottom: 6px; }
-    .offline-box p { font-size: 12.5px; color: var(--muted); line-height: 1.55; }
-
-    /* Deposit */
-    .pay-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
-    .pay-tile {
-      background: var(--surface-2); border: 1.5px solid rgba(255, 255, 255, 0.08);
-      border-radius: 14px; padding: 12px; text-align: center; cursor: pointer; position: relative;
-    }
-    .pay-tile.selected { border-color: var(--cyan); background: rgba(0, 240, 255, 0.08); }
-    .pay-tile.off { opacity: 0.6; }
-    .badge-st {
-      position: absolute; top: 6px; right: 6px; font-size: 9px; font-weight: 800;
-      padding: 2px 6px; border-radius: 6px;
-    }
-    .badge-st.on { background: rgba(0, 230, 138, 0.18); color: var(--emerald); }
-    .badge-st.off { background: rgba(255, 59, 92, 0.18); color: var(--crimson); }
-
-    .num-strip {
-      background: rgba(0, 240, 255, 0.08); border: 1px solid rgba(0, 240, 255, 0.3);
-      border-radius: 14px; padding: 13px; display: flex; align-items: center;
-      justify-content: space-between; margin-bottom: 14px;
-    }
-    .num-strip strong { font-size: 17px; letter-spacing: 0.5px; }
-
-    .fg { margin-bottom: 12px; }
-    .fg label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 5px; color: #cbd5e1; }
-    .fc {
-      width: 100%; background: var(--bg); border: 1px solid rgba(255, 255, 255, 0.12);
-      color: #fff; padding: 11px 13px; border-radius: 11px; font-size: 13.5px; outline: none;
-    }
-    .fc:focus { border-color: var(--cyan); }
-    .upload-box {
-      display: block; border: 1.5px dashed rgba(0, 240, 255, 0.35); background: var(--bg);
-      border-radius: 12px; padding: 14px; text-align: center; cursor: pointer; font-size: 12px; color: var(--muted);
-    }
-    .upload-box input { display: none; }
+    .offline { text-align: center; padding: 26px 14px; background: #fffbeb; border: 1px dashed #fcd34d; border-radius: 14px; }
+    .offline i { font-size: 30px; color: var(--amber); margin-bottom: 8px; }
 
     /* Stats */
-    .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
-    .stat-tile {
-      background: var(--surface-2); border: 1px solid rgba(255, 255, 255, 0.07);
-      border-radius: 15px; padding: 15px 10px; text-align: center;
-    }
-    .stat-tile h3 { font-size: 21px; color: var(--cyan); font-weight: 800; }
-    .stat-tile p { font-size: 11.5px; color: var(--muted); margin-top: 3px; }
-
-    .sale-row {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06); font-size: 12px;
-    }
+    .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+    .stat { background: var(--soft); border: 1px solid var(--line); border-radius: 14px; padding: 14px; text-align: center; }
+    .stat h3 { font-size: 20px; color: var(--blue); font-weight: 800; }
+    .stat p { font-size: 11.5px; color: var(--muted); }
+    .sale-row { display: flex; justify-content: space-between; gap: 8px; padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 12px; }
     .sale-row:last-child { border-bottom: none; }
-    .pay-tag {
-      font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 6px;
-      background: rgba(245, 185, 66, 0.15); color: var(--gold); flex-shrink: 0;
-    }
+    .tag { background: #fef3c7; color: #92400e; padding: 2px 6px; border-radius: 6px; font-size: 10.5px; font-weight: 700; }
 
-    /* Floating Live Buyer Popup */
-    .buyer-popup {
-      position: fixed; left: 50%; bottom: 78px;
-      transform: translateX(-50%) translateY(20px);
-      width: calc(100% - 28px); max-width: 472px;
-      background: rgba(14, 20, 29, 0.96); border: 1px solid rgba(0, 230, 138, 0.45);
-      border-radius: 13px; padding: 9px 12px; display: flex; align-items: center; gap: 10px;
-      font-size: 12px; z-index: 80; opacity: 0; pointer-events: none;
-      transition: all 0.35s ease; box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
+    /* Popup */
+    .popup {
+      position: fixed; left: 50%; bottom: 78px; transform: translateX(-50%) translateY(20px);
+      width: calc(100% - 28px); max-width: 472px; background: #ffffff;
+      border: 1px solid #86efac; border-radius: 12px; padding: 9px 12px;
+      display: flex; align-items: center; gap: 9px; font-size: 12px; z-index: 80;
+      opacity: 0; pointer-events: none; transition: all 0.3s ease; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.14);
     }
-    .buyer-popup.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-    .buyer-popup i { color: var(--emerald); font-size: 15px; }
+    .popup.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
     /* Bottom Nav */
     .nav {
       position: fixed; bottom: 0; left: 0; right: 0; max-width: 500px; margin: 0 auto;
-      background: rgba(10, 15, 23, 0.95); backdrop-filter: blur(16px);
-      border-top: 1px solid var(--line); display: flex; justify-content: space-around; padding: 9px 4px 11px; z-index: 90;
+      background: #ffffff; border-top: 1px solid var(--line); display: flex; justify-content: space-around;
+      padding: 9px 4px 11px; z-index: 90;
     }
-    .nav-btn {
-      display: flex; flex-direction: column; align-items: center; gap: 3px;
-      color: var(--muted); font-size: 10.5px; font-weight: 600; cursor: pointer;
-    }
+    .nav-btn { display: flex; flex-direction: column; align-items: center; gap: 3px; color: var(--muted); font-size: 10.5px; font-weight: 700; cursor: pointer; }
     .nav-btn i { font-size: 18px; }
-    .nav-btn.active { color: var(--cyan); }
+    .nav-btn.active { color: var(--blue); }
 
-    /* Lock Modal */
+    /* Lock */
     #tgLock {
-      position: fixed; inset: 0; z-index: 999; background: rgba(5, 8, 13, 0.96);
-      backdrop-filter: blur(14px); display: flex; align-items: center; justify-content: center; padding: 18px;
+      position: fixed; inset: 0; z-index: 999; background: rgba(244, 247, 251, 0.96);
+      backdrop-filter: blur(10px); display: flex; align-items: center; justify-content: center; padding: 18px;
     }
     .lock-box {
-      background: var(--surface); border: 1px solid rgba(0, 240, 255, 0.3);
-      border-radius: 22px; padding: 24px 20px; max-width: 380px; width: 100%; text-align: center;
+      background: #fff; border: 1px solid var(--line); border-radius: 22px;
+      padding: 24px 20px; max-width: 380px; width: 100%; text-align: center; box-shadow: 0 16px 40px rgba(15, 23, 42, 0.12);
     }
-    .lock-box h2 { font-size: 19px; margin: 12px 0 6px; }
-    .lock-box p { font-size: 12.5px; color: var(--muted); line-height: 1.55; margin-bottom: 16px; }
 
     /* Toast */
     #toast {
       position: fixed; top: 16px; left: 50%; transform: translateX(-50%) translateY(-100px);
-      background: var(--surface-2); color: #fff; border: 1px solid var(--cyan);
-      padding: 11px 16px; border-radius: 12px; font-size: 12.5px; font-weight: 600;
-      z-index: 1200; transition: transform 0.28s ease; max-width: 92%; text-align: center;
+      background: var(--ink); color: #fff; padding: 11px 16px; border-radius: 12px;
+      font-size: 12.5px; font-weight: 600; z-index: 1200; transition: transform 0.25s ease; max-width: 92%; text-align: center;
     }
     #toast.show { transform: translateX(-50%) translateY(0); }
   </style>
@@ -306,82 +250,80 @@
 
   <div id="toast"></div>
 
-  <!-- Live Purchase Popup -->
-  <div id="buyerPopup" class="buyer-popup">
-    <i class="fa-solid fa-circle-check"></i>
-    <span id="buyerPopupText">মাত্র 017****412 • Nagad থেকে ST-TEAM-X3 কিনেছে</span>
+  <div id="popup" class="popup">
+    <i class="fa-solid fa-circle-check" style="color:var(--emerald);font-size:15px;"></i>
+    <span id="popupText">মাত্র 017****412 • Nagad থেকে 30 Min প্যাকেজ নিয়েছে</span>
   </div>
 
   <!-- Telegram Lock -->
   <div id="tgLock">
     <div class="lock-box">
-      <svg width="56" height="56" viewBox="0 0 64 64" fill="none" style="margin:0 auto;display:block;">
-        <rect width="64" height="64" rx="18" fill="#0e1928" stroke="#00f0ff" stroke-width="2"/>
-        <path d="M10 34H22L28 18L36 46L42 28H54" stroke="#00f0ff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <svg width="54" height="54" viewBox="0 0 64 64" fill="none" style="margin:0 auto 10px;display:block;">
+        <rect width="64" height="64" rx="16" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5"/>
+        <path d="M10 34H22L28 18L36 46L42 28H54" stroke="#0284c7" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>
-      <h2 class="font-tech">PULSERENT VIP</h2>
-      <p>প্যানেল ও সিগন্যাল অ্যাক্সেস করতে আগে আমাদের অফিসিয়াল টেলিগ্রাম চ্যানেলে জয়েন করুন, তারপর ভেরিফাই চাপুন।</p>
-      <a href="https://t.me/PulseRentOfficial" target="_blank" class="btn-cyan" style="margin-bottom:10px;" onclick="channelClicked=true">
+      <h2 class="font-tech" style="font-size:18px;">PULSERENT</h2>
+      <p style="font-size:12.5px;color:var(--muted);margin:8px 0 16px;line-height:1.55;">
+        প্যানেল ও প্যাকেজ দেখতে আগে অফিসিয়াল টেলিগ্রাম চ্যানেলে জয়েন করুন, তারপর ভেরিফাই করুন।
+      </p>
+      <a href="https://t.me/PulseRentOfficial" target="_blank" class="btn-main" style="margin-bottom:10px;" onclick="channelClicked=true">
         <i class="fa-brands fa-telegram"></i> Join Official Channel
       </a>
-      <button class="btn-ghost" style="width:100%;" id="verifyBtn" onclick="verifyJoin()">
+      <button class="btn-light" style="width:100%;" id="verifyBtn" onclick="verifyJoin()">
         <i class="fa-solid fa-shield-check"></i> Verify Join
       </button>
     </div>
   </div>
 
-  <!-- Topbar -->
+  <!-- Header -->
   <header class="topbar">
     <div class="logo-wrap">
       <svg width="36" height="36" viewBox="0 0 64 64" fill="none">
-        <rect width="64" height="64" rx="14" fill="#0f1b2b" stroke="#00f0ff" stroke-width="2.5"/>
-        <path d="M9 34H21L27 17L36 47L43 27H55" stroke="#00f0ff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-        <circle cx="52" cy="14" r="5" fill="#f5b942"/>
+        <rect width="64" height="64" rx="14" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5"/>
+        <path d="M9 34H21L27 17L36 47L43 27H55" stroke="#0284c7" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="52" cy="14" r="5" fill="#d97706"/>
       </svg>
       <div>
         <h1 class="font-tech">PULSERENT</h1>
-        <small>Panels Live</small>
+        <small>Panels Online</small>
       </div>
     </div>
-    <a href="https://t.me/PulseRentSupport_bot" target="_blank" class="vip-pill" style="text-decoration:none;">
-      <i class="fa-solid fa-headset"></i> Live Bot
+    <a href="https://t.me/PulseRentSupport_bot" target="_blank" class="bot-pill">
+      <i class="fa-solid fa-headset"></i> Support Bot
     </a>
   </header>
 
   <main class="container">
 
-    <!-- Live Ticker -->
-    <div class="live-ticker">
-      <span class="live-badge">LIVE</span>
-      <span class="ticker-text" id="tickerText">017****412 • Nagad • ST-TEAM-X3 • 018****890 • Rocket • ST-TEAM-X1</span>
+    <div class="ticker">
+      <span class="live-chip">LIVE</span>
+      <span class="ticker-text" id="tickerText">017****412 • Nagad • 30 Min • 018****890 • Rocket • 2 Hours</span>
     </div>
 
     <!-- HOME -->
     <section id="page-home" class="page active">
       <div class="hero">
-        <div class="hero-tag"><i class="fa-solid fa-satellite-dish"></i> BETTING & COLOUR PANELS</div>
-        <h2>PulseRent Panel Store</h2>
-        <p>Wingo কালার ট্রেডিং চ্যানেল ও প্রিমিয়াম প্যানেল। অ্যাক্সেস কী নিতে ডিপোজিট করুন বা সরাসরি লাইভ সাপোর্ট বটে মেসেজ দিন।</p>
-        <div class="hero-actions">
-          <button class="btn-cyan" onclick="go('panels')"><i class="fa-solid fa-grid-2"></i> সব প্যানেল</button>
-          <a href="https://t.me/PulseRentSupport_bot" target="_blank" class="btn-ghost"><i class="fa-solid fa-robot"></i> Live Support</a>
+        <h2>PulseRent Panel & Rent Hub</h2>
+        <p>Wingo কালার ট্রেডিং প্যানেল ও টাইম-ভিত্তিক প্যাকেজ। পছন্দমতো মিনিট/ঘণ্টা প্যাক সিলেক্ট করে ডিপোজিট ও প্রুফ সাবমিট করুন।</p>
+        <div class="hero-btns">
+          <button class="btn-main" onclick="go('deposit')"><i class="fa-solid fa-tags"></i> প্যাকেজ নিন</button>
+          <button class="btn-light" onclick="go('panels')"><i class="fa-solid fa-grid-2"></i> প্যানেলসমূহ</button>
         </div>
       </div>
 
-      <div class="panel-box">
+      <div class="box">
         <div class="box-head">
-          <h3><i class="fa-solid fa-fire" style="color:var(--gold);"></i> Featured Wingo Panels</h3>
-          <span class="pill-gold">5 Channels</span>
+          <h3><i class="fa-solid fa-clock" style="color:var(--blue);"></i> জনপ্রিয় প্যাকেজ (টাকা / মিনিট)</h3>
         </div>
-        <div id="homePanelsList"></div>
+        <div class="pkg-grid" id="homePkgs"></div>
       </div>
     </section>
 
     <!-- PANELS -->
     <section id="page-panels" class="page">
-      <div class="panel-box">
+      <div class="box">
         <div class="box-head">
-          <h3><i class="fa-solid fa-sliders" style="color:var(--cyan);"></i> প্যানেল ক্যাটাগরি</h3>
+          <h3><i class="fa-solid fa-gamepad" style="color:var(--blue);"></i> প্যানেল ক্যাটাগরি</h3>
         </div>
         <div class="tabs">
           <button class="tab active" onclick="setCat('wingo', this)">Wingo (5)</button>
@@ -390,55 +332,48 @@
           <button class="tab" onclick="setCat('winbox', this)">WinBox</button>
           <button class="tab" onclick="setCat('binary', this)">Binary</button>
         </div>
-
         <div id="wingoList"></div>
-        <div id="offlineBox" class="offline-box" style="display:none;">
-          <i class="fa-solid fa-server"></i>
+        <div id="offlineBox" class="offline" style="display:none;">
+          <i class="fa-solid fa-triangle-exclamation"></i>
           <h4 id="offlineTitle">সার্ভার আপাতত বন্ধ আছে</h4>
-          <p>এই গেমের সার্ভার আপডেটে আছে। আপাতত <strong>Wingo</strong> প্যানেলগুলো চেক করতে পারেন।</p>
+          <p style="font-size:12.5px;color:var(--muted);margin-top:4px;">এই গেমের সার্ভার আপডেটে আছে। আপাতত Wingo প্যানেলগুলো দেখুন।</p>
         </div>
       </div>
     </section>
 
     <!-- DEPOSIT -->
     <section id="page-deposit" class="page">
-      <div class="panel-box">
+      <div class="box">
         <div class="box-head">
-          <h3><i class="fa-solid fa-wallet" style="color:var(--emerald);"></i> ডিপোজিট ও প্রুফ</h3>
+          <h3><i class="fa-solid fa-wallet" style="color:var(--emerald);"></i> প্যাকেজ ও ডিপোজিট</h3>
         </div>
+
+        <div class="pkg-grid" id="depPkgs"></div>
 
         <div class="pay-grid">
           <div class="pay-tile selected" id="pay-Nagad" onclick="pickPay('Nagad', true)">
-            <span class="badge-st on">ACTIVE</span>
-            <i class="fa-solid fa-mobile-screen" style="font-size:20px;color:var(--cyan);"></i>
-            <div style="font-size:13.5px;font-weight:700;margin-top:4px;">Nagad</div>
+            <span class="st on">ACTIVE</span>Nagad
           </div>
           <div class="pay-tile" id="pay-Rocket" onclick="pickPay('Rocket', true)">
-            <span class="badge-st on">ACTIVE</span>
-            <i class="fa-solid fa-bolt" style="font-size:20px;color:var(--gold);"></i>
-            <div style="font-size:13.5px;font-weight:700;margin-top:4px;">Rocket</div>
+            <span class="st on">ACTIVE</span>Rocket
           </div>
           <div class="pay-tile off" onclick="pickPay('bKash', false)">
-            <span class="badge-st off">OFF</span>
-            <i class="fa-solid fa-ban" style="font-size:20px;color:var(--crimson);"></i>
-            <div style="font-size:13.5px;font-weight:700;margin-top:4px;">bKash</div>
+            <span class="st off">OFF</span>bKash
           </div>
           <div class="pay-tile off" onclick="pickPay('Binance', false)">
-            <span class="badge-st off">OFF</span>
-            <i class="fa-solid fa-coins" style="font-size:20px;color:var(--gold);"></i>
-            <div style="font-size:13.5px;font-weight:700;margin-top:4px;">Binance</div>
+            <span class="st off">OFF</span>Binance
           </div>
         </div>
 
-        <div class="num-strip">
+        <div class="num-box">
           <div>
             <div style="font-size:11px;color:var(--muted);"><span id="payLabel">Nagad</span> Personal</div>
             <strong id="payNum">01915192208</strong>
           </div>
-          <button class="btn-open" onclick="copyNum()">Copy</button>
+          <button class="btn-sm" onclick="copyNum()">Copy</button>
         </div>
 
-        <form id="depForm" onsubmit="prepareProof(event)">
+        <form id="depForm" onsubmit="sendProof(event)">
           <div class="fg">
             <label>টাকার পরিমাণ (BDT)</label>
             <input type="number" id="amt" class="fc" placeholder="যেমন: 500" min="50" required>
@@ -453,14 +388,14 @@
           </div>
           <div class="fg">
             <label>পেমেন্ট স্ক্রিনশট (JPG/PNG)</label>
-            <label class="upload-box" for="proofImg">
-              <i class="fa-solid fa-cloud-arrow-up" style="font-size:20px;color:var(--cyan);display:block;margin-bottom:4px;"></i>
+            <label class="upload" for="proofImg">
+              <i class="fa-solid fa-cloud-arrow-up" style="font-size:20px;color:var(--blue);display:block;margin-bottom:4px;"></i>
               <span id="imgName">স্ক্রিনশট সিলেক্ট করুন</span>
               <input type="file" id="proofImg" accept="image/jpeg,image/png" onchange="setImgName(this)" required>
             </label>
           </div>
-          <button type="submit" class="btn-cyan" style="width:100%;">
-            <i class="fa-solid fa-copy"></i> Copy Proof & Open Support Bot
+          <button type="submit" class="btn-main" id="sendBtn" style="width:100%;">
+            <i class="fa-solid fa-paper-plane"></i> Submit Proof to Check Bot
           </button>
         </form>
       </div>
@@ -468,47 +403,35 @@
 
     <!-- SUPPORT -->
     <section id="page-support" class="page">
-      <div class="panel-box">
+      <div class="box">
         <div class="box-head">
-          <h3><i class="fa-solid fa-headset" style="color:var(--cyan);"></i> লাইভ সাপোর্ট ও অ্যাডমিন</h3>
+          <h3><i class="fa-solid fa-headset" style="color:var(--blue);"></i> সাপোর্ট ও অ্যাডমিন</h3>
         </div>
-
-        <div class="sup-card featured">
+        <div class="sup">
           <div class="sup-top">
-            <div class="sup-avatar"><i class="fa-solid fa-robot"></i></div>
-            <div class="sup-info">
-              <h4>Live Support Bot (Instant)</h4>
-              <span>@PulseRentSupport_bot</span>
-            </div>
+            <div class="ico"><i class="fa-solid fa-robot"></i></div>
+            <div><h4>Live Support Bot</h4><span>@PulseRentSupport_bot</span></div>
           </div>
-          <a href="https://t.me/PulseRentSupport_bot" target="_blank" class="btn-tg-direct live">
-            <i class="fa-solid fa-message"></i> Send Live Message to Bot
+          <a href="https://t.me/PulseRentSupport_bot" target="_blank" class="btn-tg">
+            <i class="fa-solid fa-message"></i> Open Support Bot
           </a>
         </div>
-
-        <div class="sup-card">
+        <div class="sup">
           <div class="sup-top">
-            <div class="sup-avatar"><i class="fa-solid fa-user-shield"></i></div>
-            <div class="sup-info">
-              <h4>Admin 01 • Key & Panel</h4>
-              <span>@PulseRentADM01</span>
-            </div>
+            <div class="ico"><i class="fa-solid fa-user-shield"></i></div>
+            <div><h4>Admin 01</h4><span>@PulseRentADM01</span></div>
           </div>
-          <a href="https://t.me/PulseRentADM01" target="_blank" class="btn-tg-direct">
-            <i class="fa-brands fa-telegram"></i> Chat with Admin 1
+          <a href="https://t.me/PulseRentADM01" target="_blank" class="btn-tg">
+            <i class="fa-brands fa-telegram"></i> Chat Admin 1
           </a>
         </div>
-
-        <div class="sup-card">
+        <div class="sup">
           <div class="sup-top">
-            <div class="sup-avatar"><i class="fa-solid fa-user-tie"></i></div>
-            <div class="sup-info">
-              <h4>Admin 02 • Support</h4>
-              <span>@PulseRentADM02</span>
-            </div>
+            <div class="ico"><i class="fa-solid fa-user-tie"></i></div>
+            <div><h4>Admin 02</h4><span>@PulseRentADM02</span></div>
           </div>
-          <a href="https://t.me/PulseRentADM02" target="_blank" class="btn-tg-direct">
-            <i class="fa-brands fa-telegram"></i> Chat with Admin 2
+          <a href="https://t.me/PulseRentADM02" target="_blank" class="btn-tg">
+            <i class="fa-brands fa-telegram"></i> Chat Admin 2
           </a>
         </div>
       </div>
@@ -516,20 +439,17 @@
 
     <!-- STATS -->
     <section id="page-stats" class="page">
-      <div class="panel-box">
+      <div class="box">
         <div class="box-head">
           <h3><i class="fa-solid fa-chart-line" style="color:var(--emerald);"></i> Live Network Stats</h3>
         </div>
-        <div class="stats-grid">
-          <div class="stat-tile"><h3>1,480+</h3><p>Active Buyers</p></div>
-          <div class="stat-tile"><h3>5</h3><p>Wingo Panels</p></div>
-          <div class="stat-tile"><h3>99.4%</h3><p>Uptime</p></div>
-          <div class="stat-tile"><h3>24/7</h3><p>Live Bot</p></div>
+        <div class="stats">
+          <div class="stat"><h3>1,480+</h3><p>Active Buyers</p></div>
+          <div class="stat"><h3>5</h3><p>Wingo Panels</p></div>
+          <div class="stat"><h3>99.4%</h3><p>Uptime</p></div>
+          <div class="stat"><h3>24/7</h3><p>Check Bot</p></div>
         </div>
-        <div style="background:var(--surface-2);border-radius:14px;padding:12px;">
-          <strong style="font-size:12.5px;display:block;margin-bottom:6px;color:var(--cyan);">সাম্প্রতিক প্যাকেজ ও পেমেন্ট ফিড</strong>
-          <div id="recentSales"></div>
-        </div>
+        <div id="recentSales"></div>
       </div>
     </section>
 
@@ -544,6 +464,16 @@
   </nav>
 
   <script>
+    const CHECK_BOT_TOKEN = "9148834465:AAEA2dN2D_0cQ9AuLmefEjdrJ63yfz4aLBg";
+    const ADMIN_CHAT_ID = "7496172324";
+
+    const packages = [
+      { id: "p1", duration: "30 Minutes", price: 200, note: "Wingo Trial Key" },
+      { id: "p2", duration: "2 Hours", price: 500, note: "Signal Session" },
+      { id: "p3", duration: "24 Hours", price: 1000, note: "Full Day Access" },
+      { id: "p4", duration: "7 Days", price: 2000, note: "VIP Weekly Pass" }
+    ];
+
     const panels = [
       { name: "ST-TEAM-X1", tag: "Wingo Colour • VIP", url: "https://stteam88.github.io/ST-TEAM-X1/" },
       { name: "ST-TEAM-X2", tag: "Wingo Colour • Signal", url: "https://stteam88.github.io/ST-TEAM-X2/" },
@@ -553,45 +483,61 @@
     ];
 
     const salesFeed = [
-      { user: "017****412", item: "ST-TEAM-X3 Panel", method: "Nagad", time: "just now" },
-      { user: "018****890", item: "ST-TEAM-X1 Key", method: "Rocket", time: "1m ago" },
-      { user: "019****331", item: "ST-TEAM-X5 Panel", method: "Nagad", time: "3m ago" },
-      { user: "016****705", item: "ST-TEAM-X2 Key", method: "Rocket", time: "5m ago" },
-      { user: "013****918", item: "ST-TEAM-X4 Panel", method: "Nagad", time: "8m ago" }
+      { user: "017****412", item: "30 Minutes", method: "Nagad", time: "just now" },
+      { user: "018****890", item: "2 Hours", method: "Rocket", time: "1m ago" },
+      { user: "019****331", item: "24 Hours", method: "Nagad", time: "4m ago" },
+      { user: "016****705", item: "7 Days", method: "Rocket", time: "7m ago" }
     ];
 
     let curPay = "Nagad";
+    let curPkg = packages[0];
     let channelClicked = false;
 
-    function renderPanels() {
-      const makeCard = (p) => `
-        <div class="row-card">
-          <div class="row-left">
-            <div class="row-ico"><i class="fa-solid fa-bolt"></i></div>
-            <div class="row-meta">
-              <h4>${p.name}</h4>
-              <p><span class="dot-live"></span> ${p.tag}</p>
-            </div>
+    function renderPkgs() {
+      const html = packages.map(p => `
+        <div class="pkg-card ${p.id === curPkg.id ? 'active' : ''}" onclick="pickPkg('${p.id}')">
+          <div class="pkg-time">${p.duration}</div>
+          <div class="pkg-price">৳${p.price}</div>
+          <div class="pkg-note">${p.note}</div>
+        </div>`).join("");
+      document.getElementById("homePkgs").innerHTML = html;
+      document.getElementById("depPkgs").innerHTML = html;
+      document.getElementById("amt").value = curPkg.price;
+    }
+
+    function pickPkg(id) {
+      curPkg = packages.find(p => p.id === id) || packages[0];
+      renderPkgs();
+      go("deposit");
+      toast(`${curPkg.duration} (৳${curPkg.price}) সিলেক্ট হয়েছে`);
+    }
+
+    function renderData() {
+      renderPkgs();
+      document.getElementById("wingoList").innerHTML = panels.map(p => `
+        <div class="row">
+          <div class="row-l">
+            <div class="ico"><i class="fa-solid fa-bolt"></i></div>
+            <div class="meta"><h4>${p.name}</h4><p>${p.tag}</p></div>
           </div>
-          <a href="${p.url}" target="_blank" class="btn-open">Open <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
-        </div>`;
-      document.getElementById("homePanelsList").innerHTML = panels.slice(0, 3).map(makeCard).join("");
-      document.getElementById("wingoList").innerHTML = panels.map(makeCard).join("");
+          <a href="${p.url}" target="_blank" class="btn-sm">Open</a>
+        </div>`).join("");
+
       document.getElementById("recentSales").innerHTML = salesFeed.map(s => `
         <div class="sale-row">
           <span><b>${s.user}</b> • ${s.item}</span>
-          <span><span class="pay-tag">${s.method}</span> <small style="color:var(--emerald);">${s.time}</small></span>
+          <span><span class="tag">${s.method}</span> <small style="color:var(--emerald);">${s.time}</small></span>
         </div>`).join("");
+
       document.getElementById("tickerText").textContent =
-        salesFeed.slice(0, 3).map(s => `${s.user} • ${s.method} • ${s.item}`).join("  |  ");
+        salesFeed.slice(0, 2).map(s => `${s.user} • ${s.method} • ${s.item}`).join("  |  ");
     }
 
     let popupIdx = 0;
     function cyclePopup() {
       const s = salesFeed[popupIdx % salesFeed.length];
-      const el = document.getElementById("buyerPopup");
-      document.getElementById("buyerPopupText").textContent =
-        `মাত্র ${s.user} • ${s.method} থেকে ${s.item} কিনেছে (${s.time})`;
+      document.getElementById("popupText").textContent = `মাত্র ${s.user} • ${s.method} থেকে ${s.item} নিয়েছে (${s.time})`;
+      const el = document.getElementById("popup");
       el.classList.add("show");
       setTimeout(() => el.classList.remove("show"), 3200);
       popupIdx++;
@@ -603,13 +549,9 @@
 
     function verifyJoin() {
       if (!channelClicked) return toast("আগে অফিসিয়াল চ্যানেলে জয়েন করুন!");
-      const btn = document.getElementById("verifyBtn");
-      btn.textContent = "Verifying...";
-      setTimeout(() => {
-        localStorage.setItem("pulserent_verified", "true");
-        document.getElementById("tgLock").style.display = "none";
-        toast("ভেরিফাই সফল! PulseRent-এ স্বাগতম।");
-      }, 1600);
+      localStorage.setItem("pulserent_verified", "true");
+      document.getElementById("tgLock").style.display = "none";
+      toast("ভেরিফাই সফল!");
     }
 
     function toast(msg) {
@@ -645,7 +587,7 @@
     }
 
     function copyNum() {
-      navigator.clipboard.writeText("01915192208");
+      navigator.clipboard?.writeText("01915192208");
       toast("নাম্বার কপি হয়েছে: 01915192208");
     }
 
@@ -653,7 +595,7 @@
       if (inp.files && inp.files[0]) document.getElementById("imgName").textContent = inp.files[0].name;
     }
 
-    function prepareProof(e) {
+    async function sendProof(e) {
       e.preventDefault();
       const amt = document.getElementById("amt").value.trim();
       const last4 = document.getElementById("last4").value.trim();
@@ -664,14 +606,34 @@
       if (!/^[a-zA-Z0-9]{6,}$/.test(trx)) return toast("সঠিক Transaction ID দিন!");
       if (!file || !["image/jpeg", "image/png"].includes(file.type)) return toast("JPG/PNG স্ক্রিনশট দিন!");
 
-      const summary = `PulseRent Deposit Proof\nMethod: ${curPay}\nAmount: ${amt} BDT\nLast 4: ${last4}\nTrxID: ${trx}\nScreenshot: ${file.name}`;
-      navigator.clipboard?.writeText(summary);
-      toast("তথ্য কপি হয়েছে! এখন Live Support Bot-এ গিয়ে স্ক্রিনশটসহ পেস্ট করুন।");
-      window.open("https://t.me/PulseRentSupport_bot", "_blank");
+      const btn = document.getElementById("sendBtn");
+      btn.disabled = true;
+      btn.textContent = "Check Bot-এ পাঠানো হচ্ছে...";
+
+      const fd = new FormData();
+      fd.append("chat_id", ADMIN_CHAT_ID);
+      fd.append("photo", file);
+      fd.append("caption", `🔔 *PulseRent Proof*\nPackage: ${curPkg.duration}\nMethod: ${curPay}\nAmount: ${amt} BDT\nLast 4: \`${last4}\`\nTrxID: \`${trx}\``);
+      fd.append("parse_mode", "Markdown");
+
+      try {
+        const res = await fetch(`https://api.telegram.org/bot${CHECK_BOT_TOKEN}/sendPhoto`, { method: "POST", body: fd });
+        const data = await res.json();
+        if (data.ok) {
+          toast("✅ প্রুফ Check Bot-এ পাঠানো হয়েছে!");
+          document.getElementById("depForm").reset();
+          document.getElementById("amt").value = curPkg.price;
+          document.getElementById("imgName").textContent = "স্ক্রিনশট সিলেক্ট করুন";
+        } else toast("Check Bot-এ পাঠাতে সমস্যা হয়েছে!");
+      } catch {
+        toast("নেটওয়ার্ক সমস্যা!");
+      }
+      btn.disabled = false;
+      btn.innerHTML = `<i class="fa-solid fa-paper-plane"></i> Submit Proof to Check Bot`;
     }
 
-    renderPanels();
-    setTimeout(cyclePopup, 1800);
+    renderData();
+    setTimeout(cyclePopup, 1600);
     setInterval(cyclePopup, 8500);
   </script>
 </body>
