@@ -55,59 +55,29 @@
       justify-content: space-between;
     }
 
-    .logo-wrap {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
+    .logo-wrap { display: flex; align-items: center; gap: 10px; }
     .logo-wrap h1 {
-      font-size: 17px;
-      font-weight: 800;
-      letter-spacing: 0.6px;
+      font-size: 17px; font-weight: 800; letter-spacing: 0.6px;
       background: linear-gradient(90deg, #ffffff, var(--cyan));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      line-height: 1.1;
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; line-height: 1.1;
     }
-
     .logo-wrap small {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 11px;
-      color: var(--emerald);
-      font-weight: 600;
+      display: flex; align-items: center; gap: 5px;
+      font-size: 11px; color: var(--emerald); font-weight: 600;
     }
-
     .logo-wrap small::before {
-      content: '';
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--emerald);
-      box-shadow: 0 0 8px var(--emerald);
+      content: ''; width: 6px; height: 6px; border-radius: 50%;
+      background: var(--emerald); box-shadow: 0 0 8px var(--emerald);
     }
 
     .vip-pill {
       background: linear-gradient(135deg, rgba(245, 185, 66, 0.18), rgba(245, 185, 66, 0.05));
       border: 1px solid rgba(245, 185, 66, 0.45);
-      color: var(--gold);
-      padding: 6px 11px;
-      border-radius: 999px;
-      font-size: 11.5px;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      gap: 5px;
+      color: var(--gold); padding: 6px 11px; border-radius: 999px;
+      font-size: 11.5px; font-weight: 700; display: flex; align-items: center; gap: 5px;
     }
 
-    .container {
-      max-width: 500px;
-      margin: 0 auto;
-      padding: 14px;
-    }
-
+    .container { max-width: 500px; margin: 0 auto; padding: 14px; }
     .page { display: none; animation: up 0.22s ease; }
     .page.active { display: block; }
     @keyframes up {
@@ -117,260 +87,114 @@
 
     /* Ticker */
     .live-ticker {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 8px 12px;
-      margin-bottom: 14px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 12px;
-      overflow: hidden;
+      background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+      padding: 8px 12px; margin-bottom: 14px; display: flex; align-items: center; gap: 8px;
+      font-size: 12px; overflow: hidden;
     }
-
     .live-badge {
-      background: var(--crimson);
-      color: #fff;
-      font-size: 10px;
-      font-weight: 800;
-      padding: 2px 7px;
-      border-radius: 6px;
-      flex-shrink: 0;
-      letter-spacing: 0.5px;
+      background: var(--crimson); color: #fff; font-size: 10px; font-weight: 800;
+      padding: 2px 7px; border-radius: 6px; flex-shrink: 0; letter-spacing: 0.5px;
     }
-
-    .ticker-text {
-      color: #cbd5e1;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
+    .ticker-text { color: #cbd5e1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     /* Hero */
     .hero {
       background: linear-gradient(145deg, #111c2b, #0b1018);
-      border: 1px solid rgba(0, 240, 255, 0.25);
-      border-radius: 20px;
-      padding: 18px;
-      margin-bottom: 14px;
-      position: relative;
-      overflow: hidden;
+      border: 1px solid rgba(0, 240, 255, 0.25); border-radius: 20px;
+      padding: 18px; margin-bottom: 14px; position: relative; overflow: hidden;
     }
-
-    .hero::after {
-      content: '';
-      position: absolute;
-      right: -35px;
-      top: -35px;
-      width: 130px;
-      height: 130px;
-      background: radial-gradient(circle, rgba(0, 240, 255, 0.22), transparent 70%);
-      pointer-events: none;
-    }
-
     .hero-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 11px;
-      color: var(--cyan);
-      background: rgba(0, 240, 255, 0.1);
-      padding: 4px 10px;
-      border-radius: 8px;
-      font-weight: 700;
-      margin-bottom: 8px;
+      display: inline-flex; align-items: center; gap: 6px; font-size: 11px;
+      color: var(--cyan); background: rgba(0, 240, 255, 0.1);
+      padding: 4px 10px; border-radius: 8px; font-weight: 700; margin-bottom: 8px;
     }
-
     .hero h2 { font-size: 19px; font-weight: 800; margin-bottom: 6px; }
     .hero p { font-size: 13px; color: var(--muted); line-height: 1.55; margin-bottom: 14px; }
-
     .hero-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
     .btn-cyan {
-      background: linear-gradient(135deg, var(--cyan), #0099ff);
-      color: #050911;
-      border: none;
-      padding: 11px 14px;
-      border-radius: 12px;
-      font-size: 13px;
-      font-weight: 800;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      text-decoration: none;
+      background: linear-gradient(135deg, var(--cyan), #0099ff); color: #050911;
+      border: none; padding: 11px 14px; border-radius: 12px; font-size: 13px; font-weight: 800;
+      cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 7px; text-decoration: none;
     }
-
     .btn-ghost {
-      background: rgba(255, 255, 255, 0.05);
-      color: var(--text);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      padding: 11px 14px;
-      border-radius: 12px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      text-decoration: none;
+      background: rgba(255, 255, 255, 0.05); color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.12); padding: 11px 14px; border-radius: 12px;
+      font-size: 13px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 7px; text-decoration: none;
     }
 
     /* Card */
     .panel-box {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 20px;
-      padding: 16px;
-      margin-bottom: 14px;
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: 20px; padding: 16px; margin-bottom: 14px;
     }
-
-    .box-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 12px;
-    }
-
+    .box-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
     .box-head h3 { font-size: 15.5px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
-
     .pill-gold {
-      background: rgba(245, 185, 66, 0.14);
-      color: var(--gold);
-      border: 1px solid rgba(245, 185, 66, 0.35);
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 999px;
+      background: rgba(245, 185, 66, 0.14); color: var(--gold);
+      border: 1px solid rgba(245, 185, 66, 0.35); font-size: 11px; font-weight: 700;
+      padding: 3px 9px; border-radius: 999px;
     }
 
     /* Category Tabs */
-    .tabs {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 8px;
-      margin-bottom: 12px;
-      scrollbar-width: none;
-    }
+    .tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 12px; scrollbar-width: none; }
     .tabs::-webkit-scrollbar { display: none; }
-
     .tab {
-      white-space: nowrap;
-      background: var(--surface-2);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      color: var(--muted);
-      padding: 8px 13px;
-      border-radius: 11px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
+      white-space: nowrap; background: var(--surface-2);
+      border: 1px solid rgba(255, 255, 255, 0.08); color: var(--muted);
+      padding: 8px 13px; border-radius: 11px; font-size: 12px; font-weight: 700; cursor: pointer;
     }
-
-    .tab.active {
-      background: linear-gradient(135deg, var(--cyan), #0088ff);
-      color: #050911;
-      border-color: transparent;
-    }
+    .tab.active { background: linear-gradient(135deg, var(--cyan), #0088ff); color: #050911; border-color: transparent; }
 
     /* Item Row */
     .row-card {
-      background: var(--surface-2);
-      border: 1px solid rgba(255, 255, 255, 0.07);
-      border-radius: 15px;
-      padding: 13px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 10px;
+      background: var(--surface-2); border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 15px; padding: 13px; display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; margin-bottom: 10px;
     }
     .row-card:last-child { margin-bottom: 0; }
-
     .row-left { display: flex; align-items: center; gap: 11px; min-width: 0; flex: 1; }
-
     .row-ico {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
-      background: rgba(0, 240, 255, 0.12);
-      color: var(--cyan);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 17px;
-      flex-shrink: 0;
+      width: 42px; height: 42px; border-radius: 12px;
+      background: rgba(0, 240, 255, 0.12); color: var(--cyan);
+      display: flex; align-items: center; justify-content: center; font-size: 17px; flex-shrink: 0;
     }
-
     .row-meta { min-width: 0; }
     .row-meta h4 { font-size: 14px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .row-meta p { font-size: 11.5px; color: var(--muted); display: flex; align-items: center; gap: 6px; margin-top: 2px; }
-
     .dot-live { width: 7px; height: 7px; border-radius: 50%; background: var(--emerald); display: inline-block; }
-
     .btn-open {
-      background: linear-gradient(135deg, var(--cyan), #0088ff);
-      color: #050911;
-      text-decoration: none;
-      font-size: 12px;
-      font-weight: 800;
-      padding: 8px 14px;
-      border-radius: 10px;
-      flex-shrink: 0;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
+      background: linear-gradient(135deg, var(--cyan), #0088ff); color: #050911;
+      text-decoration: none; font-size: 12px; font-weight: 800; padding: 8px 14px;
+      border-radius: 10px; flex-shrink: 0; display: inline-flex; align-items: center; gap: 5px; border: none; cursor: pointer;
     }
 
-    /* Support Cards (Zero clipping) */
+    /* Support Cards */
     .sup-card {
-      background: var(--surface-2);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 16px;
-      padding: 14px;
-      margin-bottom: 12px;
+      background: var(--surface-2); border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px; padding: 14px; margin-bottom: 12px;
     }
+    .sup-card.featured { border-color: rgba(0, 240, 255, 0.45); background: linear-gradient(145deg, #132133, #111824); }
     .sup-top { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
     .sup-avatar {
-      width: 46px;
-      height: 46px;
-      border-radius: 13px;
+      width: 46px; height: 46px; border-radius: 13px;
       background: linear-gradient(135deg, rgba(0, 240, 255, 0.2), rgba(245, 185, 66, 0.15));
-      border: 1px solid var(--line);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 19px;
-      color: var(--cyan);
-      flex-shrink: 0;
+      border: 1px solid var(--line); display: flex; align-items: center; justify-content: center;
+      font-size: 19px; color: var(--cyan); flex-shrink: 0;
     }
     .sup-info h4 { font-size: 15px; font-weight: 700; }
     .sup-info span { font-size: 12.5px; color: var(--cyan); font-weight: 600; word-break: break-all; }
     .btn-tg-direct {
-      width: 100%;
-      background: #229ED9;
-      color: #fff;
-      text-decoration: none;
-      padding: 11px;
-      border-radius: 11px;
-      font-size: 13.5px;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
+      width: 100%; background: #229ED9; color: #fff; text-decoration: none;
+      padding: 11px; border-radius: 11px; font-size: 13.5px; font-weight: 700;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
     }
+    .btn-tg-direct.live { background: linear-gradient(135deg, var(--emerald), #00a86b); color: #05110b; }
 
     /* Offline */
     .offline-box {
-      text-align: center;
-      padding: 28px 16px;
-      background: var(--surface-2);
-      border: 1px dashed rgba(255, 59, 92, 0.45);
-      border-radius: 16px;
+      text-align: center; padding: 28px 16px; background: var(--surface-2);
+      border: 1px dashed rgba(255, 59, 92, 0.45); border-radius: 16px;
     }
     .offline-box i { font-size: 32px; color: var(--gold); margin-bottom: 10px; }
     .offline-box h4 { font-size: 15.5px; margin-bottom: 6px; }
@@ -379,112 +203,75 @@
     /* Deposit */
     .pay-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
     .pay-tile {
-      background: var(--surface-2);
-      border: 1.5px solid rgba(255, 255, 255, 0.08);
-      border-radius: 14px;
-      padding: 12px;
-      text-align: center;
-      cursor: pointer;
-      position: relative;
+      background: var(--surface-2); border: 1.5px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px; padding: 12px; text-align: center; cursor: pointer; position: relative;
     }
     .pay-tile.selected { border-color: var(--cyan); background: rgba(0, 240, 255, 0.08); }
     .pay-tile.off { opacity: 0.6; }
     .badge-st {
-      position: absolute; top: 6px; right: 6px;
-      font-size: 9px; font-weight: 800; padding: 2px 6px; border-radius: 6px;
+      position: absolute; top: 6px; right: 6px; font-size: 9px; font-weight: 800;
+      padding: 2px 6px; border-radius: 6px;
     }
     .badge-st.on { background: rgba(0, 230, 138, 0.18); color: var(--emerald); }
     .badge-st.off { background: rgba(255, 59, 92, 0.18); color: var(--crimson); }
 
     .num-strip {
-      background: rgba(0, 240, 255, 0.08);
-      border: 1px solid rgba(0, 240, 255, 0.3);
-      border-radius: 14px;
-      padding: 13px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 14px;
+      background: rgba(0, 240, 255, 0.08); border: 1px solid rgba(0, 240, 255, 0.3);
+      border-radius: 14px; padding: 13px; display: flex; align-items: center;
+      justify-content: space-between; margin-bottom: 14px;
     }
     .num-strip strong { font-size: 17px; letter-spacing: 0.5px; }
 
     .fg { margin-bottom: 12px; }
     .fg label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 5px; color: #cbd5e1; }
     .fc {
-      width: 100%;
-      background: var(--bg);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      color: #fff;
-      padding: 11px 13px;
-      border-radius: 11px;
-      font-size: 13.5px;
-      outline: none;
+      width: 100%; background: var(--bg); border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #fff; padding: 11px 13px; border-radius: 11px; font-size: 13.5px; outline: none;
     }
     .fc:focus { border-color: var(--cyan); }
-
     .upload-box {
-      display: block;
-      border: 1.5px dashed rgba(0, 240, 255, 0.35);
-      background: var(--bg);
-      border-radius: 12px;
-      padding: 14px;
-      text-align: center;
-      cursor: pointer;
-      font-size: 12px;
-      color: var(--muted);
+      display: block; border: 1.5px dashed rgba(0, 240, 255, 0.35); background: var(--bg);
+      border-radius: 12px; padding: 14px; text-align: center; cursor: pointer; font-size: 12px; color: var(--muted);
     }
     .upload-box input { display: none; }
 
     /* Stats */
     .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
     .stat-tile {
-      background: var(--surface-2);
-      border: 1px solid rgba(255, 255, 255, 0.07);
-      border-radius: 15px;
-      padding: 15px 10px;
-      text-align: center;
+      background: var(--surface-2); border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 15px; padding: 15px 10px; text-align: center;
     }
     .stat-tile h3 { font-size: 21px; color: var(--cyan); font-weight: 800; }
     .stat-tile p { font-size: 11.5px; color: var(--muted); margin-top: 3px; }
 
+    .sale-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06); font-size: 12px;
+    }
+    .sale-row:last-child { border-bottom: none; }
+    .pay-tag {
+      font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 6px;
+      background: rgba(245, 185, 66, 0.15); color: var(--gold); flex-shrink: 0;
+    }
+
     /* Floating Live Buyer Popup */
     .buyer-popup {
-      position: fixed;
-      left: 50%;
-      bottom: 78px;
+      position: fixed; left: 50%; bottom: 78px;
       transform: translateX(-50%) translateY(20px);
-      width: calc(100% - 28px);
-      max-width: 472px;
-      background: rgba(14, 20, 29, 0.96);
-      border: 1px solid rgba(0, 230, 138, 0.45);
-      border-radius: 13px;
-      padding: 9px 12px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 12px;
-      z-index: 80;
-      opacity: 0;
-      pointer-events: none;
-      transition: all 0.35s ease;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
+      width: calc(100% - 28px); max-width: 472px;
+      background: rgba(14, 20, 29, 0.96); border: 1px solid rgba(0, 230, 138, 0.45);
+      border-radius: 13px; padding: 9px 12px; display: flex; align-items: center; gap: 10px;
+      font-size: 12px; z-index: 80; opacity: 0; pointer-events: none;
+      transition: all 0.35s ease; box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
     }
     .buyer-popup.show { opacity: 1; transform: translateX(-50%) translateY(0); }
     .buyer-popup i { color: var(--emerald); font-size: 15px; }
 
     /* Bottom Nav */
     .nav {
-      position: fixed;
-      bottom: 0; left: 0; right: 0;
-      max-width: 500px;
-      margin: 0 auto;
-      background: rgba(10, 15, 23, 0.95);
-      backdrop-filter: blur(16px);
-      border-top: 1px solid var(--line);
-      display: flex;
-      justify-content: space-around;
-      padding: 9px 4px 11px;
-      z-index: 90;
+      position: fixed; bottom: 0; left: 0; right: 0; max-width: 500px; margin: 0 auto;
+      background: rgba(10, 15, 23, 0.95); backdrop-filter: blur(16px);
+      border-top: 1px solid var(--line); display: flex; justify-content: space-around; padding: 9px 4px 11px; z-index: 90;
     }
     .nav-btn {
       display: flex; flex-direction: column; align-items: center; gap: 3px;
@@ -495,30 +282,22 @@
 
     /* Lock Modal */
     #tgLock {
-      position: fixed; inset: 0; z-index: 999;
-      background: rgba(5, 8, 13, 0.96);
-      backdrop-filter: blur(14px);
-      display: flex; align-items: center; justify-content: center; padding: 18px;
+      position: fixed; inset: 0; z-index: 999; background: rgba(5, 8, 13, 0.96);
+      backdrop-filter: blur(14px); display: flex; align-items: center; justify-content: center; padding: 18px;
     }
     .lock-box {
-      background: var(--surface);
-      border: 1px solid rgba(0, 240, 255, 0.3);
-      border-radius: 22px;
-      padding: 24px 20px;
-      max-width: 380px; width: 100%; text-align: center;
+      background: var(--surface); border: 1px solid rgba(0, 240, 255, 0.3);
+      border-radius: 22px; padding: 24px 20px; max-width: 380px; width: 100%; text-align: center;
     }
     .lock-box h2 { font-size: 19px; margin: 12px 0 6px; }
     .lock-box p { font-size: 12.5px; color: var(--muted); line-height: 1.55; margin-bottom: 16px; }
 
     /* Toast */
     #toast {
-      position: fixed; top: 16px; left: 50%;
-      transform: translateX(-50%) translateY(-100px);
-      background: var(--surface-2); color: #fff;
-      border: 1px solid var(--cyan);
-      padding: 11px 16px; border-radius: 12px;
-      font-size: 12.5px; font-weight: 600; z-index: 1200;
-      transition: transform 0.28s ease; max-width: 92%; text-align: center;
+      position: fixed; top: 16px; left: 50%; transform: translateX(-50%) translateY(-100px);
+      background: var(--surface-2); color: #fff; border: 1px solid var(--cyan);
+      padding: 11px 16px; border-radius: 12px; font-size: 12.5px; font-weight: 600;
+      z-index: 1200; transition: transform 0.28s ease; max-width: 92%; text-align: center;
     }
     #toast.show { transform: translateX(-50%) translateY(0); }
   </style>
@@ -530,7 +309,7 @@
   <!-- Live Purchase Popup -->
   <div id="buyerPopup" class="buyer-popup">
     <i class="fa-solid fa-circle-check"></i>
-    <span id="buyerPopupText">মাত্র 017****412 — ST-TEAM-X3 প্যানেল নিয়েছে</span>
+    <span id="buyerPopupText">মাত্র 017****412 • Nagad থেকে ST-TEAM-X3 কিনেছে</span>
   </div>
 
   <!-- Telegram Lock -->
@@ -564,7 +343,9 @@
         <small>Panels Live</small>
       </div>
     </div>
-    <div class="vip-pill"><i class="fa-solid fa-bolt"></i> Signal Hub</div>
+    <a href="https://t.me/PulseRentSupport_bot" target="_blank" class="vip-pill" style="text-decoration:none;">
+      <i class="fa-solid fa-headset"></i> Live Bot
+    </a>
   </header>
 
   <main class="container">
@@ -572,7 +353,7 @@
     <!-- Live Ticker -->
     <div class="live-ticker">
       <span class="live-badge">LIVE</span>
-      <span class="ticker-text" id="tickerText">019****208 • ST-TEAM-X1 Key Activated • 016****774 • Wingo VIP Purchased</span>
+      <span class="ticker-text" id="tickerText">017****412 • Nagad • ST-TEAM-X3 • 018****890 • Rocket • ST-TEAM-X1</span>
     </div>
 
     <!-- HOME -->
@@ -580,10 +361,10 @@
       <div class="hero">
         <div class="hero-tag"><i class="fa-solid fa-satellite-dish"></i> BETTING & COLOUR PANELS</div>
         <h2>PulseRent Panel Store</h2>
-        <p>Wingo কালার ট্রেডিং চ্যানেল ও প্রিমিয়াম প্যানেল। অ্যাক্সেস কী নিতে ডিপোজিট করুন অথবা সরাসরি অ্যাডমিনের সাথে কথা বলুন।</p>
+        <p>Wingo কালার ট্রেডিং চ্যানেল ও প্রিমিয়াম প্যানেল। অ্যাক্সেস কী নিতে ডিপোজিট করুন বা সরাসরি লাইভ সাপোর্ট বটে মেসেজ দিন।</p>
         <div class="hero-actions">
           <button class="btn-cyan" onclick="go('panels')"><i class="fa-solid fa-grid-2"></i> সব প্যানেল</button>
-          <button class="btn-ghost" onclick="go('deposit')"><i class="fa-solid fa-coins"></i> ডিপোজিট</button>
+          <a href="https://t.me/PulseRentSupport_bot" target="_blank" class="btn-ghost"><i class="fa-solid fa-robot"></i> Live Support</a>
         </div>
       </div>
 
@@ -657,7 +438,7 @@
           <button class="btn-open" onclick="copyNum()">Copy</button>
         </div>
 
-        <form id="depForm" onsubmit="sendProof(event)">
+        <form id="depForm" onsubmit="prepareProof(event)">
           <div class="fg">
             <label>টাকার পরিমাণ (BDT)</label>
             <input type="number" id="amt" class="fc" placeholder="যেমন: 500" min="50" required>
@@ -678,8 +459,8 @@
               <input type="file" id="proofImg" accept="image/jpeg,image/png" onchange="setImgName(this)" required>
             </label>
           </div>
-          <button type="submit" class="btn-cyan" id="sendBtn" style="width:100%;">
-            <i class="fa-solid fa-paper-plane"></i> Submit Proof to Bot
+          <button type="submit" class="btn-cyan" style="width:100%;">
+            <i class="fa-solid fa-copy"></i> Copy Proof & Open Support Bot
           </button>
         </form>
       </div>
@@ -689,7 +470,20 @@
     <section id="page-support" class="page">
       <div class="panel-box">
         <div class="box-head">
-          <h3><i class="fa-solid fa-headset" style="color:var(--cyan);"></i> ডাইরেক্ট অ্যাডমিন সাপোর্ট</h3>
+          <h3><i class="fa-solid fa-headset" style="color:var(--cyan);"></i> লাইভ সাপোর্ট ও অ্যাডমিন</h3>
+        </div>
+
+        <div class="sup-card featured">
+          <div class="sup-top">
+            <div class="sup-avatar"><i class="fa-solid fa-robot"></i></div>
+            <div class="sup-info">
+              <h4>Live Support Bot (Instant)</h4>
+              <span>@PulseRentSupport_bot</span>
+            </div>
+          </div>
+          <a href="https://t.me/PulseRentSupport_bot" target="_blank" class="btn-tg-direct live">
+            <i class="fa-solid fa-message"></i> Send Live Message to Bot
+          </a>
         </div>
 
         <div class="sup-card">
@@ -730,9 +524,12 @@
           <div class="stat-tile"><h3>1,480+</h3><p>Active Buyers</p></div>
           <div class="stat-tile"><h3>5</h3><p>Wingo Panels</p></div>
           <div class="stat-tile"><h3>99.4%</h3><p>Uptime</p></div>
-          <div class="stat-tile"><h3>24/7</h3><p>Support</p></div>
+          <div class="stat-tile"><h3>24/7</h3><p>Live Bot</p></div>
         </div>
-        <div id="recentSales" style="background:var(--surface-2);border-radius:14px;padding:12px;font-size:12px;color:var(--muted);line-height:1.8;"></div>
+        <div style="background:var(--surface-2);border-radius:14px;padding:12px;">
+          <strong style="font-size:12.5px;display:block;margin-bottom:6px;color:var(--cyan);">সাম্প্রতিক প্যাকেজ ও পেমেন্ট ফিড</strong>
+          <div id="recentSales"></div>
+        </div>
       </div>
     </section>
 
@@ -747,9 +544,6 @@
   </nav>
 
   <script>
-    const BOT_TOKEN = "9148834465:AAEA2dN2D_0cQ9AuLmefEjdrJ63yfz4aLBg";
-    const ADMIN_CHAT_ID = "7496172324";
-
     const panels = [
       { name: "ST-TEAM-X1", tag: "Wingo Colour • VIP", url: "https://stteam88.github.io/ST-TEAM-X1/" },
       { name: "ST-TEAM-X2", tag: "Wingo Colour • Signal", url: "https://stteam88.github.io/ST-TEAM-X2/" },
@@ -759,11 +553,11 @@
     ];
 
     const salesFeed = [
-      { user: "017****412", item: "ST-TEAM-X3 Panel", time: "just now" },
-      { user: "018****890", item: "ST-TEAM-X1 Key", time: "1m ago" },
-      { user: "019****331", item: "ST-TEAM-X5 Panel", time: "3m ago" },
-      { user: "016****705", item: "ST-TEAM-X2 Key", time: "5m ago" },
-      { user: "013****918", item: "ST-TEAM-X4 Panel", time: "8m ago" }
+      { user: "017****412", item: "ST-TEAM-X3 Panel", method: "Nagad", time: "just now" },
+      { user: "018****890", item: "ST-TEAM-X1 Key", method: "Rocket", time: "1m ago" },
+      { user: "019****331", item: "ST-TEAM-X5 Panel", method: "Nagad", time: "3m ago" },
+      { user: "016****705", item: "ST-TEAM-X2 Key", method: "Rocket", time: "5m ago" },
+      { user: "013****918", item: "ST-TEAM-X4 Panel", method: "Nagad", time: "8m ago" }
     ];
 
     let curPay = "Nagad";
@@ -783,16 +577,21 @@
         </div>`;
       document.getElementById("homePanelsList").innerHTML = panels.slice(0, 3).map(makeCard).join("");
       document.getElementById("wingoList").innerHTML = panels.map(makeCard).join("");
-      document.getElementById("recentSales").innerHTML =
-        `<strong style="color:#f1f5f9;display:block;margin-bottom:4px;">সাম্প্রতিক প্যানেল অ্যাক্টিভেশন</strong>` +
-        salesFeed.map(s => `• <b>${s.user}</b> — ${s.item} <span style="color:#00e68a;">(${s.time})</span>`).join("<br>");
+      document.getElementById("recentSales").innerHTML = salesFeed.map(s => `
+        <div class="sale-row">
+          <span><b>${s.user}</b> • ${s.item}</span>
+          <span><span class="pay-tag">${s.method}</span> <small style="color:var(--emerald);">${s.time}</small></span>
+        </div>`).join("");
+      document.getElementById("tickerText").textContent =
+        salesFeed.slice(0, 3).map(s => `${s.user} • ${s.method} • ${s.item}`).join("  |  ");
     }
 
     let popupIdx = 0;
     function cyclePopup() {
       const s = salesFeed[popupIdx % salesFeed.length];
       const el = document.getElementById("buyerPopup");
-      document.getElementById("buyerPopupText").textContent = `মাত্র ${s.user} — ${s.item} কিনেছে (${s.time})`;
+      document.getElementById("buyerPopupText").textContent =
+        `মাত্র ${s.user} • ${s.method} থেকে ${s.item} কিনেছে (${s.time})`;
       el.classList.add("show");
       setTimeout(() => el.classList.remove("show"), 3200);
       popupIdx++;
@@ -817,7 +616,7 @@
       const t = document.getElementById("toast");
       t.textContent = msg;
       t.classList.add("show");
-      setTimeout(() => t.classList.remove("show"), 3000);
+      setTimeout(() => t.classList.remove("show"), 3200);
     }
 
     function go(p) {
@@ -854,7 +653,7 @@
       if (inp.files && inp.files[0]) document.getElementById("imgName").textContent = inp.files[0].name;
     }
 
-    async function sendProof(e) {
+    function prepareProof(e) {
       e.preventDefault();
       const amt = document.getElementById("amt").value.trim();
       const last4 = document.getElementById("last4").value.trim();
@@ -865,29 +664,10 @@
       if (!/^[a-zA-Z0-9]{6,}$/.test(trx)) return toast("সঠিক Transaction ID দিন!");
       if (!file || !["image/jpeg", "image/png"].includes(file.type)) return toast("JPG/PNG স্ক্রিনশট দিন!");
 
-      const btn = document.getElementById("sendBtn");
-      btn.disabled = true;
-      btn.textContent = "পাঠানো হচ্ছে...";
-
-      const fd = new FormData();
-      fd.append("chat_id", ADMIN_CHAT_ID);
-      fd.append("photo", file);
-      fd.append("caption", `🔔 *PulseRent Proof*\nMethod: ${curPay}\nAmount: ${amt} BDT\nLast 4: \`${last4}\`\nTrxID: \`${trx}\``);
-      fd.append("parse_mode", "Markdown");
-
-      try {
-        const res = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendPhoto`, { method: "POST", body: fd });
-        const data = await res.json();
-        if (data.ok) {
-          toast("✅ সাকসেসফুলি সাবমিট হয়েছে!");
-          document.getElementById("depForm").reset();
-          document.getElementById("imgName").textContent = "স্ক্রিনশট সিলেক্ট করুন";
-        } else toast("বটে পাঠাতে সমস্যা হয়েছে!");
-      } catch {
-        toast("নেটওয়ার্ক সমস্যা!");
-      }
-      btn.disabled = false;
-      btn.innerHTML = `<i class="fa-solid fa-paper-plane"></i> Submit Proof to Bot`;
+      const summary = `PulseRent Deposit Proof\nMethod: ${curPay}\nAmount: ${amt} BDT\nLast 4: ${last4}\nTrxID: ${trx}\nScreenshot: ${file.name}`;
+      navigator.clipboard?.writeText(summary);
+      toast("তথ্য কপি হয়েছে! এখন Live Support Bot-এ গিয়ে স্ক্রিনশটসহ পেস্ট করুন।");
+      window.open("https://t.me/PulseRentSupport_bot", "_blank");
     }
 
     renderPanels();
