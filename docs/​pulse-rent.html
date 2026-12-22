@@ -2,397 +2,1196 @@
 <html lang="bn">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
-  <title>PulseRent — Mini App Panel Store</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>PulseRent | Premium Gaming Panels</title>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <style>
     :root {
-      --bg: #07080a;
-      --surface: #111318;
-      --surface-2: #171a21;
+      --bg-dark: #090714;
+      --bg-card: #131126;
+      --bg-card-hover: #1a1733;
+      --accent-orange: #ff5520;
+      --accent-gradient: linear-gradient(135deg, #ff6a2b, #ff2e5b);
+      --accent-blue: #229ED9;
+      --accent-purple: #8b5cf6;
+      --text-main: #ffffff;
+      --text-muted: #9894b3;
       --border: rgba(255, 255, 255, 0.08);
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #f59e0b;
-      --accent-2: #fbbf24;
-      --blue: #3b82f6;
-      --green: #10b981;
+      --success: #10b981;
+      --danger: #ef4444;
     }
 
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    body {
+    * {
+      box-sizing: border-box;
       margin: 0;
-      background: radial-gradient(circle at 50% -10%, rgba(245, 158, 11, 0.16), transparent 45%), var(--bg);
-      color: var(--text);
-      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      padding-bottom: 84px;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      font-family: 'Poppins', 'Hind Siliguri', sans-serif;
     }
 
-    .app-shell {
-      max-width: 480px;
-      margin: 0 auto;
+    body {
+      background-color: var(--bg-dark);
+      background-image: 
+        radial-gradient(circle at 10% 10%, rgba(139, 92, 246, 0.12), transparent 35%),
+        radial-gradient(circle at 90% 80%, rgba(255, 85, 32, 0.10), transparent 35%);
+      color: var(--text-main);
       min-height: 100vh;
-      background: linear-gradient(180deg, rgba(17, 19, 24, 0.72) 0%, var(--bg) 32%);
-      border-left: 1px solid var(--border);
-      border-right: 1px solid var(--border);
+      padding-bottom: 85px;
+      overflow-x: hidden;
     }
 
-    /* Top Bar */
-    .topbar {
+    /* Top Header */
+    .top-header {
       position: sticky;
       top: 0;
-      z-index: 20;
+      z-index: 50;
+      background: rgba(9, 7, 20, 0.85);
       backdrop-filter: blur(14px);
-      background: rgba(7, 8, 10, 0.85);
       border-bottom: 1px solid var(--border);
-      padding: 12px 16px;
+      padding: 14px 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
       gap: 10px;
     }
-    .brand-wrap { display: flex; align-items: center; gap: 10px; }
-    .brand-badge {
-      width: 34px; height: 34px; border-radius: 10px;
-      background: linear-gradient(135deg, #f59e0b, #ea580c);
-      display: grid; place-items: center; font-weight: 900; color: #090a0d; font-size: 15px;
-      box-shadow: 0 6px 20px rgba(245, 158, 11, 0.35);
-    }
-    .brand-title { font-weight: 800; font-size: 15px; letter-spacing: -0.2px; display: flex; align-items: center; gap: 6px; }
-    .verified {
-      display: inline-grid; place-items: center; width: 16px; height: 16px; border-radius: 50%;
-      background: var(--blue); color: #fff; font-size: 10px; font-weight: 900;
-    }
-    .brand-sub { font-size: 11px; color: var(--muted); }
-    .support-pill {
-      text-decoration: none;
-      background: rgba(16, 185, 129, 0.14);
-      border: 1px solid rgba(16, 185, 129, 0.35);
-      color: #6ee7b7;
-      padding: 7px 11px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-      white-space: nowrap;
-    }
 
-    /* Hero Card */
-    .hero {
-      padding: 20px 16px 12px;
-      text-align: center;
-    }
-    .hero-vault {
-      width: 112px; height: 84px; margin: 0 auto 12px;
-      border-radius: 24px;
-      background: radial-gradient(circle at 50% 35%, rgba(251, 191, 36, 0.35), rgba(245, 158, 11, 0.05) 70%);
-      border: 1px solid rgba(251, 191, 36, 0.25);
-      display: grid; place-items: center;
-      position: relative;
-      box-shadow: 0 18px 40px rgba(245, 158, 11, 0.18);
-    }
-    .vault-tag {
-      position: absolute; bottom: -8px; right: 8px;
-      background: #0f172a; border: 1px solid rgba(251, 191, 36, 0.5);
-      color: var(--accent-2); font-size: 11px; font-weight: 800; padding: 2px 7px; border-radius: 999px;
-    }
-    .hero h1 { margin: 0; font-size: 20px; line-height: 1.25; font-weight: 800; }
-    .hero h1 span { color: var(--accent-2); }
-    .hero p { margin: 6px 0 14px; font-size: 12.5px; color: var(--muted); }
-    .cta-glow {
-      width: 100%;
-      border: 0;
-      border-radius: 14px;
-      padding: 13px 16px;
-      font-size: 14px;
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--accent-gradient);
+      display: flex;
+      align-items: center;
+      justify-content: center;
       font-weight: 800;
-      color: #090a0d;
-      background: linear-gradient(90deg, #f59e0b, #fbbf24);
-      box-shadow: 0 10px 28px rgba(245, 158, 11, 0.32);
+      font-size: 18px;
+      box-shadow: 0 4px 15px rgba(255, 85, 32, 0.35);
+    }
+
+    .brand-text h1 {
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      line-height: 1.1;
+    }
+
+    .brand-text span {
+      font-size: 11px;
+      color: var(--success);
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .brand-text span::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      background: var(--success);
+      border-radius: 50%;
+      box-shadow: 0 0 8px var(--success);
+    }
+
+    .header-badge {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #fbbf24;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* Container */
+    .container {
+      max-width: 500px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* Pages */
+    .page {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Banner Card */
+    .hero-banner {
+      background: linear-gradient(135deg, #1d1638, #121024);
+      border: 1px solid rgba(139, 92, 246, 0.25);
+      border-radius: 20px;
+      padding: 18px;
+      margin-bottom: 18px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-banner::after {
+      content: '';
+      position: absolute;
+      top: -30px;
+      right: -30px;
+      width: 110px;
+      height: 110px;
+      background: radial-gradient(circle, rgba(255, 85, 32, 0.25), transparent 70%);
+      border-radius: 50%;
+    }
+
+    .hero-banner h2 {
+      font-size: 18px;
+      margin-bottom: 6px;
+      font-weight: 700;
+    }
+
+    .hero-banner p {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin-bottom: 14px;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-primary {
+      background: var(--accent-gradient);
+      color: white;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      text-decoration: none;
+      box-shadow: 0 4px 14px rgba(255, 85, 32, 0.3);
+      transition: transform 0.15s;
     }
 
-    /* Quick Grid (like Bybit feature icons) */
-    .quick-grid {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
+    .btn-primary:active { transform: scale(0.96); }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.08);
+      color: white;
+      border: 1px solid var(--border);
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      text-decoration: none;
+    }
+
+    /* Section Title */
+    .section-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .section-header h3 {
+      font-size: 16px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .count-pill {
+      background: rgba(255, 255, 255, 0.07);
+      padding: 4px 10px;
+      border-radius: 12px;
+      font-size: 11px;
+      color: #fbbf24;
+      font-weight: 600;
+    }
+
+    /* Category Scroll */
+    .cat-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+      scrollbar-width: none;
+    }
+
+    .cat-tabs::-webkit-scrollbar { display: none; }
+
+    .cat-btn {
+      white-space: nowrap;
+      padding: 8px 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
       gap: 6px;
-      padding: 14px 12px 8px;
-    }
-    .quick-item {
-      background: transparent; border: 0; color: var(--text); cursor: pointer;
-      display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 6px 2px;
-    }
-    .quick-icon {
-      width: 44px; height: 44px; border-radius: 14px;
-      background: var(--surface); border: 1px solid var(--border);
-      display: grid; place-items: center; font-size: 18px;
-    }
-    .quick-item span { font-size: 10.5px; color: #cbd5e1; font-weight: 600; text-align: center; line-height: 1.15; }
-
-    /* Promo Banner */
-    .banner {
-      margin: 10px 16px 14px;
-      padding: 14px;
-      border-radius: 16px;
-      background: linear-gradient(120deg, rgba(245, 158, 11, 0.14), rgba(23, 26, 33, 0.95) 55%);
-      border: 1px solid rgba(245, 158, 11, 0.25);
-      display: flex; justify-content: space-between; align-items: center; gap: 12px;
-    }
-    .banner-kicker { font-size: 11px; color: var(--accent-2); font-weight: 700; }
-    .banner-title { font-size: 13.5px; font-weight: 700; margin-top: 3px; line-height: 1.35; }
-    .banner-btn {
-      width: 34px; height: 34px; border-radius: 999px; border: 1px solid var(--border);
-      background: rgba(255,255,255,0.06); color: #fff; font-weight: 800; cursor: pointer; flex-shrink: 0;
+      transition: all 0.2s;
     }
 
-    /* Filter Tabs */
-    .tabs {
-      display: flex; gap: 18px; padding: 0 16px; border-bottom: 1px solid var(--border);
-    }
-    .tab {
-      background: none; border: 0; color: var(--muted); font-weight: 700; font-size: 14px;
-      padding: 10px 0; cursor: pointer; position: relative;
-    }
-    .tab.active { color: #fff; }
-    .tab.active::after {
-      content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2.5px;
-      background: var(--accent-2); border-radius: 999px;
+    .cat-btn.active {
+      background: var(--accent-gradient);
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 4px 12px rgba(255, 85, 32, 0.25);
     }
 
-    /* Panel Cards */
-    .list { padding: 12px 16px; display: flex; flex-direction: column; gap: 10px; }
+    /* Panel Item Card (Reference style) */
     .panel-card {
-      background: var(--surface);
+      background: #18152e;
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 14px;
+      padding: 13px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-    }
-    .panel-title { font-size: 14.5px; font-weight: 800; display: flex; align-items: center; gap: 7px; }
-    .chip {
-      font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 999px;
-      background: rgba(59, 130, 246, 0.16); color: #93c5fd;
-    }
-    .chip.hot { background: rgba(245, 158, 11, 0.18); color: var(--accent-2); }
-    .panel-sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
-    .panel-right { text-align: right; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
-    .price { font-size: 14px; font-weight: 900; color: #fff; }
-    .buy-btn {
-      border: 0; border-radius: 10px; padding: 7px 12px; font-size: 12px; font-weight: 800;
-      background: var(--accent); color: #090a0d; cursor: pointer;
+      margin-bottom: 11px;
+      transition: background 0.2s;
     }
 
-    /* Bottom Nav */
+    .panel-card:last-child { margin-bottom: 0; }
+
+    .panel-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .panel-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 13px;
+      background: rgba(255, 85, 32, 0.14);
+      color: #ff6a2b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .panel-icon.blue { background: rgba(34, 158, 217, 0.15); color: #38bdf8; }
+    .panel-icon.green { background: rgba(16, 185, 129, 0.15); color: #34d399; }
+    .panel-icon.purple { background: rgba(139, 92, 246, 0.15); color: #a78bfa; }
+
+    .panel-info h4 {
+      font-size: 14.5px;
+      font-weight: 600;
+      margin-bottom: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .panel-info p {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--success);
+      display: inline-block;
+    }
+
+    .btn-open {
+      background: var(--accent-gradient);
+      color: #fff;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      flex-shrink: 0;
+      box-shadow: 0 3px 10px rgba(255, 85, 32, 0.25);
+    }
+
+    .btn-open.gray {
+      background: rgba(255, 255, 255, 0.1);
+      box-shadow: none;
+      color: #cbd5e1;
+    }
+
+    /* Offline Box */
+    .offline-box {
+      text-align: center;
+      padding: 32px 18px;
+      background: #18152e;
+      border: 1px dashed rgba(239, 68, 68, 0.4);
+      border-radius: 16px;
+    }
+
+    .offline-box i {
+      font-size: 38px;
+      color: #f59e0b;
+      margin-bottom: 12px;
+    }
+
+    .offline-box h4 {
+      font-size: 16px;
+      margin-bottom: 6px;
+      color: #fef3c7;
+    }
+
+    .offline-box p {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* Deposit Grid */
+    .pay-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .pay-card {
+      background: #18152e;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 10px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s;
+      position: relative;
+    }
+
+    .pay-card.selected {
+      border-color: var(--accent-orange);
+      background: rgba(255, 85, 32, 0.09);
+    }
+
+    .pay-card.disabled {
+      opacity: 0.65;
+    }
+
+    .pay-badge {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      font-size: 9px;
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    .pay-badge.active { background: rgba(16, 185, 129, 0.2); color: #34d399; }
+    .pay-badge.off { background: rgba(239, 68, 68, 0.2); color: #f87171; }
+
+    .pay-card h4 { font-size: 14px; margin-top: 4px; }
+    .pay-card span { font-size: 11px; color: var(--text-muted); }
+
+    /* Payment Number Box */
+    .number-box {
+      background: rgba(255, 85, 32, 0.08);
+      border: 1px solid rgba(255, 85, 32, 0.3);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .number-box .num-label { font-size: 11px; color: var(--text-muted); }
+    .number-box .num-val { font-size: 18px; font-weight: 700; letter-spacing: 0.5px; color: #fff; }
+
+    .copy-btn {
+      background: var(--accent-gradient);
+      color: white;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Form Controls */
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #e2e8f0;
+    }
+
+    .form-control {
+      width: 100%;
+      background: #0e0c1d;
+      border: 1px solid var(--border);
+      color: #fff;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .form-control:focus {
+      border-color: var(--accent-orange);
+    }
+
+    .file-upload-box {
+      border: 1.5px dashed rgba(255, 255, 255, 0.2);
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+      background: #0e0c1d;
+      cursor: pointer;
+    }
+
+    .file-upload-box i { font-size: 24px; color: var(--accent-orange); margin-bottom: 6px; }
+    .file-upload-box p { font-size: 12px; color: var(--text-muted); }
+    .file-upload-box input { display: none; }
+
+    /* Stats Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .stat-card {
+      background: #18152e;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 12px;
+      text-align: center;
+    }
+
+    .stat-card h3 { font-size: 22px; color: #ff6a2b; font-weight: 700; }
+    .stat-card p { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+
+    /* Bottom Navigation */
     .bottom-nav {
-      position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
-      width: 100%; max-width: 480px;
-      background: rgba(11, 13, 17, 0.94); backdrop-filter: blur(14px);
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(16, 14, 30, 0.94);
+      backdrop-filter: blur(15px);
       border-top: 1px solid var(--border);
-      display: grid; grid-template-columns: repeat(5, 1fr); padding: 8px 4px 10px;
-      z-index: 30;
+      display: flex;
+      justify-content: space-around;
+      padding: 10px 6px 12px;
+      z-index: 90;
+      max-width: 500px;
+      margin: 0 auto;
     }
-    .nav-btn {
-      background: none; border: 0; color: var(--muted); font-size: 10.5px; font-weight: 700;
-      display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer;
-    }
-    .nav-btn.active { color: var(--accent-2); }
 
-    /* Modal */
-    dialog {
-      border: 1px solid var(--border); border-radius: 20px; padding: 18px;
-      background: var(--surface-2); color: var(--text); max-width: 400px; width: 92%;
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 500;
+      cursor: pointer;
+      padding: 4px 10px;
+      border-radius: 10px;
+      transition: all 0.2s;
+      position: relative;
     }
-    dialog::backdrop { background: rgba(0,0,0,0.72); backdrop-filter: blur(4px); }
-    label { display: block; font-size: 12px; color: #cbd5e1; font-weight: 700; margin-top: 10px; }
-    input, select {
-      width: 100%; margin-top: 5px; padding: 10px 12px; border-radius: 10px;
-      border: 1px solid var(--border); background: #0c0e13; color: #fff; font-size: 13px;
+
+    .nav-item i { font-size: 19px; }
+
+    .nav-item.active {
+      color: #fff;
     }
-    .modal-row { display: flex; gap: 8px; margin-top: 16px; }
-    .btn-cancel { flex: 1; padding: 11px; border-radius: 11px; border: 1px solid var(--border); background: transparent; color: #cbd5e1; font-weight: 700; cursor: pointer; }
-    .btn-send { flex: 2; padding: 11px; border-radius: 11px; border: 0; background: linear-gradient(90deg, #f59e0b, #fbbf24); color: #090a0d; font-weight: 800; cursor: pointer; }
+
+    .nav-item.active i {
+      color: var(--accent-orange);
+    }
+
+    .nav-item.active::after {
+      content: '';
+      width: 5px;
+      height: 5px;
+      background: var(--accent-orange);
+      border-radius: 50%;
+      position: absolute;
+      bottom: -4px;
+    }
+
+    /* Telegram Lock Overlay */
+    #tgLockModal {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 4, 12, 0.95);
+      backdrop-filter: blur(12px);
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .lock-card {
+      background: #141129;
+      border: 1px solid rgba(34, 158, 217, 0.35);
+      border-radius: 24px;
+      padding: 28px 22px;
+      max-width: 390px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    }
+
+    .tg-icon-circle {
+      width: 72px;
+      height: 72px;
+      background: linear-gradient(135deg, #229ED9, #1d4ed8);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 34px;
+      margin: 0 auto 16px;
+      box-shadow: 0 0 25px rgba(34, 158, 217, 0.4);
+    }
+
+    .lock-card h2 { font-size: 20px; margin-bottom: 8px; }
+    .lock-card p { font-size: 13px; color: var(--text-muted); line-height: 1.6; margin-bottom: 20px; }
+
+    .btn-tg {
+      width: 100%;
+      background: #229ED9;
+      color: #fff;
+      border: none;
+      padding: 13px;
+      border-radius: 14px;
+      font-size: 14.5px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      margin-bottom: 10px;
+      cursor: pointer;
+    }
+
+    .btn-verify {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border);
+      color: #fff;
+      padding: 12px;
+      border-radius: 14px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Toast / Alert Popup */
+    #toast {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-100px);
+      background: #1e1b36;
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 14px;
+      font-size: 13px;
+      font-weight: 500;
+      border: 1px solid var(--border);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+      z-index: 1000;
+      transition: transform 0.3s ease;
+      max-width: 90%;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    #toast.show { transform: translateX(-50%) translateY(0); }
+    #toast.error { border-color: var(--danger); background: #2c1218; color: #fecaca; }
+    #toast.success { border-color: var(--success); background: #0f2922; color: #a7f3d0; }
+    #toast.warn { border-color: #f59e0b; background: #2b2110; color: #fde68a; }
   </style>
 </head>
 <body>
-  <div class="app-shell">
-    <header class="topbar">
-      <div class="brand-wrap">
-        <div class="brand-badge">P</div>
-        <div>
-          <div class="brand-title">PulseRent Mini App <span class="verified">✓</span></div>
-          <div class="brand-sub">Direct Key Vault • Manual Verify</div>
-        </div>
+
+  <!-- Toast Notification -->
+  <div id="toast"></div>
+
+  <!-- Telegram Channel Lock Modal -->
+  <div id="tgLockModal">
+    <div class="lock-card">
+      <div class="tg-icon-circle">
+        <i class="fa-brands fa-telegram"></i>
       </div>
-      <a class="support-pill" href="https://t.me/your_telegram" target="_blank" rel="noopener">Live Support</a>
-    </header>
-
-    <section class="hero">
-      <div class="hero-vault">
-        <span style="font-size:38px;">🔐</span>
-        <span class="vault-tag">v2.4</span>
-      </div>
-      <h1>Exclusive Panel Access — <span>Up to 1:50</span> Slots</h1>
-      <p>Clean dark vault interface with instant key request & Telegram proof verification.</p>
-      <button class="cta-glow" id="featuredBtn">Unlock Starter Pass (20 BDT)</button>
-    </section>
-
-    <section class="quick-grid">
-      <button class="quick-item" data-filter="All"><div class="quick-icon">⚡</div><span>All Panels</span></button>
-      <button class="quick-item" data-filter="Hot"><div class="quick-icon">🔥</div><span>Hot Slots</span></button>
-      <button class="quick-item" data-filter="New"><div class="quick-icon">✨</div><span>New Drops</span></button>
-      <button class="quick-item" id="quickKey"><div class="quick-icon">🗝️</div><span>Key Check</span></button>
-      <button class="quick-item" id="quickSupport"><div class="quick-icon">💬</div><span>Telegram</span></button>
-    </section>
-
-    <section class="banner">
-      <div>
-        <div class="banner-kicker">Session Drop • 1/3</div>
-        <div class="banner-title">Bundle Pass active — manual bKash & Nagad unlock available.</div>
-      </div>
-      <button class="banner-btn" id="bannerBuy">→</button>
-    </section>
-
-    <div class="tabs" id="tabs">
-      <button class="tab active" data-tab="All">Hot</button>
-      <button class="tab" data-tab="New">New</button>
-      <button class="tab" data-tab="Bundle">Bundles</button>
+      <h2>PulseRent Official</h2>
+      <p>ওয়েবসাইটটি ব্যবহার করতে এবং সকল প্রিমিয়াম প্যানেল দেখতে প্রথমে আমাদের অফিসিয়াল টেলিগ্রাম চ্যানেলে জয়েন করুন, তারপর ভেরিফাই করুন।</p>
+      
+      <a href="https://t.me/PulseRentOfficial" target="_blank" class="btn-tg" id="joinChannelBtn" onclick="markChannelClicked()">
+        <i class="fa-brands fa-telegram"></i> Join Official Channel
+      </a>
+      <button class="btn-verify" id="verifyBtn" onclick="verifyChannelJoin()">
+        <i class="fa-solid fa-shield-halved"></i> Verify Join
+      </button>
     </div>
-
-    <section class="list" id="panelList"></section>
   </div>
 
+  <!-- Top Header -->
+  <header class="top-header">
+    <div class="brand">
+      <div class="brand-logo">P</div>
+      <div class="brand-text">
+        <h1>PulseRent</h1>
+        <span>Server Online</span>
+      </div>
+    </div>
+    <div class="header-badge">
+      <i class="fa-solid fa-crown"></i> VIP Panels
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ================= PAGE 1: HOME ================= -->
+    <section id="page-home" class="page active">
+      <div class="hero-banner">
+        <h2>প্রিমিয়াম গেমিং প্যানেল হাব 🚀</h2>
+        <p>Wingo, Aviator, Crash ও অন্যান্য গেমের ভেরিফাইড প্যানেল। অ্যাক্সেস কী বা পাসওয়ার্ড নিতে ডিপোজিট করুন অথবা অ্যাডমিনের সাথে কথা বলুন।</p>
+        <div class="hero-btns">
+          <button class="btn-primary" onclick="switchPage('panels')">
+            <i class="fa-solid fa-rocket"></i> প্যানেল দেখুন
+          </button>
+          <button class="btn-secondary" onclick="switchPage('deposit')">
+            <i class="fa-solid fa-wallet"></i> ডিপোজিট
+          </button>
+        </div>
+      </div>
+
+      <div class="section-box">
+        <div class="section-header">
+          <h3><i class="fa-solid fa-fire" style="color:#ff5520;"></i> Wingo Live Panels</h3>
+          <span class="count-pill">5 Active</span>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-left">
+            <div class="panel-icon"><i class="fa-solid fa-bolt"></i></div>
+            <div class="panel-info">
+              <h4>ST-TEAM-X1 (Wingo)</h4>
+              <p><span class="status-dot"></span> Online • Key Required</p>
+            </div>
+          </div>
+          <a href="https://stteam88.github.io/ST-TEAM-X1/" target="_blank" class="btn-open">Open</a>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-left">
+            <div class="panel-icon purple"><i class="fa-solid fa-gem"></i></div>
+            <div class="panel-info">
+              <h4>ST-TEAM-X2 (Wingo)</h4>
+              <p><span class="status-dot"></span> Online • Key Required</p>
+            </div>
+          </div>
+          <a href="https://stteam88.github.io/ST-TEAM-X2/" target="_blank" class="btn-open">Open</a>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-left">
+            <div class="panel-icon green"><i class="fa-solid fa-chart-line"></i></div>
+            <div class="panel-info">
+              <h4>ST-TEAM-X3 (Wingo)</h4>
+              <p><span class="status-dot"></span> Online • Key Required</p>
+            </div>
+          </div>
+          <a href="https://stteam88.github.io/ST-TEAM-X3/" target="_blank" class="btn-open">Open</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PAGE 2: PANELS ================= -->
+    <section id="page-panels" class="page">
+      <div class="section-box">
+        <div class="section-header">
+          <h3><i class="fa-solid fa-layer-group" style="color:#a78bfa;"></i> সকল প্যানেল ক্যাটাগরি</h3>
+        </div>
+
+        <div class="cat-tabs">
+          <button class="cat-btn active" onclick="selectCategory('wingo', this)">
+            <i class="fa-solid fa-circle-dot"></i> Wingo (5)
+          </button>
+          <button class="cat-btn" onclick="selectCategory('aviator', this)">
+            <i class="fa-solid fa-plane-departure"></i> Aviator
+          </button>
+          <button class="cat-btn" onclick="selectCategory('crash', this)">
+            <i class="fa-solid fa-meteor"></i> Crash Games
+          </button>
+          <button class="cat-btn" onclick="selectCategory('winbox', this)">
+            <i class="fa-solid fa-box-open"></i> WinBox
+          </button>
+          <button class="cat-btn" onclick="selectCategory('binary', this)">
+            <i class="fa-solid fa-arrow-trend-up"></i> Binary
+          </button>
+        </div>
+
+        <!-- Category Content -->
+        <div id="cat-wingo" class="cat-content">
+          <div class="panel-card">
+            <div class="panel-left">
+              <div class="panel-icon"><i class="fa-solid fa-1"></i></div>
+              <div class="panel-info">
+                <h4>ST-TEAM-X1 Panel</h4>
+                <p><span class="status-dot"></span> Colour Trading • Active</p>
+              </div>
+            </div>
+            <a href="https://stteam88.github.io/ST-TEAM-X1/" target="_blank" class="btn-open">Open</a>
+          </div>
+          <div class="panel-card">
+            <div class="panel-left">
+              <div class="panel-icon blue"><i class="fa-solid fa-2"></i></div>
+              <div class="panel-info">
+                <h4>ST-TEAM-X2 Panel</h4>
+                <p><span class="status-dot"></span> Colour Trading • Active</p>
+              </div>
+            </div>
+            <a href="https://stteam88.github.io/ST-TEAM-X2/" target="_blank" class="btn-open">Open</a>
+          </div>
+          <div class="panel-card">
+            <div class="panel-left">
+              <div class="panel-icon green"><i class="fa-solid fa-3"></i></div>
+              <div class="panel-info">
+                <h4>ST-TEAM-X3 Panel</h4>
+                <p><span class="status-dot"></span> Colour Trading • Active</p>
+              </div>
+            </div>
+            <a href="https://stteam88.github.io/ST-TEAM-X3/" target="_blank" class="btn-open">Open</a>
+          </div>
+          <div class="panel-card">
+            <div class="panel-left">
+              <div class="panel-icon purple"><i class="fa-solid fa-4"></i></div>
+              <div class="panel-info">
+                <h4>ST-TEAM-X4 Panel</h4>
+                <p><span class="status-dot"></span> Colour Trading • Active</p>
+              </div>
+            </div>
+            <a href="https://stteam88.github.io/ST-TEAM-X4/" target="_blank" class="btn-open">Open</a>
+          </div>
+          <div class="panel-card">
+            <div class="panel-left">
+              <div class="panel-icon"><i class="fa-solid fa-5"></i></div>
+              <div class="panel-info">
+                <h4>ST-TEAM-X5 Panel</h4>
+                <p><span class="status-dot"></span> Colour Trading • Active</p>
+              </div>
+            </div>
+            <a href="https://stteam88.github.io/ST-TEAM-X5/" target="_blank" class="btn-open">Open</a>
+          </div>
+        </div>
+
+        <div id="cat-offline" class="cat-content" style="display:none;">
+          <div class="offline-box">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+            <h4 id="offlineTitle">সার্ভার আপাতত বন্ধ আছে!</h4>
+            <p>এই ক্যাটাগরির সার্ভার আপডেট ও মেইনটেনেন্সের কাজ চলছে। খুব শীঘ্রই আবার চালু করা হবে। আপাতত <strong>Wingo</strong> প্যানেলগুলো ব্যবহার করুন।</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PAGE 3: DEPOSIT ================= -->
+    <section id="page-deposit" class="page">
+      <div class="section-box">
+        <div class="section-header">
+          <h3><i class="fa-solid fa-wallet" style="color:#ff5520;"></i> ডিপোজিট ও কী অর্ডার</h3>
+        </div>
+
+        <p style="font-size:12.5px; color:var(--text-muted); margin-bottom:12px;">পেমেন্ট মেথড সিলেক্ট করুন:</p>
+
+        <div class="pay-grid">
+          <div class="pay-card selected" id="method-nagad" onclick="selectPayment('Nagad', true)">
+            <span class="pay-badge active">Active</span>
+            <i class="fa-solid fa-mobile-screen-button" style="font-size:22px; color:#ff6a2b;"></i>
+            <h4>Nagad (নগদ)</h4>
+            <span>Send Money</span>
+          </div>
+
+          <div class="pay-card" id="method-rocket" onclick="selectPayment('Rocket', true)">
+            <span class="pay-badge active">Active</span>
+            <i class="fa-solid fa-paper-plane" style="font-size:22px; color:#a855f7;"></i>
+            <h4>Rocket (রকেট)</h4>
+            <span>Send Money</span>
+          </div>
+
+          <div class="pay-card disabled" onclick="selectPayment('bKash', false)">
+            <span class="pay-badge off">OFF</span>
+            <i class="fa-solid fa-ban" style="font-size:22px; color:#e11d48;"></i>
+            <h4>bKash (বিকাশ)</h4>
+            <span>Maintenance</span>
+          </div>
+
+          <div class="pay-card disabled" onclick="selectPayment('Binance', false)">
+            <span class="pay-badge off">OFF</span>
+            <i class="fa-solid fa-coins" style="font-size:22px; color:#eab308;"></i>
+            <h4>Binance (USDT)</h4>
+            <span>Maintenance</span>
+          </div>
+        </div>
+
+        <!-- Number Display -->
+        <div class="number-box">
+          <div>
+            <div class="num-label"><span id="selectedMethodName">Nagad</span> Personal Number</div>
+            <div class="num-val" id="payNumber">01915192208</div>
+          </div>
+          <button class="copy-btn" onclick="copyNumber()">
+            <i class="fa-regular fa-copy"></i> Copy
+          </button>
+        </div>
+
+        <!-- Proof Submit Form -->
+        <form id="depositForm" onsubmit="submitDeposit(event)">
+          <div class="form-group">
+            <label>আপনার টাকার পরিমাণ (Amount in BDT) *</label>
+            <input type="number" id="depAmount" class="form-control" placeholder="যেমন: 500" min="50" required>
+          </div>
+
+          <div class="form-group">
+            <label>যে নাম্বার থেকে পাঠিয়েছেন তার শেষ ৪ সংখ্যা (Exact 4 Digits) *</label>
+            <input type="text" id="last4" class="form-control" placeholder="যেমন: 2208" maxlength="4" inputmode="numeric" required>
+          </div>
+
+          <div class="form-group">
+            <label>ট্রানজেকশন আইডি (Transaction ID) *</label>
+            <input type="text" id="trxId" class="form-control" placeholder="যেমন: 72K9A4LM" required>
+          </div>
+
+          <div class="form-group">
+            <label>পেমেন্টের সঠিক স্ক্রিনশট আপলোড করুন *</label>
+            <label class="file-upload-box" for="proofFile">
+              <i class="fa-solid fa-cloud-arrow-up"></i>
+              <p id="fileLabel">স্ক্রিনশট সিলেক্ট করতে এখানে ক্লিক করুন (JPG/PNG)</p>
+              <input type="file" id="proofFile" accept="image/png, image/jpeg, image/jpg" onchange="updateFileLabel(this)" required>
+            </label>
+          </div>
+
+          <button type="submit" class="btn-primary" id="submitBtn" style="width:100%; padding:13px; font-size:15px;">
+            <i class="fa-solid fa-paper-plane"></i> Submit Payment Proof
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ================= PAGE 4: SUPPORT ================= -->
+    <section id="page-support" class="page">
+      <div class="section-box">
+        <div class="section-header">
+          <h3><i class="fa-solid fa-headset" style="color:#38bdf8;"></i> অ্যাডমিন সাপোর্ট</h3>
+        </div>
+        <p style="font-size:13px; color:var(--text-muted); margin-bottom:16px;">প্যানেলের পাসওয়ার্ড/কী নিতে বা যেকোনো সমস্যায় সরাসরি আমাদের অ্যাডমিনদের সাথে টেলিগ্রামে যোগাযোগ করুন:</p>
+
+        <div class="panel-card">
+          <div class="panel-left">
+            <div class="panel-icon blue"><i class="fa-solid fa-user-shield"></i></div>
+            <div class="panel-info">
+              <h4>Admin 1 (@PulseRentADM01)</h4>
+              <p><span class="status-dot"></span> Online • Fast Reply</p>
+            </div>
+          </div>
+          <a href="https://t.me/PulseRentADM01" target="_blank" class="btn-open">Message</a>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-left">
+            <div class="panel-icon purple"><i class="fa-solid fa-user-tie"></i></div>
+            <div class="panel-info">
+              <h4>Admin 2 (@PulseRentADM02)</h4>
+              <p><span class="status-dot"></span> Online • Support</p>
+            </div>
+          </div>
+          <a href="https://t.me/PulseRentADM02" target="_blank" class="btn-open">Message</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PAGE 5: STATS ================= -->
+    <section id="page-stats" class="page">
+      <div class="section-box">
+        <div class="section-header">
+          <h3><i class="fa-solid fa-chart-simple" style="color:#34d399;"></i> PulseRent Live Stats</h3>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <h3>1,480+</h3>
+            <p>মোট অ্যাক্টিভ ইউজার</p>
+          </div>
+          <div class="stat-card">
+            <h3>5</h3>
+            <p>লাইভ প্যানেল</p>
+          </div>
+          <div class="stat-card">
+            <h3>99.4%</h3>
+            <p>সার্ভার আপটাইম</p>
+          </div>
+          <div class="stat-card">
+            <h3>24/7</h3>
+            <p>অ্যাডমিন সাপোর্ট</p>
+          </div>
+        </div>
+        <div style="background:#18152e; padding:14px; border-radius:14px; border:1px solid var(--border); font-size:12.5px; color:var(--text-muted); line-height:1.6;">
+          <i class="fa-solid fa-shield-check" style="color:#34d399;"></i> আমাদের সকল প্যানেল ও পেমেন্ট ম্যানুয়ালি অ্যাডমিন দ্বারা যাচাই করা হয়। ফেক ট্রানজেকশন বা ভুল স্ক্রিনশট দিলে আইডি ব্লক করে দেওয়া হবে।
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Bottom Navigation Bar -->
   <nav class="bottom-nav">
-    <button class="nav-btn active" data-nav="home"><span>🏠</span><span>Home</span></button>
-    <button class="nav-btn" data-nav="panels"><span>🎛️</span><span>Panels</span></button>
-    <button class="nav-btn" data-nav="keys"><span>🔑</span><span>Keys</span></button>
-    <button class="nav-btn" data-nav="orders"><span>🧾</span><span>Orders</span></button>
-    <button class="nav-btn" data-nav="support"><span>🎧</span><span>Support</span></button>
+    <div class="nav-item active" onclick="switchPage('home')" id="nav-home">
+      <i class="fa-solid fa-house"></i>
+      <span>Home</span>
+    </div>
+    <div class="nav-item" onclick="switchPage('panels')" id="nav-panels">
+      <i class="fa-solid fa-gamepad"></i>
+      <span>Panels</span>
+    </div>
+    <div class="nav-item" onclick="switchPage('deposit')" id="nav-deposit">
+      <i class="fa-solid fa-wallet"></i>
+      <span>Deposit</span>
+    </div>
+    <div class="nav-item" onclick="switchPage('support')" id="nav-support">
+      <i class="fa-solid fa-headset"></i>
+      <span>Support</span>
+    </div>
+    <div class="nav-item" onclick="switchPage('stats')" id="nav-stats">
+      <i class="fa-solid fa-chart-line"></i>
+      <span>Stats</span>
+    </div>
   </nav>
 
-  <dialog id="checkoutModal">
-    <form method="dialog" id="checkoutForm">
-      <div style="font-size:16px;font-weight:800;" id="mTitle">Unlock Panel</div>
-      <div style="font-size:12.5px;color:#94a3b8;margin-top:3px;" id="mMeta"></div>
-
-      <label>Telegram @username or ID</label>
-      <input type="text" id="mUser" required />
-
-      <label>Payment Method</label>
-      <select id="mMethod">
-        <option value="bKash">bKash</option>
-        <option value="Nagad">Nagad</option>
-      </select>
-
-      <label>Transaction ID / Proof</label>
-      <input type="text" id="mTrx" required />
-
-      <div class="modal-row">
-        <button type="button" class="btn-cancel" id="mClose">Cancel</button>
-        <button type="submit" class="btn-send">Submit to Telegram</button>
-      </div>
-    </form>
-  </dialog>
-
   <script>
-    const ITEMS = [
-      { id: 1, name: "Pulse Micro Slot", tag: "Hot", cat: "All", session: "15m Window", price: "20 BDT", desc: "Entry access key with fast manual unlock." },
-      { id: 2, name: "Pulse Mid Control", tag: "New", cat: "New", session: "60m Window", price: "80 BDT", desc: "Extended session slot + priority queue." },
-      { id: 3, name: "Pulse Vault Pro", tag: "Hot", cat: "Bundle", session: "Max 1:50", price: "180 BDT", desc: "Full duration window with multi-config view." },
-      { id: 4, name: "Key Vault Manager", tag: "New", cat: "Bundle", session: "Manual Key", price: "120 BDT", desc: "Track active keys, expiry & reseller notes." }
-    ];
+    // Telegram Bot Configuration
+    const BOT_TOKEN = "9148834465:AAEA2dN2D_0cQ9AuLmefEjdrJ63yfz4aLBg";
+    const ADMIN_CHAT_ID = "7496172324";
 
-    let currentTab = "All";
-    let selectedItem = ITEMS[0];
+    let selectedMethod = "Nagad";
+    let channelClicked = false;
 
-    const listEl = document.getElementById("panelList");
-    const modal = document.getElementById("checkoutModal");
-
-    function openCheckout(item) {
-      selectedItem = item;
-      document.getElementById("mTitle").textContent = item.name;
-      document.getElementById("mMeta").textContent = `${item.price} • ${item.session}`;
-      document.getElementById("checkoutForm").reset();
-      modal.showModal();
+    // Check if already verified in session
+    if (localStorage.getItem("pulserent_verified") === "true") {
+      document.getElementById("tgLockModal").style.display = "none";
     }
 
-    function renderList() {
-      const filtered = currentTab === "All"
-        ? ITEMS
-        : ITEMS.filter(x => x.cat === currentTab || x.tag === currentTab);
-
-      listEl.innerHTML = "";
-      filtered.forEach(item => {
-        const card = document.createElement("div");
-        card.className = "panel-card";
-        card.innerHTML = `
-          <div>
-            <div class="panel-title">${item.name} <span class="chip ${item.tag === "Hot" ? "hot" : ""}">${item.tag}</span></div>
-            <div class="panel-sub">${item.session} • ${item.desc}</div>
-          </div>
-          <div class="panel-right">
-            <div class="price">${item.price}</div>
-            <button class="buy-btn">Unlock</button>
-          </div>
-        `;
-        card.querySelector(".buy-btn").onclick = () => openCheckout(item);
-        listEl.appendChild(card);
-      });
+    function markChannelClicked() {
+      channelClicked = true;
     }
 
-    document.querySelectorAll(".tab").forEach(btn => {
-      btn.onclick = () => {
-        document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
-        btn.classList.add("active");
-        currentTab = btn.dataset.tab;
-        renderList();
-      };
-    });
+    function verifyChannelJoin() {
+      const btn = document.getElementById("verifyBtn");
+      if (!channelClicked) {
+        showToast("আগে 'Join Official Channel' বাটনে ক্লিক করে চ্যানেলে জয়েন করুন!", "warn");
+        return;
+      }
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Checking...';
+      btn.disabled = true;
 
-    document.querySelectorAll(".quick-item[data-filter]").forEach(btn => {
-      btn.onclick = () => {
-        const f = btn.dataset.filter;
-        currentTab = f === "Hot" ? "All" : f;
-        document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t.dataset.tab === currentTab));
-        renderList();
-        listEl.scrollIntoView({ behavior: "smooth", block: "start" });
-      };
-    });
+      setTimeout(() => {
+        localStorage.setItem("pulserent_verified", "true");
+        document.getElementById("tgLockModal").style.display = "none";
+        showToast("ভেরিফিকেশন সফল হয়েছে! PulseRent-এ স্বাগতম।", "success");
+      }, 2200);
+    }
 
-    document.getElementById("featuredBtn").onclick = () => openCheckout(ITEMS[0]);
-    document.getElementById("bannerBuy").onclick = () => openCheckout(ITEMS[2]);
-    document.getElementById("quickKey").onclick = () => openCheckout(ITEMS[3]);
-    document.getElementById("quickSupport").onclick = () => window.open("https://t.me/your_telegram", "_blank", "noopener");
-    document.getElementById("mClose").onclick = () => modal.close();
+    // Toast Function
+    function showToast(msg, type = "info") {
+      const t = document.getElementById("toast");
+      t.className = "show " + type;
+      t.innerHTML = msg;
+      setTimeout(() => { t.className = ""; }, 3500);
+    }
 
-    document.getElementById("checkoutForm").onsubmit = (e) => {
+    // Navigation Switch
+    function switchPage(page) {
+      document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+      document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active"));
+      document.getElementById("page-" + page).classList.add("active");
+      document.getElementById("nav-" + page).classList.add("active");
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Category Switch
+    function selectCategory(cat, btn) {
+      document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+
+      const wingoBox = document.getElementById("cat-wingo");
+      const offlineBox = document.getElementById("cat-offline");
+      const offlineTitle = document.getElementById("offlineTitle");
+
+      if (cat === "wingo") {
+        wingoBox.style.display = "block";
+        offlineBox.style.display = "none";
+      } else {
+        wingoBox.style.display = "none";
+        offlineBox.style.display = "block";
+        offlineTitle.innerText = cat.toUpperCase() + " সার্ভার আপাতত বন্ধ আছে!";
+      }
+    }
+
+    // Payment Method Select
+    function selectPayment(method, isActive) {
+      if (!isActive) {
+        showToast(method + " সার্ভার বর্তমানে বন্ধ আছে! অনুগ্রহ করে Nagad বা Rocket ব্যবহার করুন।", "error");
+        return;
+      }
+      selectedMethod = method;
+      document.getElementById("selectedMethodName").innerText = method;
+      document.getElementById("method-nagad").classList.remove("selected");
+      document.getElementById("method-rocket").classList.remove("selected");
+      document.getElementById("method-" + method.toLowerCase()).classList.add("selected");
+    }
+
+    // Copy Number
+    function copyNumber() {
+      const num = document.getElementById("payNumber").innerText;
+      navigator.clipboard.writeText(num);
+      showToast("নাম্বার কপি হয়েছে: " + num, "success");
+    }
+
+    // File Upload Preview Text
+    function updateFileLabel(input) {
+      const label = document.getElementById("fileLabel");
+      if (input.files && input.files[0]) {
+        label.innerText = "সিলেক্ট করা হয়েছে: " + input.files[0].name;
+        label.style.color = "#34d399";
+      }
+    }
+
+    // Submit Deposit Proof to Telegram Bot
+    async function submitDeposit(e) {
       e.preventDefault();
-      const user = document.getElementById("mUser").value.trim();
-      const method = document.getElementById("mMethod").value;
-      const trx = document.getElementById("mTrx").value.trim();
-      const msg = encodeURIComponent(
-        `PulseRent Order\nItem: ${selectedItem.name} (${selectedItem.price})\nUser: ${user}\nMethod: ${method}\nTxID: ${trx}`
-      );
-      window.open(`https://t.me/your_telegram?text=${msg}`, "_blank", "noopener");
-      modal.close();
-    };
 
-    document.querySelectorAll(".nav-btn").forEach(btn => {
-      btn.onclick = () => {
-        document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        if (btn.dataset.nav === "support") {
-          window.open("https://t.me/your_telegram", "_blank", "noopener");
-        } else if (btn.dataset.nav === "keys") {
-          openCheckout(ITEMS[3]);
+      const amount = document.getElementById("depAmount").value.trim();
+      const last4 = document.getElementById("last4").value.trim();
+      const trxId = document.getElementById("trxId").value.trim();
+      const fileInput = document.getElementById("proofFile");
+      const btn = document.getElementById("submitBtn");
+
+      // Strict Validation
+      if (!/^\d{4}$/.test(last4)) {
+        showToast("সতর্কতা: অবশ্যই ঠিক ৪ সংখ্যার (4 Digits) লাস্ট নাম্বার দিতে হবে!", "error");
+        return;
+      }
+      if (trxId.length < 6 || !/^[a-zA-Z0-9]+$/.test(trxId)) {
+        showToast("সতর্কতা: সঠিক Transaction ID দিন (কমপক্ষে ৬ অক্ষর/সংখ্যা)!", "error");
+        return;
+      }
+      if (!fileInput.files || fileInput.files.length === 0) {
+        showToast("সতর্কতা: পেমেন্টের সঠিক স্ক্রিনশট আপলোড করুন!", "error");
+        return;
+      }
+
+      const file = fileInput.files[0];
+      if (!["image/jpeg", "image/jpg", "image/png"].includes(file.type)) {
+        showToast("সতর্কতা: শুধুমাত্র JPG বা PNG ইমেজ ফাইল আপলোড করা যাবে!", "error");
+        return;
+      }
+
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> সাবমিট হচ্ছে...';
+
+      const caption = `🔔 *নতুন ডিপোজিট প্রুফ (PulseRent)*\n\n` +
+                      `💳 *মেথড:* ${selectedMethod}\n` +
+                      `💰 *টাকার পরিমাণ:* ${amount} BDT\n` +
+                      `📱 *লাস্ট ৪ ডিজিট:* \`${last4}\`\n` +
+                      `🧾 *TrxID:* \`${trxId}\``;
+
+      const formData = new FormData();
+      formData.append("chat_id", ADMIN_CHAT_ID);
+      formData.append("photo", file);
+      formData.append("caption", caption);
+      formData.append("parse_mode", "Markdown");
+
+      try {
+        const res = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendPhoto`, {
+          method: "POST",
+          body: formData
+        });
+        const data = await res.json();
+
+        if (data.ok) {
+          showToast("✅ সাকসেসফুলি সাবমিট হয়েছে! অ্যাডমিন যাচাই করে শীঘ্রই জানিয়ে দেবেন।", "success");
+          document.getElementById("depositForm").reset();
+          document.getElementById("fileLabel").innerText = "স্ক্রিনশট সিলেক্ট করতে এখানে ক্লিক করুন (JPG/PNG)";
+          document.getElementById("fileLabel").style.color = "var(--text-muted)";
         } else {
-          listEl.scrollIntoView({ behavior: "smooth", block: "start" });
+          showToast("সাবমিট হতে সমস্যা হয়েছে! অনুগ্রহ করে অ্যাডমিনের সাথে যোগাযোগ করুন।", "error");
         }
-      };
-    });
+      } catch (err) {
+        showToast("নেটওয়ার্ক সমস্যা! আবার চেষ্টা করুন।", "error");
+      }
 
-    renderList();
+      btn.disabled = false;
+      btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Submit Payment Proof';
+    }
   </script>
 </body>
 </html>
