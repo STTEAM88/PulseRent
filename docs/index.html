@@ -14,10 +14,7 @@
       --muted: #5b687c;
       --line: #e2e8f0;
       --blue: #0284c7;
-      --indigo: #2563eb;
       --emerald: #059669;
-      --amber: #d97706;
-      --red: #dc2626;
     }
 
     * {
@@ -35,7 +32,7 @@
         var(--bg);
       color: var(--ink);
       min-height: 100vh;
-      padding-bottom: 118px;
+      padding-bottom: 132px;
       overflow-x: hidden;
     }
 
@@ -70,60 +67,62 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Notice Banner */
+    /* Balls */
+    .ball-strip { display: flex; gap: 7px; }
+    .ball {
+      width: 30px; height: 30px; border-radius: 50%; color: #fff;
+      font-weight: 800; font-size: 12.5px; display: flex; align-items: center; justify-content: center;
+      box-shadow: inset 0 -2px 5px rgba(0,0,0,0.28), 0 4px 10px rgba(15,23,42,0.14);
+      flex-shrink: 0;
+    }
+    .ball-lg { width: 40px; height: 40px; font-size: 15px; }
+    .b1 { background: radial-gradient(circle at 30% 25%, #ff9999, #ef4444); }
+    .b2 { background: radial-gradient(circle at 30% 25%, #6ee7b7, #10b981); }
+    .b3 { background: radial-gradient(circle at 30% 25%, #c4b5fd, #8b5cf6); }
+    .b4 { background: radial-gradient(circle at 30% 25%, #fde047, #f59e0b); }
+    .b5 { background: radial-gradient(circle at 30% 25%, #7dd3fc, #0284c7); }
+
+    /* Notice & Hero */
     .notice {
       background: linear-gradient(135deg, #eff6ff, #f0fdf4);
       border: 1px solid #bfdbfe; border-radius: 18px;
-      padding: 14px; margin-bottom: 12px;
+      padding: 13px 14px; margin-bottom: 12px;
     }
-    .notice-top {
-      display: flex; align-items: center; gap: 8px;
-      font-size: 12.5px; font-weight: 800; color: #0369a1; margin-bottom: 5px;
-    }
-    .notice p { font-size: 12.5px; color: #334155; line-height: 1.55; }
+    .notice-top { display: flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 800; color: #0369a1; margin-bottom: 4px; }
+    .notice p { font-size: 12.5px; color: #334155; line-height: 1.5; }
 
-    /* Hero */
     .hero {
       background: var(--card); border: 1px solid var(--line); border-radius: 22px;
-      padding: 18px; margin-bottom: 12px;
-      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.05);
+      padding: 16px; margin-bottom: 12px; box-shadow: 0 10px 26px rgba(15, 23, 42, 0.05);
     }
-    .hero-head { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
-    .hero h2 { font-size: 18px; font-weight: 800; }
-    .hero p { font-size: 12.8px; color: var(--muted); line-height: 1.5; margin-bottom: 14px; }
+    .hero p { font-size: 12.6px; color: var(--muted); line-height: 1.5; margin: 8px 0 12px; }
     .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
     .btn-glow {
       background: linear-gradient(135deg, #0284c7, #06b6d4, #10b981);
       background-size: 200% 200%; animation: shine 3.5s ease infinite;
-      color: #fff; border: none; border-radius: 13px; padding: 12px 14px;
+      color: #fff; border: none; border-radius: 13px; padding: 11px 14px;
       font-size: 13px; font-weight: 800; cursor: pointer; text-decoration: none;
       display: inline-flex; align-items: center; justify-content: center; gap: 7px;
-      box-shadow: 0 8px 20px rgba(2, 132, 199, 0.28);
+      box-shadow: 0 8px 20px rgba(2, 132, 199, 0.25);
     }
     @keyframes shine {
       0%, 100% { background-position: 0% 50%; }
       50% { background-position: 100% 50%; }
     }
-
     .btn-warm {
       background: linear-gradient(135deg, #2563eb, #4f46e5);
-      color: #fff; border: none; border-radius: 13px; padding: 12px 14px;
+      color: #fff; border: none; border-radius: 13px; padding: 11px 14px;
       font-size: 13px; font-weight: 800; cursor: pointer; text-decoration: none;
       display: inline-flex; align-items: center; justify-content: center; gap: 7px;
-      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.24);
     }
 
     /* Cards */
     .card {
       background: var(--card); border: 1px solid var(--line); border-radius: 22px;
-      padding: 15px; margin-bottom: 12px;
-      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.05);
+      padding: 15px; margin-bottom: 12px; box-shadow: 0 10px 26px rgba(15, 23, 42, 0.05);
     }
-    .card-title {
-      font-size: 15px; font-weight: 800; margin-bottom: 12px;
-      display: flex; align-items: center; justify-content: space-between;
-    }
+    .card-title { font-size: 15px; font-weight: 800; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; }
 
     /* Tabs */
     .tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 12px; scrollbar-width: none; }
@@ -134,29 +133,33 @@
     }
     .tab.active { background: linear-gradient(135deg, #0284c7, #2563eb); color: #fff; border-color: transparent; }
 
-    /* Panel Items */
+    /* Panel Items (Right margin safe from floating button) */
     .panel-item {
       background: #f8fafc; border: 1px solid var(--line); border-radius: 18px;
-      padding: 13px; margin-bottom: 10px;
+      padding: 12px; margin-bottom: 10px;
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
     }
-    .panel-item:last-child { margin-bottom: 0; }
-    .panel-left { display: flex; align-items: center; gap: 11px; min-width: 0; flex: 1; }
-    .panel-meta h4 { font-size: 14.5px; font-weight: 800; }
+    .panel-left { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
+    .panel-meta h4 { font-size: 14px; font-weight: 800; }
     .panel-rate {
       display: inline-flex; align-items: center; gap: 5px; margin-top: 4px;
-      font-size: 12px; font-weight: 700; color: #0369a1;
+      font-size: 11.5px; font-weight: 700; color: #0369a1;
       background: #e0f2fe; padding: 2px 9px; border-radius: 999px;
     }
     .panel-actions { display: flex; flex-direction: column; gap: 6px; flex-shrink: 0; }
     .btn-rent {
       background: linear-gradient(135deg, #10b981, #059669); color: #fff; border: none;
-      padding: 7px 13px; border-radius: 10px; font-size: 12px; font-weight: 800; cursor: pointer;
-      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);
+      padding: 7px 12px; border-radius: 10px; font-size: 11.5px; font-weight: 800; cursor: pointer;
     }
-    .btn-link {
-      background: #fff; color: var(--ink); border: 1px solid var(--line); text-decoration: none;
-      padding: 6px 13px; border-radius: 10px; font-size: 11.5px; font-weight: 700; text-align: center;
+    .btn-pop {
+      background: linear-gradient(135deg, #f59e0b, #ef4444); color: #fff; text-decoration: none;
+      padding: 6px 12px; border-radius: 10px; font-size: 11.5px; font-weight: 800; text-align: center;
+      animation: btnPop 1.8s ease-in-out infinite;
+      box-shadow: 0 4px 12px rgba(239, 68, 68, 0.25);
+    }
+    @keyframes btnPop {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
     }
 
     /* Deposit */
@@ -180,8 +183,6 @@
       background: #fffbeb; border: 1px solid #fde68a; border-radius: 14px;
       padding: 11px 12px; margin-bottom: 11px; font-size: 12px; color: #78350f; line-height: 1.5;
     }
-    .mode-box strong { color: #92400e; }
-
     .num-box {
       background: #f0f9ff; border: 1px solid #bae6fd; border-radius: 14px;
       padding: 12px; display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;
@@ -200,12 +201,8 @@
     .upload input { display: none; }
 
     /* Support */
-    .sup-guide {
-      background: #f8fafc; border: 1px solid var(--line); border-radius: 16px;
-      padding: 13px; margin-bottom: 12px; font-size: 12.5px; color: #334155; line-height: 1.65;
-    }
     .sup-btn {
-      width: 100%; margin-bottom: 11px; padding: 15px; border-radius: 16px;
+      width: 100%; margin-bottom: 10px; padding: 15px; border-radius: 16px;
       text-decoration: none; color: #fff; font-size: 14.5px; font-weight: 800;
       display: flex; align-items: center; justify-content: space-between;
       box-shadow: 0 8px 20px rgba(2, 132, 199, 0.22);
@@ -213,6 +210,7 @@
     .sup-bot { background: linear-gradient(135deg, #0ea5e9, #10b981); }
     .sup-adm1 { background: linear-gradient(135deg, #2563eb, #0284c7); }
     .sup-adm2 { background: linear-gradient(135deg, #7c3aed, #ec4899); }
+    .sup-note { font-size: 12px; color: var(--muted); margin: -4px 0 12px; padding-left: 4px; }
 
     /* Stats */
     .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
@@ -227,21 +225,18 @@
       background: #f8fafc; border: 1px solid var(--line); border-radius: 16px;
       padding: 12px; margin-bottom: 9px; transition: all 0.25s ease;
     }
-    .feed-card.pulse {
-      background: #ecfdf5; border-color: #34d399;
-      box-shadow: 0 6px 18px rgba(16, 185, 129, 0.16);
-    }
+    .feed-card.pulse { background: #ecfdf5; border-color: #34d399; }
     .bar-wrap { width: 100%; height: 7px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin-top: 6px; }
     .bar-fill { height: 100%; background: linear-gradient(90deg, #10b981, #0284c7); border-radius: 999px; }
 
-    /* Floating Support (Safe position, no overlap) */
+    /* Floating Support (Corner safe) */
     .float-support {
-      position: fixed; right: 14px; bottom: 86px; z-index: 95;
-      width: 50px; height: 50px; border-radius: 50%;
+      position: fixed; right: 14px; bottom: 76px; z-index: 95;
+      width: 48px; height: 48px; border-radius: 50%;
       background: linear-gradient(135deg, #0ea5e9, #10b981);
       color: #fff; text-decoration: none;
       display: flex; align-items: center; justify-content: center;
-      font-size: 20px; box-shadow: 0 10px 24px rgba(2, 132, 199, 0.38);
+      font-size: 19px; box-shadow: 0 10px 24px rgba(2, 132, 199, 0.36);
       border: 2.5px solid #fff;
     }
 
@@ -263,7 +258,6 @@
     .lock-card {
       background: #fff; border: 1px solid var(--line); border-radius: 24px;
       padding: 24px 20px; max-width: 380px; width: 100%; text-align: center;
-      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.12);
     }
 
     /* Toast */
@@ -282,47 +276,31 @@
 
   <div id="toast"></div>
 
-  <!-- SVG Emblem Defs -->
-  <svg width="0" height="0" style="position:absolute;">
-    <defs>
-      <linearGradient id="pulseGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stop-color="#0284c7"/>
-        <stop offset="55%" stop-color="#06b6d4"/>
-        <stop offset="100%" stop-color="#10b981"/>
-      </linearGradient>
-    </defs>
-  </svg>
-
-  <!-- Floating Support -->
   <a href="https://t.me/PulseRentSupport_bot" target="_blank" class="float-support" title="Live Support">
     <i class="fa-solid fa-headset"></i>
   </a>
 
-  <!-- Telegram Lock -->
   <div id="tgLock">
     <div class="lock-card">
-      <div style="width:60px;height:60px;margin:0 auto 10px;">
-        <svg viewBox="0 0 64 64" fill="none">
-          <path d="M32 4L56 15V33C56 47.5 45.8 57.6 32 61C18.2 57.6 8 47.5 8 33V15L32 4Z" fill="url(#pulseGrad)"/>
-          <path d="M17 34H25L30 22L36 44L41 30H47" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
+      <div class="ball-strip" style="justify-content:center;margin-bottom:10px;">
+        <span class="ball b1">1</span><span class="ball b2">2</span><span class="ball b3">3</span><span class="ball b4">4</span><span class="ball b5">5</span>
       </div>
       <h2 class="font-tech" style="font-size:18px;">PULSERENT</h2>
-      <p style="font-size:12.5px;color:var(--muted);margin:8px 0 16px;">অফিসিয়াল চ্যানেলে জয়েন করে ভেরিফাই করলে প্যানেল ও রেট খুলে যাবে।</p>
+      <p style="font-size:12.5px;color:var(--muted);margin:8px 0 16px;">চ্যানেলে জয়েন করে ভেরিফাই করলে প্যানেল ও রেট খুলে যাবে।</p>
       <a href="https://t.me/PulseRentOfficial" target="_blank" class="btn-glow" style="width:100%;margin-bottom:10px;" onclick="channelClicked=true">
         <i class="fa-brands fa-telegram"></i> Join Official Channel
       </a>
-      <button class="btn-link" style="width:100%;padding:11px;" onclick="verifyJoin()">Verify Join</button>
+      <button class="btn-rent" style="width:100%;padding:11px;background:#e2e8f0;color:#0f172a;" onclick="verifyJoin()">Verify Join</button>
     </div>
   </div>
 
-  <!-- Header -->
   <header class="topbar">
     <div class="brand">
-      <svg width="36" height="36" viewBox="0 0 64 64" fill="none">
-        <path d="M32 4L56 15V33C56 47.5 45.8 57.6 32 61C18.2 57.6 8 47.5 8 33V15L32 4Z" fill="url(#pulseGrad)"/>
-        <path d="M17 34H25L30 22L36 44L41 30H47" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
+      <div class="ball-strip">
+        <span class="ball b1" style="width:20px;height:20px;font-size:10px;">1</span>
+        <span class="ball b2" style="width:20px;height:20px;font-size:10px;">2</span>
+        <span class="ball b3" style="width:20px;height:20px;font-size:10px;">3</span>
+      </div>
       <div>
         <h1 class="font-tech">PULSERENT</h1>
         <small>Panels 1–5 Active</small>
@@ -337,21 +315,14 @@
     <section id="page-home" class="page active">
       <div class="notice">
         <div class="notice-top"><i class="fa-solid fa-bullhorn"></i> অফিসিয়াল নোটিশ</div>
-        <p>সঠিক পেমেন্ট প্রুফ ছাড়া কী বা পাসওয়ার্ড ইস্যু করা হয় না। নতুন গেম বা প্যানেল যুক্ত হলে এই হাব ও চ্যানেলে আপডেট দেওয়া হবে।</p>
+        <p>সঠিক পেমেন্ট প্রুফ ছাড়া কী বা পাসওয়ার্ড দেওয়া হয় না। নতুন প্যানেল আসলে এখানে ও চ্যানেলে আপডেট পাবেন।</p>
       </div>
 
       <div class="hero">
-        <div class="hero-head">
-          <svg width="46" height="46" viewBox="0 0 64 64" fill="none" style="flex-shrink:0;">
-            <rect x="4" y="4" width="56" height="56" rx="16" fill="url(#pulseGrad)"/>
-            <path d="M14 35H23L29 20L36 45L42 29H50" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-          <div>
-            <h2>PulseRent Panel Hub</h2>
-            <p style="margin:0;">৫টি প্যানেলের আলাদা মিনিট ও রেট (৳২০–৳২০০)।</p>
-          </div>
+        <div class="ball-strip">
+          <span class="ball b1">1</span><span class="ball b2">2</span><span class="ball b3">3</span><span class="ball b4">4</span><span class="ball b5">5</span>
         </div>
-        <p>যেকোনো প্যানেলের পাশে Rent চাপলে অটো টাকা সেট হয়ে Deposit ফর্মে যাবে।</p>
+        <p>৫টি প্যানেলের আলাদা মিনিট ও রেট (৳২০–৳২০০)। Rent চাপলে অটো টাকা সেট হবে, Open চাপলে প্যানেল খুলবে।</p>
         <div class="hero-grid">
           <button class="btn-glow" onclick="go('panels')"><i class="fa-solid fa-layer-group"></i> প্যানেলসমূহ</button>
           <button class="btn-warm" onclick="go('deposit')"><i class="fa-solid fa-wallet"></i> ডিপোজিট</button>
@@ -405,7 +376,7 @@
         </div>
 
         <div class="mode-box" id="modeRule">
-          <strong>নিয়ম:</strong> Nagad-এ <strong>Send Money</strong> অথবা <strong>Cash Out</strong> (প্রযোজ্য ক্ষেত্রে) করে শেষ ৪ সংখ্যা, TrxID ও স্ক্রিনশট দিন।
+          <strong>নিয়ম:</strong> Nagad-এ <strong>Send Money</strong> করে শেষ ৪ সংখ্যা, TrxID ও স্ক্রিনশট দিন।
         </div>
 
         <div class="num-box">
@@ -448,14 +419,12 @@
     <section id="page-support" class="page">
       <div class="card">
         <div class="card-title"><span>সাপোর্ট সেন্টার</span></div>
-        <div class="sup-guide">
-          • সাধারণ প্রশ্ন বা অর্ডার আপডেটে <strong>Live Support Bot</strong> ব্যবহার করুন।<br>
-          • জরুরি প্রয়োজনে বা কী/অ্যাক্সেস সমস্যায় <strong>Admin 1</strong> অথবা <strong>Admin 2</strong>-এ মেসেজ দিন।
-        </div>
         <a href="https://t.me/PulseRentSupport_bot" target="_blank" class="sup-btn sup-bot">
           <span><i class="fa-solid fa-robot"></i> Live Support Bot</span>
           <i class="fa-solid fa-chevron-right"></i>
         </a>
+        <div class="sup-note">সাধারণ প্রশ্ন ও মেসেজের জন্য লাইভ সাপোর্ট বট।</div>
+
         <a href="https://t.me/PulseRentADM01" target="_blank" class="sup-btn sup-adm1">
           <span><i class="fa-solid fa-user-shield"></i> Admin 1</span>
           <i class="fa-solid fa-chevron-right"></i>
@@ -464,13 +433,17 @@
           <span><i class="fa-solid fa-user-tie"></i> Admin 2</span>
           <i class="fa-solid fa-chevron-right"></i>
         </a>
+        <div class="sup-note">জরুরি প্রয়োজন বা কী/অ্যাক্সেস সমস্যায় অ্যাডমিনে যোগাযোগ করুন।</div>
       </div>
     </section>
 
     <!-- STATS -->
     <section id="page-stats" class="page">
       <div class="card">
-        <div class="card-title"><span>লাইভ পারফরম্যান্স</span></div>
+        <div class="card-title">
+          <span>লাইভ পারফরম্যান্স</span>
+          <button class="btn-rent" onclick="shuffleFeed()">Shuffle</button>
+        </div>
         <div class="stat-grid">
           <div class="stat-card"><h3>1,480+</h3><p>Active Buyers</p></div>
           <div class="stat-card"><h3>5 / 5</h3><p>Panels Live</p></div>
@@ -485,7 +458,7 @@
 
   <nav class="nav">
     <div class="nav-btn active" id="nav-home" onclick="go('home')"><i class="fa-solid fa-house"></i><span>Home</span></div>
-    <div class="nav-btn" id="nav-panels" onclick="go('panels')"><i class="fa-solid fa-layer-group"></i><span>Panels</span></div>
+    <div class="nav-btn" id="nav-panels" onclick="go('panels')"><i class="fa-solid fa-circle-dot"></i><span>Panels</span></div>
     <div class="nav-btn" id="nav-deposit" onclick="go('deposit')"><i class="fa-solid fa-wallet"></i><span>Deposit</span></div>
     <div class="nav-btn" id="nav-support" onclick="go('support')"><i class="fa-solid fa-headset"></i><span>Support</span></div>
     <div class="nav-btn" id="nav-stats" onclick="go('stats')"><i class="fa-solid fa-chart-simple"></i><span>Stats</span></div>
@@ -496,19 +469,19 @@
     const ADMIN_CHAT_ID = "7496172324";
 
     const panels = [
-      { num: 1, name: "ST-TEAM-X1", mins: "40 Min", price: 20, method: "Nagad", mode: "Send Money", url: "https://stteam88.github.io/ST-TEAM-X1/" },
-      { num: 2, name: "ST-TEAM-X2", mins: "70 Min", price: 40, method: "Rocket", mode: "Cash Out", url: "https://stteam88.github.io/ST-TEAM-X2/" },
-      { num: 3, name: "ST-TEAM-X3", mins: "110 Min", price: 70, method: "Nagad", mode: "Send Money", url: "https://stteam88.github.io/ST-TEAM-X3/" },
-      { num: 4, name: "ST-TEAM-X4", mins: "160 Min", price: 120, method: "Rocket", mode: "Cash Out", url: "https://stteam88.github.io/ST-TEAM-X4/" },
-      { num: 5, name: "ST-TEAM-X5", mins: "240 Min", price: 200, method: "Nagad", mode: "Send Money", url: "https://stteam88.github.io/ST-TEAM-X5/" }
+      { num: 1, cls: "b1", name: "ST-TEAM-X1", mins: "40 Min", price: 20, url: "https://stteam88.github.io/ST-TEAM-X1/" },
+      { num: 2, cls: "b2", name: "ST-TEAM-X2", mins: "70 Min", price: 40, url: "https://stteam88.github.io/ST-TEAM-X2/" },
+      { num: 3, cls: "b3", name: "ST-TEAM-X3", mins: "110 Min", price: 70, url: "https://stteam88.github.io/ST-TEAM-X3/" },
+      { num: 4, cls: "b4", name: "ST-TEAM-X4", mins: "160 Min", price: 120, url: "https://stteam88.github.io/ST-TEAM-X4/" },
+      { num: 5, cls: "b5", name: "ST-TEAM-X5", mins: "240 Min", price: 200, url: "https://stteam88.github.io/ST-TEAM-X5/" }
     ];
 
-    const buyers = [
-      { phone: "017****412", p: panels[0] },
-      { phone: "018****890", p: panels[1] },
-      { phone: "019****331", p: panels[2] },
-      { phone: "016****705", p: panels[3] },
-      { phone: "013****918", p: panels[4] }
+    let feed = [
+      { phone: "018****649", zone: "Chattogram", p: panels[2], method: "Rocket (Cash Out)", bar: 88 },
+      { phone: "017****204", zone: "Dhaka", p: panels[4], method: "Nagad (Send Money)", bar: 95 },
+      { phone: "019****811", zone: "Sylhet", p: panels[0], method: "Nagad (Send Money)", bar: 76 },
+      { phone: "016****537", zone: "Rajshahi", p: panels[3], method: "Rocket (Cash Out)", bar: 91 },
+      { phone: "013****902", zone: "Khulna", p: panels[1], method: "Nagad (Send Money)", bar: 83 }
     ];
 
     let curPay = "Nagad";
@@ -516,18 +489,11 @@
     let channelClicked = false;
     let pulseIdx = 0;
 
-    function badgeSvg(n) {
-      return `<svg width="42" height="42" viewBox="0 0 64 64" fill="none" style="flex-shrink:0;">
-        <path d="M32 5L55 15.5V33.5C55 47.2 45.4 56.9 32 60C18.6 56.9 9 47.2 9 33.5V15.5L32 5Z" fill="url(#pulseGrad)"/>
-        <text x="32" y="39" text-anchor="middle" fill="#fff" font-size="22" font-weight="800" font-family="Orbitron, sans-serif">${n}</text>
-      </svg>`;
-    }
-
     function renderPanels() {
       const html = panels.map(p => `
         <div class="panel-item">
           <div class="panel-left">
-            ${badgeSvg(p.num)}
+            <span class="ball ball-lg ${p.cls}">${p.num}</span>
             <div class="panel-meta">
               <h4>${p.name}</h4>
               <div class="panel-rate">${p.mins} • ৳${p.price}</div>
@@ -535,7 +501,7 @@
           </div>
           <div class="panel-actions">
             <button class="btn-rent" onclick="rentPanel(${p.num})">Rent ৳${p.price}</button>
-            <a href="${p.url}" target="_blank" class="btn-link">Open</a>
+            <a href="${p.url}" target="_blank" class="btn-pop">Open</a>
           </div>
         </div>`).join("");
       document.getElementById("homePanels").innerHTML = html;
@@ -544,14 +510,20 @@
     }
 
     function renderStats() {
-      document.getElementById("statsFeed").innerHTML = buyers.map((b, i) => `
-        <div class="feed-card ${i === pulseIdx % buyers.length ? 'pulse' : ''}">
-          <div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:800;">
-            <span>${b.phone} • ${b.p.name}</span>
-            <span style="color:#059669;">${b.p.method} (${b.p.mode}) • ৳${b.p.price}</span>
+      document.getElementById("statsFeed").innerHTML = feed.map((b, i) => `
+        <div class="feed-card ${i === pulseIdx % feed.length ? 'pulse' : ''}">
+          <div style="display:flex;justify-content:space-between;gap:8px;font-size:12px;font-weight:800;">
+            <span>${b.phone} • ${b.zone} • ${b.p.name}</span>
+            <span style="color:#059669;white-space:nowrap;">${b.method} • ৳${b.p.price}</span>
           </div>
-          <div class="bar-wrap"><div class="bar-fill" style="width:${96 - i * 5}%"></div></div>
+          <div class="bar-wrap"><div class="bar-fill" style="width:${b.bar}%"></div></div>
         </div>`).join("");
+    }
+
+    function shuffleFeed() {
+      feed = feed.sort(() => Math.random() - 0.5);
+      pulseIdx = Math.floor(Math.random() * feed.length);
+      renderStats();
     }
 
     function rentPanel(num) {
@@ -658,9 +630,8 @@
 
     renderPanels();
     setInterval(() => {
-      pulseIdx++;
-      renderStats();
-    }, 3500);
+      shuffleFeed();
+    }, 5500);
   </script>
 </body>
 </html>
