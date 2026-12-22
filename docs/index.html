@@ -3,22 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>PulseRent | Betting & Signal Panels</title>
-  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Orbitron:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <title>PulseRent | Wingo Panels</title>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Orbitron:wght@700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <style>
     :root {
-      --bg: #f4f7fb;
+      --bg: #f6f8fc;
       --card: #ffffff;
-      --soft: #eef3f9;
       --ink: #0f172a;
-      --muted: #5b687c;
+      --muted: #64748b;
+      --line: #e2e8f0;
       --blue: #0284c7;
-      --cyan: #06b6d4;
-      --emerald: #059669;
-      --amber: #d97706;
-      --crimson: #dc2626;
-      --line: #dbe4ef;
+      --emerald: #10b981;
+      --red: #ef4444;
+      --violet: #8b5cf6;
+      --gold: #f59e0b;
     }
 
     * {
@@ -30,198 +29,237 @@
     }
 
     body {
-      background: var(--bg);
+      background:
+        radial-gradient(circle at 12% 4%, rgba(2, 132, 199, 0.09), transparent 36%),
+        radial-gradient(circle at 88% 12%, rgba(239, 68, 68, 0.08), transparent 34%),
+        var(--bg);
       color: var(--ink);
       min-height: 100vh;
-      padding-bottom: 92px;
+      padding-bottom: 96px;
       overflow-x: hidden;
     }
 
     .font-tech { font-family: 'Orbitron', sans-serif; }
 
-    /* Header */
+    /* Top Header */
     .topbar {
       position: sticky; top: 0; z-index: 60;
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(12px);
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--line);
-      padding: 12px 16px;
+      padding: 11px 16px;
       display: flex; align-items: center; justify-content: space-between;
     }
 
-    .logo-wrap { display: flex; align-items: center; gap: 10px; }
-    .logo-wrap h1 { font-size: 16.5px; font-weight: 800; color: var(--ink); line-height: 1.1; }
-    .logo-wrap small {
-      display: flex; align-items: center; gap: 5px;
-      font-size: 11px; color: var(--emerald); font-weight: 700;
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .balls-logo { display: flex; align-items: center; gap: 3px; }
+    .mini-ball {
+      width: 20px; height: 20px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; font-size: 10px; font-weight: 800;
+      box-shadow: inset 0 -2px 4px rgba(0,0,0,0.28), 0 3px 8px rgba(15,23,42,0.16);
     }
-    .logo-wrap small::before {
-      content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--emerald);
-    }
+    .b1 { background: radial-gradient(circle at 30% 25%, #ff8a8a, #ef4444); }
+    .b2 { background: radial-gradient(circle at 30% 25%, #6ee7b7, #10b981); }
+    .b3 { background: radial-gradient(circle at 30% 25%, #c4b5fd, #8b5cf6); }
 
-    .bot-pill {
-      background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd;
-      padding: 6px 11px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
-      text-decoration: none; display: inline-flex; align-items: center; gap: 5px;
+    .brand h1 { font-size: 16px; font-weight: 800; letter-spacing: 0.4px; line-height: 1.05; }
+    .brand small { font-size: 10.5px; color: var(--emerald); font-weight: 700; }
+
+    .header-pill {
+      background: linear-gradient(135deg, #0ea5e9, #2563eb);
+      color: #fff; text-decoration: none; padding: 7px 13px; border-radius: 999px;
+      font-size: 11.5px; font-weight: 700;
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.28);
     }
 
     .container { max-width: 500px; margin: 0 auto; padding: 14px; }
-    .page { display: none; animation: up 0.2s ease; }
+    .page { display: none; animation: pop 0.2s ease; }
     .page.active { display: block; }
-    @keyframes up {
-      from { opacity: 0; transform: translateY(6px); }
+    @keyframes pop {
+      from { opacity: 0; transform: translateY(7px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Ticker */
-    .ticker {
-      background: var(--card); border: 1px solid var(--line); border-radius: 12px;
-      padding: 8px 12px; margin-bottom: 14px; display: flex; align-items: center; gap: 8px;
-      font-size: 12px; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    /* Glowing Buttons */
+    .btn-glow {
+      background: linear-gradient(135deg, #0284c7, #06b6d4, #10b981);
+      background-size: 200% 200%;
+      animation: shine 3.5s ease infinite;
+      color: #fff; border: none; border-radius: 13px; padding: 12px 16px;
+      font-size: 13.5px; font-weight: 800; cursor: pointer; text-decoration: none;
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      box-shadow: 0 8px 22px rgba(2, 132, 199, 0.32);
     }
-    .live-chip {
-      background: var(--crimson); color: #fff; font-size: 10px; font-weight: 800;
-      padding: 2px 7px; border-radius: 6px; flex-shrink: 0;
+    @keyframes shine {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
     }
-    .ticker-text { color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .btn-glow-warm {
+      background: linear-gradient(135deg, #ef4444, #f59e0b);
+      color: #fff; border: none; border-radius: 12px; padding: 10px 14px;
+      font-size: 12.5px; font-weight: 800; cursor: pointer; text-decoration: none;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      box-shadow: 0 6px 18px rgba(239, 68, 68, 0.28);
+    }
 
     /* Hero */
     .hero {
-      background: linear-gradient(135deg, #ffffff, #e0f2fe);
-      border: 1px solid #bae6fd; border-radius: 20px; padding: 18px; margin-bottom: 14px;
+      background: var(--card); border: 1px solid var(--line); border-radius: 22px;
+      padding: 18px; margin-bottom: 14px;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.05);
     }
-    .hero h2 { font-size: 19px; font-weight: 800; margin-bottom: 6px; color: var(--ink); }
-    .hero p { font-size: 13px; color: var(--muted); line-height: 1.55; margin-bottom: 14px; }
-    .hero-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .ball-strip { display: flex; gap: 8px; margin-bottom: 12px; }
+    .num-ball {
+      width: 34px; height: 34px; border-radius: 50%; color: #fff;
+      font-weight: 800; font-size: 13.5px; display: flex; align-items: center; justify-content: center;
+      box-shadow: inset 0 -3px 6px rgba(0,0,0,0.28), 0 6px 14px rgba(15,23,42,0.16);
+    }
+    .ball-1 { background: radial-gradient(circle at 30% 25%, #ff9999, #ef4444); }
+    .ball-2 { background: radial-gradient(circle at 30% 25%, #6ee7b7, #10b981); }
+    .ball-3 { background: radial-gradient(circle at 30% 25%, #c4b5fd, #8b5cf6); }
+    .ball-4 { background: radial-gradient(circle at 30% 25%, #fde047, #f59e0b); }
+    .ball-5 { background: radial-gradient(circle at 30% 25%, #7dd3fc, #0284c7); }
 
-    .btn-main {
-      background: linear-gradient(135deg, var(--blue), var(--cyan)); color: #fff;
-      border: none; padding: 11px 14px; border-radius: 12px; font-size: 13px; font-weight: 700;
-      cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 7px; text-decoration: none;
-    }
-    .btn-light {
-      background: #fff; color: var(--ink); border: 1px solid var(--line);
-      padding: 11px 14px; border-radius: 12px; font-size: 13px; font-weight: 700;
-      cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 7px; text-decoration: none;
-    }
+    .hero h2 { font-size: 18.5px; font-weight: 800; margin-bottom: 5px; }
+    .hero p { font-size: 13px; color: var(--muted); line-height: 1.5; margin-bottom: 14px; }
+    .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
-    /* Card Box */
-    .box {
-      background: var(--card); border: 1px solid var(--line); border-radius: 20px;
-      padding: 16px; margin-bottom: 14px; box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    /* Section Card */
+    .card {
+      background: var(--card); border: 1px solid var(--line); border-radius: 22px;
+      padding: 15px; margin-bottom: 14px; box-shadow: 0 10px 28px rgba(15, 23, 42, 0.05);
     }
-    .box-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
-    .box-head h3 { font-size: 15.5px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+    .card-title { font-size: 15.5px; font-weight: 800; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; }
 
-    /* Packages Grid */
-    .pkg-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
-    .pkg-card {
-      background: var(--soft); border: 1.5px solid var(--line); border-radius: 14px;
-      padding: 12px; cursor: pointer; transition: all 0.15s;
-    }
-    .pkg-card.active { border-color: var(--blue); background: #e0f2fe; }
-    .pkg-time { font-size: 11.5px; font-weight: 700; color: #0369a1; }
-    .pkg-price { font-size: 18px; font-weight: 800; color: var(--ink); margin: 3px 0; }
-    .pkg-note { font-size: 11px; color: var(--muted); }
-
-    /* Tabs */
+    /* Category Tabs */
     .tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 12px; scrollbar-width: none; }
     .tabs::-webkit-scrollbar { display: none; }
     .tab {
-      white-space: nowrap; background: var(--soft); border: 1px solid var(--line);
-      color: var(--muted); padding: 8px 13px; border-radius: 11px; font-size: 12px; font-weight: 700; cursor: pointer;
+      white-space: nowrap; background: #f1f5f9; border: 1px solid var(--line);
+      color: var(--muted); padding: 8px 13px; border-radius: 12px; font-size: 12px; font-weight: 800; cursor: pointer;
     }
-    .tab.active { background: var(--blue); color: #fff; border-color: var(--blue); }
-
-    /* Rows */
-    .row {
-      background: var(--soft); border: 1px solid var(--line); border-radius: 14px;
-      padding: 12px; display: flex; align-items: center; justify-content: space-between;
-      gap: 10px; margin-bottom: 10px;
-    }
-    .row:last-child { margin-bottom: 0; }
-    .row-l { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
-    .ico {
-      width: 40px; height: 40px; border-radius: 11px; background: #e0f2fe; color: var(--blue);
-      display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0;
-    }
-    .meta h4 { font-size: 14px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .meta p { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
-    .btn-sm {
-      background: var(--blue); color: #fff; text-decoration: none; font-size: 12px; font-weight: 700;
-      padding: 8px 13px; border-radius: 10px; border: none; cursor: pointer; flex-shrink: 0;
+    .tab.active {
+      background: linear-gradient(135deg, #0284c7, #2563eb); color: #fff; border-color: transparent;
+      box-shadow: 0 5px 14px rgba(37, 99, 235, 0.25);
     }
 
-    /* Payment */
-    .pay-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+    /* Panel Cards with Ball + Rate */
+    .panel-item {
+      background: #f8fafc; border: 1px solid var(--line); border-radius: 18px;
+      padding: 13px; margin-bottom: 11px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.03);
+    }
+    .panel-item:last-child { margin-bottom: 0; }
+    .panel-left { display: flex; align-items: center; gap: 11px; min-width: 0; flex: 1; }
+    .panel-meta h4 { font-size: 14.5px; font-weight: 800; }
+    .panel-rate {
+      display: inline-flex; align-items: center; gap: 6px; margin-top: 4px;
+      font-size: 12px; font-weight: 700; color: #0369a1;
+      background: #e0f2fe; padding: 2px 9px; border-radius: 999px;
+    }
+    .panel-actions { display: flex; flex-direction: column; gap: 6px; flex-shrink: 0; }
+    .btn-rent {
+      background: linear-gradient(135deg, #10b981, #059669); color: #fff; border: none;
+      padding: 7px 13px; border-radius: 10px; font-size: 12px; font-weight: 800; cursor: pointer;
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.28);
+    }
+    .btn-link {
+      background: #fff; color: var(--ink); border: 1px solid var(--line); text-decoration: none;
+      padding: 6px 13px; border-radius: 10px; font-size: 11.5px; font-weight: 700; text-align: center;
+    }
+
+    /* Deposit */
+    .selected-banner {
+      background: linear-gradient(135deg, #eff6ff, #ecfdf5);
+      border: 1.5px solid #93c5fd; border-radius: 16px; padding: 13px;
+      margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between;
+    }
+    .pay-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 12px; }
     .pay-tile {
-      background: var(--soft); border: 1.5px solid var(--line); border-radius: 13px;
-      padding: 11px; text-align: center; cursor: pointer; position: relative; font-weight: 700; font-size: 13px;
+      background: #f8fafc; border: 1.5px solid var(--line); border-radius: 14px;
+      padding: 11px; text-align: center; font-weight: 800; font-size: 13px; cursor: pointer; position: relative;
     }
-    .pay-tile.selected { border-color: var(--blue); background: #e0f2fe; color: #0369a1; }
+    .pay-tile.active { border-color: var(--blue); background: #e0f2fe; color: #0369a1; }
     .pay-tile.off { opacity: 0.55; }
-    .st { position: absolute; top: 5px; right: 6px; font-size: 9px; padding: 2px 6px; border-radius: 6px; font-weight: 800; }
-    .st.on { background: #d1fae5; color: #065f46; }
-    .st.off { background: #fee2e2; color: #991b1b; }
+    .badge { position: absolute; top: 5px; right: 6px; font-size: 9px; padding: 2px 6px; border-radius: 6px; }
+    .badge.on { background: #d1fae5; color: #065f46; }
+    .badge.off { background: #fee2e2; color: #991b1b; }
 
     .num-box {
-      background: #f0f9ff; border: 1px solid #bae6fd; border-radius: 13px;
+      background: #f0f9ff; border: 1px solid #bae6fd; border-radius: 14px;
       padding: 12px; display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;
     }
-    .num-box strong { font-size: 17px; color: var(--ink); }
-
     .fg { margin-bottom: 11px; }
-    .fg label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 5px; color: var(--ink); }
+    .fg label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 5px; }
     .fc {
-      width: 100%; background: #fff; border: 1px solid var(--line); color: var(--ink);
-      padding: 11px 12px; border-radius: 11px; font-size: 13.5px; outline: none;
+      width: 100%; background: #fff; border: 1px solid var(--line); border-radius: 12px;
+      padding: 11px 12px; font-size: 13.5px; outline: none;
     }
     .fc:focus { border-color: var(--blue); }
     .upload {
-      display: block; border: 1.5px dashed #93c5fd; background: #f8fafc;
-      border-radius: 12px; padding: 13px; text-align: center; cursor: pointer; font-size: 12px; color: var(--muted);
+      display: block; border: 1.5px dashed #7dd3fc; background: #f8fafc;
+      border-radius: 13px; padding: 13px; text-align: center; cursor: pointer; font-size: 12px; color: var(--muted);
     }
     .upload input { display: none; }
 
-    /* Support */
-    .sup { background: var(--soft); border: 1px solid var(--line); border-radius: 15px; padding: 13px; margin-bottom: 11px; }
-    .sup-top { display: flex; align-items: center; gap: 11px; margin-bottom: 10px; }
-    .sup-top h4 { font-size: 14.5px; font-weight: 700; }
-    .sup-top span { font-size: 12px; color: var(--blue); font-weight: 600; word-break: break-all; }
-    .btn-tg {
-      width: 100%; background: #0284c7; color: #fff; text-decoration: none;
-      padding: 10px; border-radius: 10px; font-size: 13px; font-weight: 700;
-      display: flex; align-items: center; justify-content: center; gap: 7px;
+    /* Support Buttons Only */
+    .sup-btn {
+      width: 100%; margin-bottom: 11px; padding: 15px; border-radius: 16px;
+      text-decoration: none; color: #fff; font-size: 15px; font-weight: 800;
+      display: flex; align-items: center; justify-content: space-between;
+      box-shadow: 0 8px 22px rgba(2, 132, 199, 0.25);
+    }
+    .sup-bot { background: linear-gradient(135deg, #0ea5e9, #10b981); }
+    .sup-adm1 { background: linear-gradient(135deg, #2563eb, #0284c7); }
+    .sup-adm2 { background: linear-gradient(135deg, #7c3aed, #ec4899); }
+
+    /* Stats Cards */
+    .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+    .stat-card {
+      background: linear-gradient(160deg, #ffffff, #f1f5f9);
+      border: 1px solid var(--line); border-radius: 18px; padding: 15px 12px; text-align: center;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.04);
+    }
+    .stat-card h3 { font-size: 22px; font-weight: 800; color: var(--blue); }
+    .stat-card p { font-size: 11.5px; color: var(--muted); font-weight: 700; margin-top: 2px; }
+
+    .feed-card {
+      background: #f8fafc; border: 1px solid var(--line); border-radius: 16px;
+      padding: 12px; margin-bottom: 9px; display: flex; align-items: center; justify-content: space-between;
+    }
+    .bar-wrap { width: 100%; height: 7px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin-top: 6px; }
+    .bar-fill { height: 100%; background: linear-gradient(90deg, #10b981, #0284c7); border-radius: 999px; }
+
+    /* Floating Support Button */
+    .float-support {
+      position: fixed; right: 16px; bottom: 82px; z-index: 95;
+      width: 56px; height: 56px; border-radius: 50%;
+      background: linear-gradient(135deg, #0ea5e9, #10b981);
+      color: #fff; text-decoration: none;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 23px; box-shadow: 0 10px 26px rgba(2, 132, 199, 0.42);
+      border: 2.5px solid #fff;
     }
 
-    /* Offline */
-    .offline { text-align: center; padding: 26px 14px; background: #fffbeb; border: 1px dashed #fcd34d; border-radius: 14px; }
-    .offline i { font-size: 30px; color: var(--amber); margin-bottom: 8px; }
-
-    /* Stats */
-    .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
-    .stat { background: var(--soft); border: 1px solid var(--line); border-radius: 14px; padding: 14px; text-align: center; }
-    .stat h3 { font-size: 20px; color: var(--blue); font-weight: 800; }
-    .stat p { font-size: 11.5px; color: var(--muted); }
-    .sale-row { display: flex; justify-content: space-between; gap: 8px; padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 12px; }
-    .sale-row:last-child { border-bottom: none; }
-    .tag { background: #fef3c7; color: #92400e; padding: 2px 6px; border-radius: 6px; font-size: 10.5px; font-weight: 700; }
-
-    /* Popup */
-    .popup {
-      position: fixed; left: 50%; bottom: 78px; transform: translateX(-50%) translateY(20px);
-      width: calc(100% - 28px); max-width: 472px; background: #ffffff;
-      border: 1px solid #86efac; border-radius: 12px; padding: 9px 12px;
-      display: flex; align-items: center; gap: 9px; font-size: 12px; z-index: 80;
-      opacity: 0; pointer-events: none; transition: all 0.3s ease; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.14);
+    /* Live Buyer Popup */
+    .buyer-pop {
+      position: fixed; left: 14px; bottom: 86px; z-index: 85;
+      background: #fff; border: 1px solid #86efac; border-radius: 14px;
+      padding: 9px 12px; font-size: 11.5px; font-weight: 700;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.14);
+      max-width: calc(100% - 92px); opacity: 0; transform: translateY(14px);
+      transition: all 0.3s ease; pointer-events: none;
     }
-    .popup.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .buyer-pop.show { opacity: 1; transform: translateY(0); }
 
     /* Bottom Nav */
     .nav {
       position: fixed; bottom: 0; left: 0; right: 0; max-width: 500px; margin: 0 auto;
-      background: #ffffff; border-top: 1px solid var(--line); display: flex; justify-content: space-around;
-      padding: 9px 4px 11px; z-index: 90;
+      background: #fff; border-top: 1px solid var(--line);
+      display: flex; justify-content: space-around; padding: 9px 4px 11px; z-index: 90;
     }
     .nav-btn { display: flex; flex-direction: column; align-items: center; gap: 3px; color: var(--muted); font-size: 10.5px; font-weight: 700; cursor: pointer; }
     .nav-btn i { font-size: 18px; }
@@ -229,157 +267,153 @@
 
     /* Lock */
     #tgLock {
-      position: fixed; inset: 0; z-index: 999; background: rgba(244, 247, 251, 0.96);
+      position: fixed; inset: 0; z-index: 999; background: rgba(246, 248, 252, 0.96);
       backdrop-filter: blur(10px); display: flex; align-items: center; justify-content: center; padding: 18px;
     }
-    .lock-box {
-      background: #fff; border: 1px solid var(--line); border-radius: 22px;
-      padding: 24px 20px; max-width: 380px; width: 100%; text-align: center; box-shadow: 0 16px 40px rgba(15, 23, 42, 0.12);
+    .lock-card {
+      background: #fff; border: 1px solid var(--line); border-radius: 24px;
+      padding: 24px 20px; max-width: 380px; width: 100%; text-align: center;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.12);
     }
 
     /* Toast */
     #toast {
       position: fixed; top: 16px; left: 50%; transform: translateX(-50%) translateY(-100px);
       background: var(--ink); color: #fff; padding: 11px 16px; border-radius: 12px;
-      font-size: 12.5px; font-weight: 600; z-index: 1200; transition: transform 0.25s ease; max-width: 92%; text-align: center;
+      font-size: 12.5px; font-weight: 700; z-index: 1200; transition: transform 0.25s ease;
+      max-width: 92%; text-align: center;
     }
     #toast.show { transform: translateX(-50%) translateY(0); }
+
+    .offline { text-align: center; padding: 26px 14px; background: #fffbeb; border: 1px dashed #fcd34d; border-radius: 16px; font-size: 13px; color: #92400e; font-weight: 700; }
   </style>
 </head>
 <body>
 
   <div id="toast"></div>
+  <div id="buyerPop" class="buyer-pop"></div>
 
-  <div id="popup" class="popup">
-    <i class="fa-solid fa-circle-check" style="color:var(--emerald);font-size:15px;"></i>
-    <span id="popupText">মাত্র 017****412 • Nagad থেকে 30 Min প্যাকেজ নিয়েছে</span>
-  </div>
+  <!-- Floating Support Logo -->
+  <a href="https://t.me/PulseRentSupport_bot" target="_blank" class="float-support" title="Live Support">
+    <i class="fa-solid fa-headset"></i>
+  </a>
 
   <!-- Telegram Lock -->
   <div id="tgLock">
-    <div class="lock-box">
-      <svg width="54" height="54" viewBox="0 0 64 64" fill="none" style="margin:0 auto 10px;display:block;">
-        <rect width="64" height="64" rx="16" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5"/>
-        <path d="M10 34H22L28 18L36 46L42 28H54" stroke="#0284c7" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
+    <div class="lock-card">
+      <div class="ball-strip" style="justify-content:center;">
+        <span class="num-ball ball-1">1</span>
+        <span class="num-ball ball-2">2</span>
+        <span class="num-ball ball-3">3</span>
+        <span class="num-ball ball-4">4</span>
+        <span class="num-ball ball-5">5</span>
+      </div>
       <h2 class="font-tech" style="font-size:18px;">PULSERENT</h2>
-      <p style="font-size:12.5px;color:var(--muted);margin:8px 0 16px;line-height:1.55;">
-        প্যানেল ও প্যাকেজ দেখতে আগে অফিসিয়াল টেলিগ্রাম চ্যানেলে জয়েন করুন, তারপর ভেরিফাই করুন।
-      </p>
-      <a href="https://t.me/PulseRentOfficial" target="_blank" class="btn-main" style="margin-bottom:10px;" onclick="channelClicked=true">
+      <p style="font-size:12.5px;color:var(--muted);margin:8px 0 16px;">চ্যানেলে জয়েন করে ভেরিফাই করলে ৫টি প্যানেল ও রেট খুলে যাবে।</p>
+      <a href="https://t.me/PulseRentOfficial" target="_blank" class="btn-glow" style="width:100%;margin-bottom:10px;" onclick="channelClicked=true">
         <i class="fa-brands fa-telegram"></i> Join Official Channel
       </a>
-      <button class="btn-light" style="width:100%;" id="verifyBtn" onclick="verifyJoin()">
-        <i class="fa-solid fa-shield-check"></i> Verify Join
-      </button>
+      <button class="btn-link" style="width:100%;padding:11px;" onclick="verifyJoin()">Verify Join</button>
     </div>
   </div>
 
-  <!-- Header -->
+  <!-- Topbar -->
   <header class="topbar">
-    <div class="logo-wrap">
-      <svg width="36" height="36" viewBox="0 0 64 64" fill="none">
-        <rect width="64" height="64" rx="14" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5"/>
-        <path d="M9 34H21L27 17L36 47L43 27H55" stroke="#0284c7" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-        <circle cx="52" cy="14" r="5" fill="#d97706"/>
-      </svg>
+    <div class="brand">
+      <div class="balls-logo">
+        <span class="mini-ball b1">1</span>
+        <span class="mini-ball b2">2</span>
+        <span class="mini-ball b3">3</span>
+      </div>
       <div>
         <h1 class="font-tech">PULSERENT</h1>
-        <small>Panels Online</small>
+        <small>Wingo 1-5 Live</small>
       </div>
     </div>
-    <a href="https://t.me/PulseRentSupport_bot" target="_blank" class="bot-pill">
-      <i class="fa-solid fa-headset"></i> Support Bot
-    </a>
+    <a href="https://t.me/PulseRentSupport_bot" target="_blank" class="header-pill">Support</a>
   </header>
 
   <main class="container">
 
-    <div class="ticker">
-      <span class="live-chip">LIVE</span>
-      <span class="ticker-text" id="tickerText">017****412 • Nagad • 30 Min • 018****890 • Rocket • 2 Hours</span>
-    </div>
-
     <!-- HOME -->
     <section id="page-home" class="page active">
       <div class="hero">
-        <h2>PulseRent Panel & Rent Hub</h2>
-        <p>Wingo কালার ট্রেডিং প্যানেল ও টাইম-ভিত্তিক প্যাকেজ। পছন্দমতো মিনিট/ঘণ্টা প্যাক সিলেক্ট করে ডিপোজিট ও প্রুফ সাবমিট করুন।</p>
-        <div class="hero-btns">
-          <button class="btn-main" onclick="go('deposit')"><i class="fa-solid fa-tags"></i> প্যাকেজ নিন</button>
-          <button class="btn-light" onclick="go('panels')"><i class="fa-solid fa-grid-2"></i> প্যানেলসমূহ</button>
+        <div class="ball-strip">
+          <span class="num-ball ball-1">1</span>
+          <span class="num-ball ball-2">2</span>
+          <span class="num-ball ball-3">3</span>
+          <span class="num-ball ball-4">4</span>
+          <span class="num-ball ball-5">5</span>
+        </div>
+        <h2>Wingo 5 Panels & Rates</h2>
+        <p>৫টি চ্যানেলের আলাদা মিনিট ও রেট (৳২০ থেকে ৳২০০)। যেকোনো প্যানেলের Rent চাপলেই অটো রেট সেট হয়ে যাবে।</p>
+        <div class="hero-grid">
+          <button class="btn-glow" onclick="go('panels')"><i class="fa-solid fa-bolt"></i> ৫টি প্যানেল</button>
+          <button class="btn-glow-warm" onclick="go('deposit')"><i class="fa-solid fa-wallet"></i> ডিপোজিট</button>
         </div>
       </div>
 
-      <div class="box">
-        <div class="box-head">
-          <h3><i class="fa-solid fa-clock" style="color:var(--blue);"></i> জনপ্রিয় প্যাকেজ (টাকা / মিনিট)</h3>
-        </div>
-        <div class="pkg-grid" id="homePkgs"></div>
+      <div class="card">
+        <div class="card-title"><span>প্যানেল ও প্যাকেজ রেট</span></div>
+        <div id="homePanels"></div>
       </div>
     </section>
 
     <!-- PANELS -->
     <section id="page-panels" class="page">
-      <div class="box">
-        <div class="box-head">
-          <h3><i class="fa-solid fa-gamepad" style="color:var(--blue);"></i> প্যানেল ক্যাটাগরি</h3>
-        </div>
+      <div class="card">
+        <div class="card-title"><span>প্যানেল ক্যাটাগরি</span></div>
         <div class="tabs">
-          <button class="tab active" onclick="setCat('wingo', this)">Wingo (5)</button>
+          <button class="tab active" onclick="setCat('wingo', this)">Wingo (1-5)</button>
           <button class="tab" onclick="setCat('aviator', this)">Aviator</button>
           <button class="tab" onclick="setCat('crash', this)">Crash</button>
           <button class="tab" onclick="setCat('winbox', this)">WinBox</button>
           <button class="tab" onclick="setCat('binary', this)">Binary</button>
         </div>
-        <div id="wingoList"></div>
+        <div id="allPanels"></div>
         <div id="offlineBox" class="offline" style="display:none;">
-          <i class="fa-solid fa-triangle-exclamation"></i>
-          <h4 id="offlineTitle">সার্ভার আপাতত বন্ধ আছে</h4>
-          <p style="font-size:12.5px;color:var(--muted);margin-top:4px;">এই গেমের সার্ভার আপডেটে আছে। আপাতত Wingo প্যানেলগুলো দেখুন।</p>
+          <i class="fa-solid fa-server" style="font-size:26px;display:block;margin-bottom:6px;"></i>
+          <span id="offlineTxt">সার্ভার আপাতত বন্ধ আছে</span>
         </div>
       </div>
     </section>
 
     <!-- DEPOSIT -->
     <section id="page-deposit" class="page">
-      <div class="box">
-        <div class="box-head">
-          <h3><i class="fa-solid fa-wallet" style="color:var(--emerald);"></i> প্যাকেজ ও ডিপোজিট</h3>
+      <div class="card">
+        <div class="selected-banner">
+          <div>
+            <div style="font-size:11px;color:var(--muted);font-weight:700;">সিলেক্টেড প্যানেল</div>
+            <strong id="selPanelName" style="font-size:15px;">ST-TEAM-X1</strong>
+          </div>
+          <div style="text-align:right;">
+            <div id="selPanelTime" style="font-size:11.5px;color:#0369a1;font-weight:700;">40 Min</div>
+            <strong id="selPanelPrice" style="font-size:17px;color:#059669;">৳20</strong>
+          </div>
         </div>
 
-        <div class="pkg-grid" id="depPkgs"></div>
-
         <div class="pay-grid">
-          <div class="pay-tile selected" id="pay-Nagad" onclick="pickPay('Nagad', true)">
-            <span class="st on">ACTIVE</span>Nagad
-          </div>
-          <div class="pay-tile" id="pay-Rocket" onclick="pickPay('Rocket', true)">
-            <span class="st on">ACTIVE</span>Rocket
-          </div>
-          <div class="pay-tile off" onclick="pickPay('bKash', false)">
-            <span class="st off">OFF</span>bKash
-          </div>
-          <div class="pay-tile off" onclick="pickPay('Binance', false)">
-            <span class="st off">OFF</span>Binance
-          </div>
+          <div class="pay-tile active" id="pay-Nagad" onclick="pickPay('Nagad', true)"><span class="badge on">ON</span>Nagad</div>
+          <div class="pay-tile" id="pay-Rocket" onclick="pickPay('Rocket', true)"><span class="badge on">ON</span>Rocket</div>
+          <div class="pay-tile off" onclick="pickPay('bKash', false)"><span class="badge off">OFF</span>bKash</div>
+          <div class="pay-tile off" onclick="pickPay('Binance', false)"><span class="badge off">OFF</span>Binance</div>
         </div>
 
         <div class="num-box">
           <div>
             <div style="font-size:11px;color:var(--muted);"><span id="payLabel">Nagad</span> Personal</div>
-            <strong id="payNum">01915192208</strong>
+            <strong style="font-size:17px;">01915192208</strong>
           </div>
-          <button class="btn-sm" onclick="copyNum()">Copy</button>
+          <button class="btn-rent" onclick="copyNum()">Copy</button>
         </div>
 
         <form id="depForm" onsubmit="sendProof(event)">
           <div class="fg">
             <label>টাকার পরিমাণ (BDT)</label>
-            <input type="number" id="amt" class="fc" placeholder="যেমন: 500" min="50" required>
+            <input type="number" id="amt" class="fc" value="20" min="20" required>
           </div>
           <div class="fg">
-            <label>নাম্বারের শেষ ৪ সংখ্যা (Exact 4 Digits)</label>
+            <label>নাম্বারের শেষ ৪ সংখ্যা</label>
             <input type="text" id="last4" class="fc" placeholder="যেমন: 2208" maxlength="4" inputmode="numeric" required>
           </div>
           <div class="fg">
@@ -387,69 +421,50 @@
             <input type="text" id="trx" class="fc" placeholder="যেমন: 8TX92K4L" required>
           </div>
           <div class="fg">
-            <label>পেমেন্ট স্ক্রিনশট (JPG/PNG)</label>
+            <label>স্ক্রিনশট (JPG/PNG)</label>
             <label class="upload" for="proofImg">
               <i class="fa-solid fa-cloud-arrow-up" style="font-size:20px;color:var(--blue);display:block;margin-bottom:4px;"></i>
               <span id="imgName">স্ক্রিনশট সিলেক্ট করুন</span>
               <input type="file" id="proofImg" accept="image/jpeg,image/png" onchange="setImgName(this)" required>
             </label>
           </div>
-          <button type="submit" class="btn-main" id="sendBtn" style="width:100%;">
-            <i class="fa-solid fa-paper-plane"></i> Submit Proof to Check Bot
+          <button type="submit" class="btn-glow" id="sendBtn" style="width:100%;">
+            <i class="fa-solid fa-paper-plane"></i> Submit Deposit Proof
           </button>
         </form>
       </div>
     </section>
 
-    <!-- SUPPORT -->
+    <!-- SUPPORT (Buttons Only) -->
     <section id="page-support" class="page">
-      <div class="box">
-        <div class="box-head">
-          <h3><i class="fa-solid fa-headset" style="color:var(--blue);"></i> সাপোর্ট ও অ্যাডমিন</h3>
-        </div>
-        <div class="sup">
-          <div class="sup-top">
-            <div class="ico"><i class="fa-solid fa-robot"></i></div>
-            <div><h4>Live Support Bot</h4><span>@PulseRentSupport_bot</span></div>
-          </div>
-          <a href="https://t.me/PulseRentSupport_bot" target="_blank" class="btn-tg">
-            <i class="fa-solid fa-message"></i> Open Support Bot
-          </a>
-        </div>
-        <div class="sup">
-          <div class="sup-top">
-            <div class="ico"><i class="fa-solid fa-user-shield"></i></div>
-            <div><h4>Admin 01</h4><span>@PulseRentADM01</span></div>
-          </div>
-          <a href="https://t.me/PulseRentADM01" target="_blank" class="btn-tg">
-            <i class="fa-brands fa-telegram"></i> Chat Admin 1
-          </a>
-        </div>
-        <div class="sup">
-          <div class="sup-top">
-            <div class="ico"><i class="fa-solid fa-user-tie"></i></div>
-            <div><h4>Admin 02</h4><span>@PulseRentADM02</span></div>
-          </div>
-          <a href="https://t.me/PulseRentADM02" target="_blank" class="btn-tg">
-            <i class="fa-brands fa-telegram"></i> Chat Admin 2
-          </a>
-        </div>
+      <div class="card">
+        <div class="card-title"><span>সাপোর্ট সেন্টার</span></div>
+        <a href="https://t.me/PulseRentSupport_bot" target="_blank" class="sup-btn sup-bot">
+          <span><i class="fa-solid fa-robot"></i> Live Support Bot</span>
+          <i class="fa-solid fa-chevron-right"></i>
+        </a>
+        <a href="https://t.me/PulseRentADM01" target="_blank" class="sup-btn sup-adm1">
+          <span><i class="fa-solid fa-user-shield"></i> Admin 1</span>
+          <i class="fa-solid fa-chevron-right"></i>
+        </a>
+        <a href="https://t.me/PulseRentADM02" target="_blank" class="sup-btn sup-adm2">
+          <span><i class="fa-solid fa-user-tie"></i> Admin 2</span>
+          <i class="fa-solid fa-chevron-right"></i>
+        </a>
       </div>
     </section>
 
     <!-- STATS -->
     <section id="page-stats" class="page">
-      <div class="box">
-        <div class="box-head">
-          <h3><i class="fa-solid fa-chart-line" style="color:var(--emerald);"></i> Live Network Stats</h3>
+      <div class="card">
+        <div class="card-title"><span>লাইভ পারফরম্যান্স</span></div>
+        <div class="stat-grid">
+          <div class="stat-card"><h3>1,480+</h3><p>Active Buyers</p></div>
+          <div class="stat-card"><h3>5 / 5</h3><p>Wingo Balls Live</p></div>
+          <div class="stat-card"><h3>99.4%</h3><p>Accuracy Rate</p></div>
+          <div class="stat-card"><h3>24/7</h3><p>Instant Reply</p></div>
         </div>
-        <div class="stats">
-          <div class="stat"><h3>1,480+</h3><p>Active Buyers</p></div>
-          <div class="stat"><h3>5</h3><p>Wingo Panels</p></div>
-          <div class="stat"><h3>99.4%</h3><p>Uptime</p></div>
-          <div class="stat"><h3>24/7</h3><p>Check Bot</p></div>
-        </div>
-        <div id="recentSales"></div>
+        <div id="statsFeed"></div>
       </div>
     </section>
 
@@ -457,7 +472,7 @@
 
   <nav class="nav">
     <div class="nav-btn active" id="nav-home" onclick="go('home')"><i class="fa-solid fa-house"></i><span>Home</span></div>
-    <div class="nav-btn" id="nav-panels" onclick="go('panels')"><i class="fa-solid fa-gamepad"></i><span>Panels</span></div>
+    <div class="nav-btn" id="nav-panels" onclick="go('panels')"><i class="fa-solid fa-circle-dot"></i><span>Panels</span></div>
     <div class="nav-btn" id="nav-deposit" onclick="go('deposit')"><i class="fa-solid fa-wallet"></i><span>Deposit</span></div>
     <div class="nav-btn" id="nav-support" onclick="go('support')"><i class="fa-solid fa-headset"></i><span>Support</span></div>
     <div class="nav-btn" id="nav-stats" onclick="go('stats')"><i class="fa-solid fa-chart-simple"></i><span>Stats</span></div>
@@ -467,80 +482,72 @@
     const CHECK_BOT_TOKEN = "9148834465:AAEA2dN2D_0cQ9AuLmefEjdrJ63yfz4aLBg";
     const ADMIN_CHAT_ID = "7496172324";
 
-    const packages = [
-      { id: "p1", duration: "30 Minutes", price: 200, note: "Wingo Trial Key" },
-      { id: "p2", duration: "2 Hours", price: 500, note: "Signal Session" },
-      { id: "p3", duration: "24 Hours", price: 1000, note: "Full Day Access" },
-      { id: "p4", duration: "7 Days", price: 2000, note: "VIP Weekly Pass" }
-    ];
-
     const panels = [
-      { name: "ST-TEAM-X1", tag: "Wingo Colour • VIP", url: "https://stteam88.github.io/ST-TEAM-X1/" },
-      { name: "ST-TEAM-X2", tag: "Wingo Colour • Signal", url: "https://stteam88.github.io/ST-TEAM-X2/" },
-      { name: "ST-TEAM-X3", tag: "Wingo Colour • Pro", url: "https://stteam88.github.io/ST-TEAM-X3/" },
-      { name: "ST-TEAM-X4", tag: "Wingo Colour • Ultra", url: "https://stteam88.github.io/ST-TEAM-X4/" },
-      { name: "ST-TEAM-X5", tag: "Wingo Colour • Master", url: "https://stteam88.github.io/ST-TEAM-X5/" }
+      { num: 1, cls: "ball-1", name: "ST-TEAM-X1", mins: "40 Min", price: 20, method: "Nagad", url: "https://stteam88.github.io/ST-TEAM-X1/" },
+      { num: 2, cls: "ball-2", name: "ST-TEAM-X2", mins: "70 Min", price: 40, method: "Rocket", url: "https://stteam88.github.io/ST-TEAM-X2/" },
+      { num: 3, cls: "ball-3", name: "ST-TEAM-X3", mins: "110 Min", price: 70, method: "Nagad", url: "https://stteam88.github.io/ST-TEAM-X3/" },
+      { num: 4, cls: "ball-4", name: "ST-TEAM-X4", mins: "160 Min", price: 120, method: "Rocket", url: "https://stteam88.github.io/ST-TEAM-X4/" },
+      { num: 5, cls: "ball-5", name: "ST-TEAM-X5", mins: "240 Min", price: 200, method: "Nagad", url: "https://stteam88.github.io/ST-TEAM-X5/" }
     ];
 
-    const salesFeed = [
-      { user: "017****412", item: "30 Minutes", method: "Nagad", time: "just now" },
-      { user: "018****890", item: "2 Hours", method: "Rocket", time: "1m ago" },
-      { user: "019****331", item: "24 Hours", method: "Nagad", time: "4m ago" },
-      { user: "016****705", item: "7 Days", method: "Rocket", time: "7m ago" }
+    const buyers = [
+      { phone: "017****412", p: panels[0] },
+      { phone: "018****890", p: panels[1] },
+      { phone: "019****331", p: panels[2] },
+      { phone: "016****705", p: panels[3] },
+      { phone: "013****918", p: panels[4] }
     ];
 
     let curPay = "Nagad";
-    let curPkg = packages[0];
+    let curPanel = panels[0];
     let channelClicked = false;
 
-    function renderPkgs() {
-      const html = packages.map(p => `
-        <div class="pkg-card ${p.id === curPkg.id ? 'active' : ''}" onclick="pickPkg('${p.id}')">
-          <div class="pkg-time">${p.duration}</div>
-          <div class="pkg-price">৳${p.price}</div>
-          <div class="pkg-note">${p.note}</div>
-        </div>`).join("");
-      document.getElementById("homePkgs").innerHTML = html;
-      document.getElementById("depPkgs").innerHTML = html;
-      document.getElementById("amt").value = curPkg.price;
-    }
-
-    function pickPkg(id) {
-      curPkg = packages.find(p => p.id === id) || packages[0];
-      renderPkgs();
-      go("deposit");
-      toast(`${curPkg.duration} (৳${curPkg.price}) সিলেক্ট হয়েছে`);
-    }
-
-    function renderData() {
-      renderPkgs();
-      document.getElementById("wingoList").innerHTML = panels.map(p => `
-        <div class="row">
-          <div class="row-l">
-            <div class="ico"><i class="fa-solid fa-bolt"></i></div>
-            <div class="meta"><h4>${p.name}</h4><p>${p.tag}</p></div>
+    function renderPanels() {
+      const html = panels.map(p => `
+        <div class="panel-item">
+          <div class="panel-left">
+            <span class="num-ball ${p.cls}">${p.num}</span>
+            <div class="panel-meta">
+              <h4>${p.name}</h4>
+              <div class="panel-rate">${p.mins} • ৳${p.price}</div>
+            </div>
           </div>
-          <a href="${p.url}" target="_blank" class="btn-sm">Open</a>
+          <div class="panel-actions">
+            <button class="btn-rent" onclick="rentPanel(${p.num})">Rent ৳${p.price}</button>
+            <a href="${p.url}" target="_blank" class="btn-link">Open</a>
+          </div>
         </div>`).join("");
+      document.getElementById("homePanels").innerHTML = html;
+      document.getElementById("allPanels").innerHTML = html;
 
-      document.getElementById("recentSales").innerHTML = salesFeed.map(s => `
-        <div class="sale-row">
-          <span><b>${s.user}</b> • ${s.item}</span>
-          <span><span class="tag">${s.method}</span> <small style="color:var(--emerald);">${s.time}</small></span>
+      document.getElementById("statsFeed").innerHTML = buyers.map((b, i) => `
+        <div class="feed-card" style="display:block;">
+          <div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:800;">
+            <span>${b.phone} • ${b.p.name}</span>
+            <span style="color:#059669;">${b.p.method} • ৳${b.p.price}</span>
+          </div>
+          <div class="bar-wrap"><div class="bar-fill" style="width:${96 - i * 5}%"></div></div>
         </div>`).join("");
-
-      document.getElementById("tickerText").textContent =
-        salesFeed.slice(0, 2).map(s => `${s.user} • ${s.method} • ${s.item}`).join("  |  ");
     }
 
-    let popupIdx = 0;
-    function cyclePopup() {
-      const s = salesFeed[popupIdx % salesFeed.length];
-      document.getElementById("popupText").textContent = `মাত্র ${s.user} • ${s.method} থেকে ${s.item} নিয়েছে (${s.time})`;
-      const el = document.getElementById("popup");
+    function rentPanel(num) {
+      curPanel = panels.find(x => x.num === num) || panels[0];
+      document.getElementById("selPanelName").textContent = curPanel.name;
+      document.getElementById("selPanelTime").textContent = curPanel.mins;
+      document.getElementById("selPanelPrice").textContent = `৳${curPanel.price}`;
+      document.getElementById("amt").value = curPanel.price;
+      go("deposit");
+      toast(`${curPanel.name} (${curPanel.mins} • ৳${curPanel.price}) সিলেক্ট হয়েছে`);
+    }
+
+    let popIdx = 0;
+    function showBuyerPop() {
+      const b = buyers[popIdx % buyers.length];
+      const el = document.getElementById("buyerPop");
+      el.innerHTML = `<i class="fa-solid fa-bolt" style="color:#f59e0b;"></i> মাত্র ${b.phone} • ${b.p.method} থেকে ${b.p.name} (৳${b.p.price}) নিয়েছে`;
       el.classList.add("show");
       setTimeout(() => el.classList.remove("show"), 3200);
-      popupIdx++;
+      popIdx++;
     }
 
     if (localStorage.getItem("pulserent_verified") === "true") {
@@ -558,7 +565,7 @@
       const t = document.getElementById("toast");
       t.textContent = msg;
       t.classList.add("show");
-      setTimeout(() => t.classList.remove("show"), 3200);
+      setTimeout(() => t.classList.remove("show"), 3000);
     }
 
     function go(p) {
@@ -573,17 +580,17 @@
       document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
       btn.classList.add("active");
       const isW = cat === "wingo";
-      document.getElementById("wingoList").style.display = isW ? "block" : "none";
+      document.getElementById("allPanels").style.display = isW ? "block" : "none";
       document.getElementById("offlineBox").style.display = isW ? "none" : "block";
-      document.getElementById("offlineTitle").textContent = `${cat.toUpperCase()} সার্ভার আপাতত বন্ধ আছে`;
+      document.getElementById("offlineTxt").textContent = `${cat.toUpperCase()} সার্ভার আপাতত বন্ধ আছে`;
     }
 
     function pickPay(name, active) {
       if (!active) return toast(`${name} সার্ভার বন্ধ আছে! Nagad বা Rocket ব্যবহার করুন।`);
       curPay = name;
       document.getElementById("payLabel").textContent = name;
-      document.querySelectorAll(".pay-tile").forEach(t => t.classList.remove("selected"));
-      document.getElementById("pay-" + name).classList.add("selected");
+      document.querySelectorAll(".pay-tile").forEach(t => t.classList.remove("active"));
+      document.getElementById("pay-" + name).classList.add("active");
     }
 
     function copyNum() {
@@ -608,33 +615,33 @@
 
       const btn = document.getElementById("sendBtn");
       btn.disabled = true;
-      btn.textContent = "Check Bot-এ পাঠানো হচ্ছে...";
+      btn.textContent = "সাবমিট হচ্ছে...";
 
       const fd = new FormData();
       fd.append("chat_id", ADMIN_CHAT_ID);
       fd.append("photo", file);
-      fd.append("caption", `🔔 *PulseRent Proof*\nPackage: ${curPkg.duration}\nMethod: ${curPay}\nAmount: ${amt} BDT\nLast 4: \`${last4}\`\nTrxID: \`${trx}\``);
+      fd.append("caption", `🔔 *PulseRent Proof*\nPanel: ${curPanel.name} (${curPanel.mins})\nMethod: ${curPay}\nAmount: ${amt} BDT\nLast 4: \`${last4}\`\nTrxID: \`${trx}\``);
       fd.append("parse_mode", "Markdown");
 
       try {
         const res = await fetch(`https://api.telegram.org/bot${CHECK_BOT_TOKEN}/sendPhoto`, { method: "POST", body: fd });
         const data = await res.json();
         if (data.ok) {
-          toast("✅ প্রুফ Check Bot-এ পাঠানো হয়েছে!");
+          toast("✅ সফলভাবে সাবমিট হয়েছে!");
           document.getElementById("depForm").reset();
-          document.getElementById("amt").value = curPkg.price;
+          document.getElementById("amt").value = curPanel.price;
           document.getElementById("imgName").textContent = "স্ক্রিনশট সিলেক্ট করুন";
-        } else toast("Check Bot-এ পাঠাতে সমস্যা হয়েছে!");
+        } else toast("সাবমিট হতে সমস্যা হয়েছে!");
       } catch {
         toast("নেটওয়ার্ক সমস্যা!");
       }
       btn.disabled = false;
-      btn.innerHTML = `<i class="fa-solid fa-paper-plane"></i> Submit Proof to Check Bot`;
+      btn.innerHTML = `<i class="fa-solid fa-paper-plane"></i> Submit Deposit Proof`;
     }
 
-    renderData();
-    setTimeout(cyclePopup, 1600);
-    setInterval(cyclePopup, 8500);
+    renderPanels();
+    setTimeout(showBuyerPop, 1600);
+    setInterval(showBuyerPop, 8500);
   </script>
 </body>
 </html>
