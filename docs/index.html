@@ -152,16 +152,21 @@
       50% { transform: scale(1.13); }
     }
 
-    /* Wingo Demo Gallery (Clean images only) */
+    /* Wingo Demo Gallery */
     .demo-wrap { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
     .demo-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; }
     .demo-card {
       position: relative; background: #f1f5f9; border: 1px solid var(--line);
       border-radius: 14px; overflow: hidden; cursor: pointer; aspect-ratio: 9 / 14;
+      display: flex; align-items: center; justify-content: center;
     }
     .demo-card img {
       width: 100%; height: 100%;
       object-fit: cover; object-position: center; display: block;
+    }
+    .demo-missing {
+      font-size: 11.5px; font-weight: 700; color: var(--muted);
+      text-align: center; padding: 10px; line-height: 1.45;
     }
 
     /* Lightbox */
@@ -558,10 +563,22 @@
     let pendingOrders = JSON.parse(localStorage.getItem("pulserent_pending") || "[]");
 
     function renderDemos() {
-      document.getElementById("demoGrid").innerHTML = demoFiles.map(file => `
-        <div class="demo-card" onclick="openLb('${file}')">
-          <img src="${file}" alt="" onerror="this.parentElement.style.display='none'">
+      document.getElementById("demoGrid").innerHTML = demoFiles.map((file, i) => `
+        <div class="demo-card" onclick="handleDemoClick(this, '${file}')">
+          <img src="${file}" alt="" onload="this.dataset.ok='1'" onerror="showDemoMissing(this, ${i + 1})">
         </div>`).join("");
+    }
+
+    function showDemoMissing(img, num) {
+      const card = img.parentElement;
+      img.remove();
+      card.innerHTML = `<div class="demo-missing">demo${num}.jpg<br>আপলোড বাকি</div>`;
+    }
+
+    function handleDemoClick(card, file) {
+      const img = card.querySelector("img");
+      if (img && img.dataset.ok === "1") openLb(file);
+      else toast("রেপোতে ছবি আপলোড করলে এখানে দেখাবে।");
     }
 
     function openLb(src) {
@@ -740,7 +757,7 @@
       document.querySelectorAll(".pay-tile").forEach(t => t.classList.remove("active"));
       document.getElementById("pay-" + name).classList.add("active");
       document.getElementById("modeRule").innerHTML =
-        `<strong>${name} নিয়ম:</strong> আপনি ${name}-এ <strong>Cash Out</strong> অথবা <strong>Send Money</strong> দুটোই করতে পারবেন।`;
+        `<strong>${name} নিয়ম:</strong> আপনি Nagad-এ <strong>Cash Out</strong> অথবা <strong>Send Money</strong> দুটোই করতে পারবেন।`;
     }
 
     function copyNum() {
