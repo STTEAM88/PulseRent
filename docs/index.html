@@ -550,8 +550,15 @@
     ];
 
     const demoFiles = [
-      "demo1.jpg", "demo2.jpg", "demo3.jpg", "demo4.jpg", "demo5.jpg",
-      "demo6.jpg", "demo7.jpg", "demo8.jpg", "demo9.jpg"
+      "IMG_20261223_062333_276.jpg",
+      "IMG_20261223_062818_037.jpg",
+      "IMG_20261223_062824_040.jpg",
+      "IMG_20261223_062829_791.jpg",
+      "Screenshot_20261223-062946.png",
+      "Screenshot_20261223-063015.png",
+      "Screenshot_20261223-063028.png",
+      "Screenshot_20261223-063035.png",
+      "Screenshot_20261223-063046.png"
     ];
 
     const prefixes = ["017", "018", "019", "016", "013", "014"];
@@ -572,13 +579,13 @@
     function showDemoMissing(img, num) {
       const card = img.parentElement;
       img.remove();
-      card.innerHTML = `<div class="demo-missing">demo${num}.jpg<br>আপলোড বাকি</div>`;
+      card.innerHTML = `<div class="demo-missing">Demo ${num}<br>লোড হয়নি</div>`;
     }
 
     function handleDemoClick(card, file) {
       const img = card.querySelector("img");
       if (img && img.dataset.ok === "1") openLb(file);
-      else toast("রেপোতে ছবি আপলোড করলে এখানে দেখাবে।");
+      else toast("ছবিটি এখনো লোড হয়নি।");
     }
 
     function openLb(src) {
