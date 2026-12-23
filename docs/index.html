@@ -152,6 +152,36 @@
       50% { transform: scale(1.13); }
     }
 
+    /* Wingo Demo Gallery (9 shots) */
+    .demo-wrap { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
+    .demo-head { font-size: 14px; font-weight: 800; margin-bottom: 10px; color: var(--ink); }
+    .demo-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; }
+    .demo-card {
+      position: relative; background: #0f172a; border: 1px solid var(--line);
+      border-radius: 14px; overflow: hidden; cursor: pointer; aspect-ratio: 9 / 14;
+    }
+    .demo-card img {
+      width: 100%; height: 114%; margin-top: -14%;
+      object-fit: cover; object-position: center; display: block;
+    }
+    .demo-tag {
+      position: absolute; left: 7px; bottom: 7px;
+      background: rgba(15, 23, 42, 0.78); color: #fff;
+      font-size: 10px; font-weight: 800; padding: 3px 7px; border-radius: 8px;
+    }
+
+    /* Lightbox */
+    #lightbox {
+      position: fixed; inset: 0; z-index: 1300; background: rgba(2, 6, 23, 0.92);
+      display: none; align-items: center; justify-content: center; padding: 16px;
+    }
+    #lightbox.show { display: flex; }
+    #lightbox img { max-width: 100%; max-height: 86vh; border-radius: 16px; object-fit: contain; }
+    .lb-close {
+      position: fixed; top: 16px; right: 16px; width: 40px; height: 40px; border-radius: 50%;
+      border: none; background: rgba(255, 255, 255, 0.18); color: #fff; font-size: 20px; cursor: pointer;
+    }
+
     /* Deposit */
     .selected-banner {
       background: linear-gradient(135deg, #eff6ff, #ecfdf5);
@@ -193,9 +223,7 @@
       background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 18px;
       padding: 14px; margin-bottom: 11px;
     }
-    .pending-card.rejected {
-      background: #fef2f2; border-color: #fca5a5;
-    }
+    .pending-card.rejected { background: #fef2f2; border-color: #fca5a5; }
     .pending-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
     .pending-badge {
       background: #fef3c7; color: #92400e; font-size: 11px; font-weight: 800;
@@ -231,7 +259,7 @@
     .sup-chan { background: linear-gradient(135deg, #0f172a, #0284c7); }
     .sup-note { font-size: 12px; color: var(--muted); margin: -4px 0 12px; padding-left: 4px; }
 
-    /* Stats Smart Card (Solid high contrast) */
+    /* Stats Smart Card */
     .spotlight-card {
       background: #ffffff;
       border: 2px solid #10b981; border-radius: 20px;
@@ -297,6 +325,11 @@
 <body>
 
   <div id="toast"></div>
+
+  <div id="lightbox" onclick="closeLb()">
+    <button class="lb-close" onclick="closeLb()">&times;</button>
+    <img id="lbImg" src="" alt="Preview">
+  </div>
 
   <a href="https://t.me/PulseRentSupport_bot" target="_blank" class="float-support" title="Live Support">
     <i class="fa-solid fa-headset"></i>
@@ -374,6 +407,12 @@
           <button class="tab" onclick="setCat('binary', this)">Binary</button>
         </div>
         <div id="allPanels"></div>
+
+        <div id="wingoDemos" class="demo-wrap">
+          <div class="demo-head">Wingo প্যানেল ও প্রফিট ডেমো (৯টি স্ক্রিনশট)</div>
+          <div class="demo-grid" id="demoGrid"></div>
+        </div>
+
         <div id="offlineBox" class="offline" style="display:none;">
           <i class="fa-solid fa-server" style="font-size:26px;display:block;margin-bottom:6px;"></i>
           <span id="offlineTxt">সার্ভার আপাতত বন্ধ আছে</span>
@@ -479,7 +518,7 @@
       </div>
     </section>
 
-    <!-- STATS (World Time Live Order - 3s Step) -->
+    <!-- STATS -->
     <section id="page-stats" class="page">
       <div class="card">
         <div id="spotlightCard"></div>
@@ -500,9 +539,9 @@
   <script>
     const CHECK_BOT_TOKEN = "9148834465:AAEA2dN2D_0cQ9AuLmefEjdrJ63yfz4aLBg";
     const ADMIN_CHAT_ID = "7496172324";
-    const WORLD_STEP_SEC = 3;      // প্রতি ৩ সেকেন্ডে নতুন অর্ডার
-    const TOTAL_WAIT_SEC = 600;    // ১০ মিনিট টাইমার
-    const ALERT_AFTER_SEC = 240;   // ৪ মিনিটে লাল সতর্কতা
+    const WORLD_STEP_SEC = 3;
+    const TOTAL_WAIT_SEC = 600;
+    const ALERT_AFTER_SEC = 240;
 
     const panels = [
       { num: 1, cls: "b1", name: "ST-TEAM-X1", mins: "40 Min", price: 40, url: "https://stteam88.github.io/ST-TEAM-X1/" },
@@ -512,6 +551,18 @@
       { num: 5, cls: "b5", name: "ST-TEAM-X5", mins: "240 Min", price: 200, url: "https://stteam88.github.io/ST-TEAM-X5/" }
     ];
 
+    const demos = [
+      { file: "demo1.jpg", label: "Wingo Board" },
+      { file: "demo2.jpg", label: "Win Proof" },
+      { file: "demo3.jpg", label: "X1 Panel" },
+      { file: "demo4.jpg", label: "X2 Panel" },
+      { file: "demo5.jpg", label: "X3 Panel" },
+      { file: "demo6.jpg", label: "X4 Panel" },
+      { file: "demo7.jpg", label: "X5 Panel" },
+      { file: "demo8.jpg", label: "History Win" },
+      { file: "demo9.jpg", label: "Bonus Proof" }
+    ];
+
     const prefixes = ["017", "018", "019", "016", "013", "014"];
     const methods = ["Nagad • Send Money / Cash Out", "Rocket • Send Money / Cash Out"];
 
@@ -519,6 +570,23 @@
     let curPanel = panels[0];
     let channelClicked = false;
     let pendingOrders = JSON.parse(localStorage.getItem("pulserent_pending") || "[]");
+
+    function renderDemos() {
+      document.getElementById("demoGrid").innerHTML = demos.map(d => `
+        <div class="demo-card" onclick="openLb('${d.file}')">
+          <img src="${d.file}" alt="${d.label}">
+          <span class="demo-tag">${d.label}</span>
+        </div>`).join("");
+    }
+
+    function openLb(src) {
+      document.getElementById("lbImg").src = src;
+      document.getElementById("lightbox").classList.add("show");
+    }
+
+    function closeLb() {
+      document.getElementById("lightbox").classList.remove("show");
+    }
 
     function getWorldOrderNumber(offset = 0) {
       return Math.floor(Date.now() / 1000 / WORLD_STEP_SEC) + offset;
@@ -550,6 +618,7 @@
         </div>`).join("");
       document.getElementById("homePanels").innerHTML = html;
       document.getElementById("allPanels").innerHTML = html;
+      renderDemos();
       renderStats();
       renderPending();
     }
@@ -674,6 +743,7 @@
       btn.classList.add("active");
       const isW = cat === "wingo";
       document.getElementById("allPanels").style.display = isW ? "block" : "none";
+      document.getElementById("wingoDemos").style.display = isW ? "block" : "none";
       document.getElementById("offlineBox").style.display = isW ? "none" : "block";
       document.getElementById("offlineTxt").textContent = `${cat.toUpperCase()} সার্ভার আপাতত বন্ধ আছে`;
     }
