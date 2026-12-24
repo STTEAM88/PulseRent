@@ -86,6 +86,17 @@
       display: flex; align-items: center; justify-content: center; font-size: 18px;
       box-shadow: 0 6px 14px rgba(185, 28, 28, 0.28); flex-shrink: 0;
     }
+    .mini-logo-ball {
+      width: 32px; height: 32px; border-radius: 50%; color: #fff;
+      font-weight: 800; font-size: 12px; display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .mini-logo-plane {
+      width: 32px; height: 32px; border-radius: 10px; color: #fff;
+      background: linear-gradient(135deg, #ef4444, #b91c1c);
+      display: flex; align-items: center; justify-content: center; font-size: 13px;
+      flex-shrink: 0;
+    }
 
     /* Cards & Home Details */
     .card {
@@ -274,15 +285,17 @@
     .spot-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
     .spot-tag { background: #059669; color: #fff; font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 999px; }
     .spot-phone { font-size: 18px; font-weight: 800; color: var(--ink); }
-    .spot-meta { display: flex; flex-wrap: wrap; gap: 7px; font-size: 12px; font-weight: 700; margin-top: 8px; }
+    .spot-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; font-size: 12px; font-weight: 700; margin-top: 8px; }
     .chip { background: #f1f5f9; border: 1px solid var(--line); padding: 5px 10px; border-radius: 10px; color: #0f172a; }
 
     .mini-card {
       background: #ffffff; border: 1px solid var(--line); border-radius: 14px;
       padding: 11px 12px; margin-bottom: 8px;
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
       font-size: 12.5px; font-weight: 700; color: var(--ink);
     }
+    .mini-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .mini-right { text-align: right; flex-shrink: 0; }
 
     /* Floating Support */
     .float-support {
@@ -600,15 +613,18 @@
     let channelClicked = false;
     let pendingOrders = JSON.parse(localStorage.getItem("pulserent_pending") || "[]");
 
-    function renderPanelCard(p) {
-      const iconHtml = p.isPlane
-        ? `<span class="plane-logo"><i class="fa-solid fa-plane"></i></span>`
-        : `<span class="ball ${p.cls}">${p.label}</span>`;
+    function renderLogo(p, mini = false) {
+      if (p.isPlane) {
+        return `<span class="${mini ? "mini-logo-plane" : "plane-logo"}"><i class="fa-solid fa-plane"></i></span>`;
+      }
+      return `<span class="${mini ? "mini-logo-ball" : "ball"} ${p.cls}">${p.label}</span>`;
+    }
 
+    function renderPanelCard(p) {
       return `
         <div class="panel-item">
           <div class="panel-left">
-            ${iconHtml}
+            ${renderLogo(p, false)}
             <div class="panel-meta">
               <h4>${p.name}</h4>
               <div class="panel-rate">${p.mins} • ৳${p.price}</div>
@@ -662,11 +678,12 @@
     }
 
     function makeFeedItem(orderNo) {
-      const seed = Math.abs(orderNo * 2654435761) % 100000;
-      const p = allPanelsList[seed % allPanelsList.length];
-      const pre = prefixes[(seed >> 3) % prefixes.length];
+      const idx = ((orderNo % allPanelsList.length) + allPanelsList.length) % allPanelsList.length;
+      const p = allPanelsList[idx];
+      const seed = Math.abs(orderNo * 1103515245 + 12345);
+      const pre = prefixes[seed % prefixes.length];
       const last3 = String(100 + (seed % 900));
-      const method = methods[(seed >> 5) % methods.length];
+      const method = methods[(seed >> 2) % methods.length];
       return { orderNo, phone: `${pre}****${last3}`, p, method };
     }
 
@@ -701,6 +718,7 @@
           </div>
           <div class="spot-phone">${cur.phone}</div>
           <div class="spot-meta">
+            ${renderLogo(cur.p, true)}
             <span class="chip">${cur.p.cat} • ${cur.p.name} (${cur.p.mins})</span>
             <span class="chip">${cur.method}</span>
           </div>
@@ -709,8 +727,11 @@
       const prevItems = [1, 2, 3, 4, 5].map(k => makeFeedItem(curNo - k));
       document.getElementById("recentCards").innerHTML = prevItems.map(b => `
         <div class="mini-card">
-          <span>#${b.orderNo} • ${b.phone} • ${b.p.name}</span>
-          <span style="color:#059669;">${b.method.split(" • ")[0]} • ৳${b.p.price}</span>
+          <div class="mini-left">
+            ${renderLogo(b.p, true)}
+            <span>#${b.orderNo} • ${b.phone} • ${b.p.name}</span>
+          </div>
+          <div class="mini-right" style="color:#059669;">${b.method.split(" • ")[0]} • ৳${b.p.price}</div>
         </div>`).join("");
     }
 
