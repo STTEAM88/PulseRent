@@ -68,7 +68,7 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Balls */
+    /* Balls & Plane Logo */
     .ball {
       width: 40px; height: 40px; border-radius: 50%; color: #fff;
       font-weight: 800; font-size: 15px; display: flex; align-items: center; justify-content: center;
@@ -80,6 +80,12 @@
     .b3 { background: radial-gradient(circle at 30% 25%, #c4b5fd, #8b5cf6); }
     .b4 { background: radial-gradient(circle at 30% 25%, #fde047, #f59e0b); }
     .b5 { background: radial-gradient(circle at 30% 25%, #7dd3fc, #0284c7); }
+    .plane-logo {
+      width: 42px; height: 42px; border-radius: 14px; color: #fff;
+      background: linear-gradient(135deg, #ef4444, #b91c1c);
+      display: flex; align-items: center; justify-content: center; font-size: 18px;
+      box-shadow: 0 6px 14px rgba(185, 28, 28, 0.28); flex-shrink: 0;
+    }
 
     /* Cards & Home Details */
     .card {
@@ -152,7 +158,7 @@
       50% { transform: scale(1.13); }
     }
 
-    /* Wingo Demo Gallery */
+    /* Demo Gallery */
     .demo-wrap { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
     .demo-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; }
     .demo-card {
@@ -364,12 +370,12 @@
 
         <div class="detail-box">
           <div class="detail-head"><i class="fa-solid fa-circle-check"></i> কী চালু আছে</div>
-          <p>বর্তমানে <strong>১ থেকে ৫ নম্বর প্যানেল</strong> (ST-TEAM-X1 থেকে X5) চালু আছে। প্যাকেজ রেট <strong>৳৪০ থেকে ৳২০০</strong> এর মধ্যে এবং সময় <strong>৪০ থেকে ২৪০ মিনিট</strong>।</p>
+          <p><strong>Wingo</strong> ও <strong>Aviator</strong> প্যানেল চালু আছে। বিস্তারিত প্যাকেজ ও রেট সংশ্লিষ্ট ট্যাবে দেখা যাবে।</p>
         </div>
 
         <div class="detail-box">
           <div class="detail-head"><i class="fa-solid fa-circle-xmark"></i> কী বন্ধ আছে</div>
-          <p><strong>Aviator, Crash, WinBox ও Binary</strong> সার্ভার আপাতত মেইনটেনেন্সে বন্ধ আছে।</p>
+          <p><strong>Crash, WinBox ও Binary</strong> সার্ভার আপাতত মেইনটেনেন্সে বন্ধ আছে।</p>
         </div>
 
         <div class="detail-box">
@@ -399,7 +405,7 @@
       <div class="card">
         <div class="card-title"><span>Hack প্যানেল ক্যাটাগরি</span></div>
         <div class="tabs">
-          <button class="tab active" onclick="setCat('wingo', this)">Wingo (1–5)</button>
+          <button class="tab active" onclick="setCat('wingo', this)">Wingo</button>
           <button class="tab" onclick="setCat('aviator', this)">Aviator</button>
           <button class="tab" onclick="setCat('crash', this)">Crash</button>
           <button class="tab" onclick="setCat('winbox', this)">WinBox</button>
@@ -407,7 +413,7 @@
         </div>
         <div id="allPanels"></div>
 
-        <div id="wingoDemos" class="demo-wrap">
+        <div id="catDemos" class="demo-wrap">
           <div class="demo-grid" id="demoGrid"></div>
         </div>
 
@@ -534,45 +540,99 @@
     <div class="nav-btn" id="nav-stats" onclick="go('stats')"><i class="fa-solid fa-chart-simple"></i><span>Stats</span></div>
   </nav>
 
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <script>
+    const tg = window.Telegram && window.Telegram.WebApp;
+    if (tg) {
+      tg.ready();
+      tg.expand();
+    }
+
     const CHECK_BOT_TOKEN = "9148834465:AAEA2dN2D_0cQ9AuLmefEjdrJ63yfz4aLBg";
     const ADMIN_CHAT_ID = "7496172324";
     const WORLD_STEP_SEC = 3;
     const TOTAL_WAIT_SEC = 600;
     const ALERT_AFTER_SEC = 240;
 
-    const panels = [
-      { num: 1, cls: "b1", name: "ST-TEAM-X1", mins: "40 Min", price: 40, url: "https://stteam88.github.io/ST-TEAM-X1/" },
-      { num: 2, cls: "b2", name: "ST-TEAM-X2", mins: "70 Min", price: 60, url: "https://stteam88.github.io/ST-TEAM-X2/" },
-      { num: 3, cls: "b3", name: "ST-TEAM-X3", mins: "110 Min", price: 100, url: "https://stteam88.github.io/ST-TEAM-X3/" },
-      { num: 4, cls: "b4", name: "ST-TEAM-X4", mins: "160 Min", price: 150, url: "https://stteam88.github.io/ST-TEAM-X4/" },
-      { num: 5, cls: "b5", name: "ST-TEAM-X5", mins: "240 Min", price: 200, url: "https://stteam88.github.io/ST-TEAM-X5/" }
-    ];
+    const panelsByCat = {
+      wingo: [
+        { id: "w1", cat: "Wingo", label: "1", cls: "b1", name: "ST-TEAM-X1", mins: "40 Min", price: 40, url: "https://stteam88.github.io/ST-TEAM-X1/" },
+        { id: "w2", cat: "Wingo", label: "2", cls: "b2", name: "ST-TEAM-X2", mins: "70 Min", price: 60, url: "https://stteam88.github.io/ST-TEAM-X2/" },
+        { id: "w3", cat: "Wingo", label: "3", cls: "b3", name: "ST-TEAM-X3", mins: "110 Min", price: 100, url: "https://stteam88.github.io/ST-TEAM-X3/" },
+        { id: "w4", cat: "Wingo", label: "4", cls: "b4", name: "ST-TEAM-X4", mins: "160 Min", price: 150, url: "https://stteam88.github.io/ST-TEAM-X4/" },
+        { id: "w5", cat: "Wingo", label: "5", cls: "b5", name: "ST-TEAM-X5", mins: "240 Min", price: 200, url: "https://stteam88.github.io/ST-TEAM-X5/" }
+      ],
+      aviator: [
+        { id: "a1", cat: "Aviator", isPlane: true, name: "CRASH-COREV1", mins: "15 Min", price: 80, url: "https://stteam88.github.io/CRASH-COREV1/" },
+        { id: "a2", cat: "Aviator", isPlane: true, name: "CRASH-COREV1", mins: "30 Min", price: 180, url: "https://stteam88.github.io/CRASH-COREV1/" },
+        { id: "a3", cat: "Aviator", isPlane: true, name: "CRASH-COREV1", mins: "60 Min", price: 300, url: "https://stteam88.github.io/CRASH-COREV1/" }
+      ],
+      crash: [],
+      winbox: [],
+      binary: []
+    };
 
-    const demoFiles = [
-      "IMG_20261223_062333_276.jpg",
-      "IMG_20261223_062818_037.jpg",
-      "IMG_20261223_062824_040.jpg",
-      "IMG_20261223_062829_791.jpg",
-      "Screenshot_20261223-062946.png",
-      "Screenshot_20261223-063015.png",
-      "Screenshot_20261223-063028.png",
-      "Screenshot_20261223-063035.png",
-      "Screenshot_20261223-063046.png"
-    ];
+    const demosByCat = {
+      wingo: [
+        "IMG_20261223_062333_276.jpg",
+        "IMG_20261223_062818_037.jpg",
+        "IMG_20261223_062824_040.jpg",
+        "IMG_20261223_062829_791.jpg",
+        "Screenshot_20261223-062946.png",
+        "Screenshot_20261223-063015.png",
+        "Screenshot_20261223-063028.png",
+        "Screenshot_20261223-063035.png",
+        "Screenshot_20261223-063046.png"
+      ],
+      aviator: [
+        "New Project 15 [A27B6C9].png",
+        "Screenshot_20261224-191802.png"
+      ]
+    };
 
+    const allPanelsList = [...panelsByCat.wingo, ...panelsByCat.aviator];
     const prefixes = ["017", "018", "019", "016", "013", "014"];
     const methods = ["Nagad • Send Money / Cash Out", "Rocket • Send Money / Cash Out"];
 
+    let activeCat = "wingo";
     let curPay = "Nagad";
-    let curPanel = panels[0];
+    let curPanel = panelsByCat.wingo[0];
     let channelClicked = false;
     let pendingOrders = JSON.parse(localStorage.getItem("pulserent_pending") || "[]");
 
-    function renderDemos() {
-      document.getElementById("demoGrid").innerHTML = demoFiles.map((file, i) => `
-        <div class="demo-card" onclick="handleDemoClick(this, '${file}')">
-          <img src="${file}" alt="" onload="this.dataset.ok='1'" onerror="showDemoMissing(this, ${i + 1})">
+    function renderPanelCard(p) {
+      const iconHtml = p.isPlane
+        ? `<span class="plane-logo"><i class="fa-solid fa-plane"></i></span>`
+        : `<span class="ball ${p.cls}">${p.label}</span>`;
+
+      return `
+        <div class="panel-item">
+          <div class="panel-left">
+            ${iconHtml}
+            <div class="panel-meta">
+              <h4>${p.name}</h4>
+              <div class="panel-rate">${p.mins} • ৳${p.price}</div>
+            </div>
+          </div>
+          <div class="panel-actions">
+            <button class="btn-rent" onclick="rentPanel('${p.id}')">Rent ৳${p.price}</button>
+            <a href="${p.url}" target="_blank" class="btn-pop">Open</a>
+          </div>
+        </div>`;
+    }
+
+    function renderDemos(cat) {
+      const files = demosByCat[cat] || [];
+      const wrap = document.getElementById("catDemos");
+      if (!files.length) {
+        wrap.style.display = "none";
+        document.getElementById("demoGrid").innerHTML = "";
+        return;
+      }
+      wrap.style.display = "block";
+      document.getElementById("demoGrid").innerHTML = files.map((file, i) => `
+        <div class="demo-card" onclick="handleDemoClick(this, '${encodeURIComponent(file)}')">
+          <img src="${encodeURI(file)}" alt="" onload="this.dataset.ok='1'" onerror="showDemoMissing(this, ${i + 1})">
         </div>`).join("");
     }
 
@@ -582,14 +642,14 @@
       card.innerHTML = `<div class="demo-missing">Demo ${num}<br>লোড হয়নি</div>`;
     }
 
-    function handleDemoClick(card, file) {
+    function handleDemoClick(card, encodedFile) {
       const img = card.querySelector("img");
-      if (img && img.dataset.ok === "1") openLb(file);
+      if (img && img.dataset.ok === "1") openLb(decodeURIComponent(encodedFile));
       else toast("ছবিটি এখনো লোড হয়নি।");
     }
 
     function openLb(src) {
-      document.getElementById("lbImg").src = src;
+      document.getElementById("lbImg").src = encodeURI(src);
       document.getElementById("lightbox").classList.add("show");
     }
 
@@ -603,7 +663,7 @@
 
     function makeFeedItem(orderNo) {
       const seed = Math.abs(orderNo * 2654435761) % 100000;
-      const p = panels[seed % panels.length];
+      const p = allPanelsList[seed % allPanelsList.length];
       const pre = prefixes[(seed >> 3) % prefixes.length];
       const last3 = String(100 + (seed % 900));
       const method = methods[(seed >> 5) % methods.length];
@@ -611,25 +671,23 @@
     }
 
     function renderPanels() {
-      const html = panels.map(p => `
-        <div class="panel-item">
-          <div class="panel-left">
-            <span class="ball ${p.cls}">${p.num}</span>
-            <div class="panel-meta">
-              <h4>${p.name}</h4>
-              <div class="panel-rate">${p.mins} • ৳${p.price}</div>
-            </div>
-          </div>
-          <div class="panel-actions">
-            <button class="btn-rent" onclick="rentPanel(${p.num})">Rent ৳${p.price}</button>
-            <a href="${p.url}" target="_blank" class="btn-pop">Open</a>
-          </div>
-        </div>`).join("");
-      document.getElementById("homePanels").innerHTML = html;
-      document.getElementById("allPanels").innerHTML = html;
-      renderDemos();
+      const homeList = [...panelsByCat.wingo, panelsByCat.aviator[0]];
+      document.getElementById("homePanels").innerHTML = homeList.map(renderPanelCard).join("");
+      applyCatView(activeCat);
       renderStats();
       renderPending();
+    }
+
+    function applyCatView(cat) {
+      activeCat = cat;
+      const list = panelsByCat[cat] || [];
+      const hasPanels = list.length > 0;
+
+      document.getElementById("allPanels").style.display = hasPanels ? "block" : "none";
+      document.getElementById("allPanels").innerHTML = hasPanels ? list.map(renderPanelCard).join("") : "";
+      document.getElementById("offlineBox").style.display = hasPanels ? "none" : "block";
+      document.getElementById("offlineTxt").textContent = `${cat.toUpperCase()} সার্ভার আপাতত বন্ধ আছে`;
+      renderDemos(cat);
     }
 
     function renderStats() {
@@ -643,7 +701,7 @@
           </div>
           <div class="spot-phone">${cur.phone}</div>
           <div class="spot-meta">
-            <span class="chip">${cur.p.name} (${cur.p.mins})</span>
+            <span class="chip">${cur.p.cat} • ${cur.p.name} (${cur.p.mins})</span>
             <span class="chip">${cur.method}</span>
           </div>
         </div>`;
@@ -709,15 +767,15 @@
         `<div class="offline">কোনো Pending প্যাকেজ নেই। Deposit থেকে সাবমিট করলে এখানে আসবে।</div>`;
     }
 
-    function rentPanel(num) {
-      curPanel = panels.find(x => x.num === num) || panels[0];
-      document.getElementById("selPanelName").textContent = curPanel.name;
+    function rentPanel(id) {
+      curPanel = allPanelsList.find(x => x.id === id) || panelsByCat.wingo[0];
+      document.getElementById("selPanelName").textContent = `${curPanel.cat} • ${curPanel.name}`;
       document.getElementById("selPanelTime").textContent = curPanel.mins;
       document.getElementById("selPanelPrice").textContent = `৳${curPanel.price}`;
       document.getElementById("amt").value = curPanel.price;
       document.getElementById("amt").min = curPanel.price;
       go("deposit");
-      toast(`${curPanel.name} (${curPanel.mins} • ৳${curPanel.price}) সিলেক্ট হয়েছে`);
+      toast(`${curPanel.cat} — ${curPanel.name} (${curPanel.mins} • ৳${curPanel.price}) সিলেক্ট হয়েছে`);
     }
 
     if (localStorage.getItem("pulserent_verified") === "true") {
@@ -750,11 +808,7 @@
     function setCat(cat, btn) {
       document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
       btn.classList.add("active");
-      const isW = cat === "wingo";
-      document.getElementById("allPanels").style.display = isW ? "block" : "none";
-      document.getElementById("wingoDemos").style.display = isW ? "block" : "none";
-      document.getElementById("offlineBox").style.display = isW ? "none" : "block";
-      document.getElementById("offlineTxt").textContent = `${cat.toUpperCase()} সার্ভার আপাতত বন্ধ আছে`;
+      applyCatView(cat);
     }
 
     function pickPay(name, active) {
@@ -764,7 +818,7 @@
       document.querySelectorAll(".pay-tile").forEach(t => t.classList.remove("active"));
       document.getElementById("pay-" + name).classList.add("active");
       document.getElementById("modeRule").innerHTML =
-        `<strong>${name} নিয়ম:</strong> আপনি Nagad-এ <strong>Cash Out</strong> অথবা <strong>Send Money</strong> দুটোই করতে পারবেন।`;
+        `<strong>${name} নিয়ম:</strong> আপনি ${name}-এ <strong>Cash Out</strong> অথবা <strong>Send Money</strong> দুটোই করতে পারবেন।`;
     }
 
     function copyNum() {
@@ -794,7 +848,7 @@
       const fd = new FormData();
       fd.append("chat_id", ADMIN_CHAT_ID);
       fd.append("photo", file);
-      fd.append("caption", `🔔 *PulseRent Proof*\nPanel: ${curPanel.name} (${curPanel.mins})\nMethod: ${curPay} (Send Money / Cash Out)\nAmount: ${amt} BDT\nLast 4: \`${last4}\`\nTrxID: \`${trx}\``);
+      fd.append("caption", `🔔 *PulseRent Proof*\nCategory: ${curPanel.cat}\nPanel: ${curPanel.name} (${curPanel.mins})\nMethod: ${curPay} (Send Money / Cash Out)\nAmount: ${amt} BDT\nLast 4: \`${last4}\`\nTrxID: \`${trx}\``);
       fd.append("parse_mode", "Markdown");
 
       try {
@@ -802,7 +856,7 @@
       } catch {}
 
       pendingOrders.unshift({
-        panelName: `${curPanel.name} (${curPanel.mins})`,
+        panelName: `${curPanel.cat} • ${curPanel.name} (${curPanel.mins})`,
         amt,
         method: curPay,
         last4,
