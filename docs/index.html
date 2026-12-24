@@ -613,6 +613,13 @@
     let channelClicked = false;
     let pendingOrders = JSON.parse(localStorage.getItem("pulserent_pending") || "[]");
 
+    function mixHash(n, salt = 0) {
+      let x = (Number(n) ^ (salt * 0x9e3779b9)) >>> 0;
+      x = Math.imul(x ^ (x >>> 16), 0x85ebca6b) >>> 0;
+      x = Math.imul(x ^ (x >>> 13), 0xc2b2ae35) >>> 0;
+      return (x ^ (x >>> 16)) >>> 0;
+    }
+
     function renderLogo(p, mini = false) {
       if (p.isPlane) {
         return `<span class="${mini ? "mini-logo-plane" : "plane-logo"}"><i class="fa-solid fa-plane"></i></span>`;
@@ -678,12 +685,14 @@
     }
 
     function makeFeedItem(orderNo) {
-      const idx = ((orderNo % allPanelsList.length) + allPanelsList.length) % allPanelsList.length;
-      const p = allPanelsList[idx];
-      const seed = Math.abs(orderNo * 1103515245 + 12345);
-      const pre = prefixes[seed % prefixes.length];
-      const last3 = String(100 + (seed % 900));
-      const method = methods[(seed >> 2) % methods.length];
+      const hPanel = mixHash(orderNo, 11);
+      const hPhone = mixHash(orderNo, 37);
+      const hMethod = mixHash(orderNo, 73);
+
+      const p = allPanelsList[hPanel % allPanelsList.length];
+      const pre = prefixes[hPhone % prefixes.length];
+      const last3 = String(100 + ((hPhone >>> 8) % 900));
+      const method = methods[hMethod % methods.length];
       return { orderNo, phone: `${pre}****${last3}`, p, method };
     }
 
