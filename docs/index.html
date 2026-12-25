@@ -8,13 +8,17 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <style>
     :root {
-      --bg: #f4f7fb;
-      --card: #ffffff;
-      --ink: #0f172a;
-      --muted: #5b687c;
-      --line: #e2e8f0;
-      --blue: #0284c7;
-      --emerald: #059669;
+      --blue: #0b63f6;
+      --blue-deep: #0747b8;
+      --blue-soft: #eef5ff;
+      --white: #ffffff;
+      --surface: #f7faff;
+      --black: #0b0f17;
+      --ink-soft: #334155;
+      --line: #dbe6f7;
+      --ok: #0f9d58;
+      --warn: #d97706;
+      --danger: #dc2626;
     }
 
     * {
@@ -26,891 +30,684 @@
     }
 
     body {
-      background:
-        radial-gradient(circle at 12% 4%, rgba(2, 132, 199, 0.08), transparent 36%),
-        radial-gradient(circle at 88% 14%, rgba(37, 99, 235, 0.07), transparent 36%),
-        var(--bg);
-      color: var(--ink);
+      background: linear-gradient(180deg, #eff6ff 0%, #ffffff 32%, #f7faff 100%);
+      color: var(--black);
       min-height: 100vh;
-      padding-bottom: 136px;
+      padding-bottom: 92px;
       overflow-x: hidden;
     }
 
     .font-tech { font-family: 'Orbitron', sans-serif; }
 
-    /* Header */
+    /* Topbar */
     .topbar {
       position: sticky; top: 0; z-index: 60;
       background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(14px);
+      backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--line);
-      padding: 9px 14px;
+      padding: 10px 14px;
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
     }
-    .brand-logo-img { height: 32px; width: auto; max-width: 140px; object-fit: contain; display: block; }
-    .header-actions { display: flex; align-items: center; gap: 7px; }
-    .header-pill {
-      background: linear-gradient(135deg, #0284c7, #2563eb);
-      color: #fff; border: none; text-decoration: none; padding: 7px 11px; border-radius: 999px;
-      font-size: 11px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
+    .brand-logo { height: 30px; width: auto; max-width: 150px; object-fit: contain; display: block; }
+    .top-actions { display: flex; align-items: center; gap: 6px; }
+    .pill-btn {
+      border: none; border-radius: 999px; padding: 7px 11px;
+      font-size: 11px; font-weight: 800; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 5px; text-decoration: none;
     }
-    .header-pending {
-      background: #fff7ed; color: #c2410c; border: 1px solid #fdba74;
-      padding: 7px 10px; border-radius: 999px; font-size: 11px; font-weight: 800;
-      cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
-    }
+    .pill-blue { background: var(--blue); color: var(--white); }
+    .pill-dark { background: var(--black); color: var(--white); }
 
-    .container { max-width: 500px; margin: 0 auto; padding: 14px; }
-    .page { display: none; animation: pop 0.2s ease; }
+    .container { max-width: 480px; margin: 0 auto; padding: 14px; }
+    .page { display: none; animation: fadeIn 0.18s ease; }
     .page.active { display: block; }
-    @keyframes pop {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
 
-    /* Balls & Plane Logo */
-    .ball {
-      width: 40px; height: 40px; border-radius: 50%; color: #fff;
-      font-weight: 800; font-size: 15px; display: flex; align-items: center; justify-content: center;
-      box-shadow: inset 0 -2px 5px rgba(0,0,0,0.28), 0 4px 10px rgba(15,23,42,0.14);
-      flex-shrink: 0;
-    }
-    .b1 { background: radial-gradient(circle at 30% 25%, #ff9999, #ef4444); }
-    .b2 { background: radial-gradient(circle at 30% 25%, #6ee7b7, #10b981); }
-    .b3 { background: radial-gradient(circle at 30% 25%, #c4b5fd, #8b5cf6); }
-    .b4 { background: radial-gradient(circle at 30% 25%, #fde047, #f59e0b); }
-    .b5 { background: radial-gradient(circle at 30% 25%, #7dd3fc, #0284c7); }
-    .plane-logo {
-      width: 42px; height: 42px; border-radius: 14px; color: #fff;
-      background: linear-gradient(135deg, #ef4444, #b91c1c);
-      display: flex; align-items: center; justify-content: center; font-size: 18px;
-      box-shadow: 0 6px 14px rgba(185, 28, 28, 0.28); flex-shrink: 0;
-    }
-    .mini-logo-ball {
-      width: 32px; height: 32px; border-radius: 50%; color: #fff;
-      font-weight: 800; font-size: 12px; display: flex; align-items: center; justify-content: center;
-      flex-shrink: 0;
-    }
-    .mini-logo-plane {
-      width: 32px; height: 32px; border-radius: 10px; color: #fff;
-      background: linear-gradient(135deg, #ef4444, #b91c1c);
-      display: flex; align-items: center; justify-content: center; font-size: 13px;
-      flex-shrink: 0;
-    }
-
-    /* Cards & Home Details */
+    /* Cards */
     .card {
-      background: var(--card); border: 1px solid var(--line); border-radius: 22px;
-      padding: 15px; margin-bottom: 12px; box-shadow: 0 10px 26px rgba(15, 23, 42, 0.05);
+      background: var(--white); border: 1px solid var(--line); border-radius: 20px;
+      padding: 15px; margin-bottom: 12px; box-shadow: 0 8px 24px rgba(11, 99, 246, 0.06);
     }
-    .card-title { font-size: 15.5px; font-weight: 800; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; }
+    .card-dark {
+      background: var(--black); color: var(--white); border-radius: 20px;
+      padding: 16px; margin-bottom: 12px; border: 1px solid #1e293b;
+    }
+    .card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+    .card-title { font-size: 15px; font-weight: 800; }
 
-    .detail-box {
-      background: #f8fafc; border: 1px solid var(--line); border-radius: 16px;
-      padding: 13px; margin-bottom: 10px;
+    /* Wallet Hero */
+    .wallet-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .wallet-bal { font-size: 28px; font-weight: 800; color: var(--white); margin-top: 4px; }
+    .wallet-sub { font-size: 11.5px; color: #93c5fd; margin-top: 2px; }
+    .wallet-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
+    .w-btn {
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.16);
+      color: var(--white); border-radius: 12px; padding: 10px 8px; font-size: 12px; font-weight: 800;
+      cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px;
     }
-    .detail-box:last-child { margin-bottom: 0; }
-    .detail-head { font-size: 13.5px; font-weight: 800; color: #0369a1; margin-bottom: 5px; display: flex; align-items: center; gap: 7px; }
-    .detail-box p { font-size: 13px; color: #1e293b; line-height: 1.62; }
+    .w-btn.primary { background: var(--blue); border-color: var(--blue); }
 
-    .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .btn-glow {
-      background: linear-gradient(135deg, #0284c7, #06b6d4, #10b981);
-      background-size: 200% 200%; animation: shine 3.5s ease infinite;
-      color: #fff; border: none; border-radius: 13px; padding: 11px 14px;
-      font-size: 13px; font-weight: 800; cursor: pointer; text-decoration: none;
-      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+    /* Bonus Strip */
+    .bonus-strip {
+      background: var(--blue-soft); border: 1px solid #bfdbfe; border-radius: 16px;
+      padding: 12px; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
     }
-    @keyframes shine {
-      0%, 100% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
+    .bonus-strip p { font-size: 12px; color: var(--ink-soft); line-height: 1.45; }
+
+    /* Buttons */
+    .btn {
+      border: none; border-radius: 12px; padding: 11px 14px; font-size: 13px; font-weight: 800;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; text-decoration: none;
     }
-    .btn-warm {
-      background: linear-gradient(135deg, #2563eb, #4f46e5);
-      color: #fff; border: none; border-radius: 13px; padding: 11px 14px;
-      font-size: 13px; font-weight: 800; cursor: pointer; text-decoration: none;
-      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
-    }
+    .btn-blue { background: var(--blue); color: var(--white); }
+    .btn-outline { background: var(--white); color: var(--blue); border: 1.5px solid var(--blue); }
+    .btn-dark { background: var(--black); color: var(--white); }
+    .btn-sm { padding: 7px 11px; font-size: 11.5px; border-radius: 10px; }
 
     /* Tabs */
-    .tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 12px; scrollbar-width: none; }
+    .tabs { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 12px; scrollbar-width: none; }
     .tabs::-webkit-scrollbar { display: none; }
     .tab {
-      white-space: nowrap; background: #f1f5f9; border: 1px solid var(--line);
-      color: var(--muted); padding: 8px 13px; border-radius: 12px; font-size: 12px; font-weight: 800; cursor: pointer;
+      white-space: nowrap; background: var(--blue-soft); color: var(--blue-deep);
+      border: 1px solid #cfe2ff; padding: 8px 13px; border-radius: 11px; font-size: 12px; font-weight: 800; cursor: pointer;
     }
-    .tab.active { background: linear-gradient(135deg, #0284c7, #2563eb); color: #fff; border-color: transparent; }
+    .tab.active { background: var(--blue); color: var(--white); border-color: var(--blue); }
 
-    /* Panel Items */
-    .panel-item {
-      background: #f8fafc; border: 1px solid var(--line); border-radius: 18px;
-      padding: 12px; margin-bottom: 10px;
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    /* Panel Cards */
+    .panel-row {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+      padding: 12px; margin-bottom: 9px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
     }
-    .panel-left { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
-    .panel-meta h4 { font-size: 14px; font-weight: 800; }
-    .panel-rate {
-      display: inline-flex; align-items: center; gap: 5px; margin-top: 4px;
-      font-size: 11.5px; font-weight: 700; color: #0369a1;
-      background: #e0f2fe; padding: 2px 9px; border-radius: 999px;
+    .panel-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .ball {
+      width: 38px; height: 38px; border-radius: 50%; color: #fff; font-weight: 800; font-size: 14px;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
-    .panel-actions { display: flex; flex-direction: column; gap: 6px; flex-shrink: 0; }
-    .btn-rent {
-      background: linear-gradient(135deg, #10b981, #059669); color: #fff; border: none;
-      padding: 7px 12px; border-radius: 10px; font-size: 11.5px; font-weight: 800; cursor: pointer;
+    .b1 { background: #0b63f6; }
+    .b2 { background: #0284c7; }
+    .b3 { background: #1d4ed8; }
+    .b4 { background: #0f766e; }
+    .b5 { background: #0b0f17; }
+    .plane {
+      width: 40px; height: 40px; border-radius: 12px; color: #fff; font-size: 16px;
+      background: linear-gradient(135deg, #ef4444, #b91c1c);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
-    .btn-pop {
-      background: linear-gradient(135deg, #f97316, #ef4444); color: #fff; text-decoration: none;
-      padding: 7px 13px; border-radius: 10px; font-size: 12px; font-weight: 800; text-align: center;
-      animation: strongPop 1.15s ease-in-out infinite;
-    }
-    @keyframes strongPop {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.13); }
-    }
+    .panel-meta h4 { font-size: 13.5px; font-weight: 800; }
+    .panel-meta span { display: inline-block; margin-top: 3px; font-size: 11.5px; font-weight: 700; color: var(--blue-deep); background: var(--blue-soft); padding: 2px 8px; border-radius: 999px; }
+    .panel-actions { display: flex; flex-direction: column; gap: 5px; flex-shrink: 0; }
 
-    /* Demo Gallery */
-    .demo-wrap { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
-    .demo-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; }
-    .demo-card {
-      position: relative; background: #f1f5f9; border: 1px solid var(--line);
-      border-radius: 14px; overflow: hidden; cursor: pointer; aspect-ratio: 9 / 14;
-      display: flex; align-items: center; justify-content: center;
+    /* Slabs Table */
+    .slab-item {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 10px 12px; border: 1px solid var(--line); border-radius: 13px; margin-bottom: 7px; background: var(--surface);
+      font-size: 12.5px; font-weight: 700;
     }
-    .demo-card img {
-      width: 100%; height: 100%;
-      object-fit: cover; object-position: center; display: block;
-    }
-    .demo-missing {
-      font-size: 11.5px; font-weight: 700; color: var(--muted);
-      text-align: center; padding: 10px; line-height: 1.45;
-    }
+    .slab-tag { background: var(--blue); color: #fff; padding: 3px 9px; border-radius: 999px; font-size: 11px; }
 
-    /* Lightbox */
-    #lightbox {
-      position: fixed; inset: 0; z-index: 1300; background: rgba(2, 6, 23, 0.92);
+    /* Payment */
+    .method-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+    .m-tile {
+      border: 1.5px solid var(--line); background: var(--surface); border-radius: 14px;
+      padding: 11px; text-align: center; font-size: 12.5px; font-weight: 800; cursor: pointer; position: relative;
+    }
+    .m-tile.active { border-color: var(--blue); background: var(--blue-soft); color: var(--blue-deep); }
+    .m-tile.off { opacity: 0.55; }
+    .m-badge { position: absolute; top: 5px; right: 6px; font-size: 9px; padding: 2px 6px; border-radius: 6px; }
+    .m-on { background: #dcfce7; color: #166534; }
+    .m-off { background: #fee2e2; color: #991b1b; }
+
+    .qr-box { text-align: center; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 12px; margin-bottom: 12px; }
+    .qr-box img { width: 170px; height: auto; border-radius: 12px; border: 1px solid var(--line); display: block; margin: 0 auto 8px; }
+    .addr-line {
+      background: var(--white); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px;
+    }
+    .addr-text { font-size: 12px; font-weight: 700; word-break: break-all; }
+
+    .fg { margin-bottom: 10px; }
+    .fg label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px; }
+    .fc { width: 100%; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; font-size: 13px; background: var(--white); }
+
+    /* Orders / Keys */
+    .order-card { border: 1px solid var(--line); background: var(--surface); border-radius: 16px; padding: 13px; margin-bottom: 10px; }
+    .order-card.rejected { border-color: #fca5a5; background: #fef2f2; }
+    .alert-red { background: #fef2f2; border: 1.5px solid var(--danger); color: #991b1b; border-radius: 12px; padding: 10px; font-size: 12px; font-weight: 700; margin-top: 8px; }
+    .key-pill { background: var(--white); border: 1.5px dashed var(--blue); border-radius: 12px; padding: 10px; display: flex; justify-content: space-between; align-items: center; margin-top: 8px; gap: 8px; }
+
+    /* Stats */
+    .spot-card { border: 2px solid var(--blue); border-radius: 18px; padding: 14px; background: var(--white); margin-bottom: 10px; }
+    .mini-row { border: 1px solid var(--line); border-radius: 13px; padding: 10px 12px; margin-bottom: 7px; display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; background: var(--surface); }
+
+    /* Modal / Notice */
+    #noticeModal {
+      position: fixed; inset: 0; z-index: 999; background: rgba(11, 15, 23, 0.72);
       display: none; align-items: center; justify-content: center; padding: 16px;
     }
-    #lightbox.show { display: flex; }
-    #lightbox img { max-width: 100%; max-height: 86vh; border-radius: 16px; object-fit: contain; }
-    .lb-close {
-      position: fixed; top: 16px; right: 16px; width: 40px; height: 40px; border-radius: 50%;
-      border: none; background: rgba(255, 255, 255, 0.18); color: #fff; font-size: 20px; cursor: pointer;
-    }
-
-    /* Deposit */
-    .selected-banner {
-      background: linear-gradient(135deg, #eff6ff, #ecfdf5);
-      border: 1.5px solid #93c5fd; border-radius: 16px; padding: 13px;
-      margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between;
-    }
-    .pay-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 11px; }
-    .pay-tile {
-      background: #f8fafc; border: 1.5px solid var(--line); border-radius: 14px;
-      padding: 11px; text-align: center; font-weight: 800; font-size: 13px; cursor: pointer; position: relative;
-    }
-    .pay-tile.active { border-color: var(--blue); background: #e0f2fe; color: #0369a1; }
-    .pay-tile.off { opacity: 0.55; }
-    .badge { position: absolute; top: 5px; right: 6px; font-size: 9px; padding: 2px 6px; border-radius: 6px; }
-    .badge.on { background: #d1fae5; color: #065f46; }
-    .badge.off { background: #fee2e2; color: #991b1b; }
-    .mode-box {
-      background: #fffbeb; border: 1px solid #fde68a; border-radius: 14px;
-      padding: 11px 12px; margin-bottom: 11px; font-size: 12px; color: #78350f; line-height: 1.55;
-    }
-    .num-box {
-      background: #f0f9ff; border: 1px solid #bae6fd; border-radius: 14px;
-      padding: 12px; display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;
-    }
-    .fg { margin-bottom: 11px; }
-    .fg label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 5px; }
-    .fc {
-      width: 100%; background: #fff; border: 1px solid var(--line); border-radius: 12px;
-      padding: 11px 12px; font-size: 13.5px; outline: none;
-    }
-    .upload {
-      display: block; border: 1.5px dashed #7dd3fc; background: #f8fafc;
-      border-radius: 13px; padding: 13px; text-align: center; cursor: pointer; font-size: 12px; color: var(--muted);
-    }
-    .upload input { display: none; }
-
-    /* Pending / History Cards */
-    .pending-card {
-      background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 18px;
-      padding: 14px; margin-bottom: 11px;
-    }
-    .pending-card.rejected { background: #fef2f2; border-color: #fca5a5; }
-    .pending-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
-    .pending-badge {
-      background: #fef3c7; color: #92400e; font-size: 11px; font-weight: 800;
-      padding: 3px 9px; border-radius: 999px;
-    }
-    .rejected-badge {
-      background: #fee2e2; color: #991b1b; font-size: 11px; font-weight: 800;
-      padding: 3px 9px; border-radius: 999px;
-    }
-    .pending-notice { font-size: 12.5px; color: #334155; margin-bottom: 10px; line-height: 1.55; }
-    .key-box {
-      background: #fff; border: 1.5px dashed #0284c7; border-radius: 14px;
-      padding: 11px 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
-    }
-    .key-btn {
-      background: linear-gradient(135deg, #0284c7, #2563eb); color: #fff; border: none;
-      padding: 8px 12px; border-radius: 10px; font-size: 12px; font-weight: 800; cursor: pointer; white-space: nowrap;
-    }
-    .alert-box {
-      background: #fef2f2; border: 1.5px solid #ef4444; color: #991b1b;
-      border-radius: 14px; padding: 11px 12px; font-size: 12.5px; font-weight: 700; line-height: 1.55;
-    }
-
-    /* Support */
-    .sup-btn {
-      width: 100%; margin-bottom: 10px; padding: 15px; border-radius: 16px;
-      text-decoration: none; color: #fff; font-size: 14.5px; font-weight: 800;
-      display: flex; align-items: center; justify-content: space-between;
-    }
-    .sup-bot { background: linear-gradient(135deg, #0ea5e9, #10b981); }
-    .sup-adm1 { background: linear-gradient(135deg, #2563eb, #0284c7); }
-    .sup-adm2 { background: linear-gradient(135deg, #7c3aed, #ec4899); }
-    .sup-chan { background: linear-gradient(135deg, #0f172a, #0284c7); }
-    .sup-note { font-size: 12px; color: var(--muted); margin: -4px 0 12px; padding-left: 4px; }
-
-    /* Stats Smart Card */
-    .spotlight-card {
-      background: #ffffff;
-      border: 2px solid #10b981; border-radius: 20px;
-      padding: 16px; margin-bottom: 12px;
-      box-shadow: 0 10px 24px rgba(16, 185, 129, 0.14);
-    }
-    .spot-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
-    .spot-tag { background: #059669; color: #fff; font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 999px; }
-    .spot-phone { font-size: 18px; font-weight: 800; color: var(--ink); }
-    .spot-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; font-size: 12px; font-weight: 700; margin-top: 8px; }
-    .chip { background: #f1f5f9; border: 1px solid var(--line); padding: 5px 10px; border-radius: 10px; color: #0f172a; }
-
-    .mini-card {
-      background: #ffffff; border: 1px solid var(--line); border-radius: 14px;
-      padding: 11px 12px; margin-bottom: 8px;
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      font-size: 12.5px; font-weight: 700; color: var(--ink);
-    }
-    .mini-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
-    .mini-right { text-align: right; flex-shrink: 0; }
-
-    /* Floating Support */
-    .float-support {
-      position: fixed; right: 12px; bottom: 72px; z-index: 95;
-      width: 44px; height: 44px; border-radius: 50%;
-      background: linear-gradient(135deg, #0ea5e9, #10b981);
-      color: #fff; text-decoration: none;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 18px; box-shadow: 0 8px 20px rgba(2, 132, 199, 0.35);
-      border: 2px solid #fff;
-    }
+    #noticeModal.show { display: flex; }
+    .modal-box { background: var(--white); border-radius: 22px; padding: 20px; max-width: 390px; width: 100%; border: 1px solid var(--line); }
+    .step-chip { display: inline-block; background: var(--blue-soft); color: var(--blue-deep); font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 999px; margin-bottom: 8px; }
 
     /* Bottom Nav */
     .nav {
-      position: fixed; bottom: 0; left: 0; right: 0; max-width: 500px; margin: 0 auto;
-      background: #fff; border-top: 1px solid var(--line);
-      display: flex; justify-content: space-around; padding: 9px 4px 11px; z-index: 90;
+      position: fixed; bottom: 0; left: 0; right: 0; max-width: 480px; margin: 0 auto;
+      background: var(--white); border-top: 1px solid var(--line);
+      display: flex; justify-content: space-around; padding: 8px 4px 10px; z-index: 90;
     }
-    .nav-btn { display: flex; flex-direction: column; align-items: center; gap: 3px; color: var(--muted); font-size: 10.5px; font-weight: 700; cursor: pointer; }
-    .nav-btn i { font-size: 18px; }
+    .nav-btn { display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 10.5px; font-weight: 700; color: var(--ink-soft); cursor: pointer; }
     .nav-btn.active { color: var(--blue); }
 
-    /* Lock */
-    #tgLock {
-      position: fixed; inset: 0; z-index: 999; background: rgba(244, 247, 251, 0.96);
-      backdrop-filter: blur(10px); display: flex; align-items: center; justify-content: center; padding: 18px;
-    }
-    .lock-card {
-      background: #fff; border: 1px solid var(--line); border-radius: 24px;
-      padding: 24px 20px; max-width: 380px; width: 100%; text-align: center;
-    }
-
-    /* Toast */
     #toast {
-      position: fixed; top: 16px; left: 50%; transform: translateX(-50%) translateY(-100px);
-      background: var(--ink); color: #fff; padding: 11px 16px; border-radius: 12px;
-      font-size: 12.5px; font-weight: 700; z-index: 1200; transition: transform 0.25s ease;
-      max-width: 92%; text-align: center;
+      position: fixed; top: 14px; left: 50%; transform: translateX(-50%) translateY(-120px);
+      background: var(--black); color: var(--white); padding: 10px 15px; border-radius: 12px;
+      font-size: 12px; font-weight: 700; z-index: 1400; transition: transform 0.25s ease; max-width: 92%; text-align: center;
     }
     #toast.show { transform: translateX(-50%) translateY(0); }
-
-    .offline { text-align: center; padding: 26px 14px; background: #fffbeb; border: 1px dashed #fcd34d; border-radius: 16px; font-size: 13px; color: #92400e; font-weight: 700; }
   </style>
 </head>
 <body>
 
   <div id="toast"></div>
 
-  <div id="lightbox" onclick="closeLb()">
-    <button class="lb-close" onclick="closeLb()">&times;</button>
-    <img id="lbImg" src="" alt="Preview">
-  </div>
-
-  <a href="https://t.me/PulseRentSupport_bot" target="_blank" class="float-support" title="Live Support">
-    <i class="fa-solid fa-headset"></i>
-  </a>
-
-  <div id="tgLock">
-    <div class="lock-card">
-      <img src="pulserent-logo.png" alt="PulseRent" class="brand-logo-img" style="height:54px;max-width:220px;margin:0 auto 12px;" onerror="this.style.display='none'">
-      <p style="font-size:12.5px;color:var(--muted);margin:0 0 16px;">অফিসিয়াল চ্যানেলে জয়েন করে ভেরিফাই করলে প্যানেল ও রেট খুলে যাবে।</p>
-      <a href="https://t.me/PulseRentOfficial" target="_blank" class="btn-glow" style="width:100%;margin-bottom:10px;" onclick="channelClicked=true">
-        <i class="fa-brands fa-telegram"></i> Join Official Channel
-      </a>
-      <button class="btn-rent" style="width:100%;padding:11px;background:#e2e8f0;color:#0f172a;" onclick="verifyJoin()">Verify Join</button>
+  <!-- Welcome Notice Modal (Skippable, no forced TG lock) -->
+  <div id="noticeModal">
+    <div class="modal-box">
+      <span class="step-chip" id="noticeStep">নোটিশ ১ / ৩</span>
+      <h3 id="noticeTitle" style="font-size:17px;font-weight:800;margin-bottom:8px;">PulseRent-এ স্বাগতম</h3>
+      <p id="noticeBody" style="font-size:13px;color:var(--ink-soft);line-height:1.6;margin-bottom:14px;"></p>
+      <div style="display:flex;gap:8px;">
+        <button class="btn btn-outline" style="flex:1;" onclick="closeNotice()">বন্ধ করুন</button>
+        <button class="btn btn-blue" style="flex:1;" id="noticeNextBtn" onclick="nextNotice()">Confirm (+৳20)</button>
+      </div>
     </div>
   </div>
 
   <header class="topbar">
-    <img src="pulserent-logo.png" alt="PulseRent" class="brand-logo-img" onerror="this.outerHTML='<span class=\'font-tech\' style=\'font-weight:800;font-size:16px;color:#0284c7;\'>PULSERENT</span>'">
-    <div class="header-actions">
-      <button class="header-pending" onclick="go('pending')">
-        <i class="fa-solid fa-clock-rotate-left"></i> Pending (<span id="pendingCount">0</span>)
-      </button>
-      <a href="https://t.me/PulseRentSupport_bot" target="_blank" class="header-pill">Support</a>
+    <img src="file_00000000371c9211b40add94ac5b9bc7.png" alt="PulseRent" class="brand-logo" onerror="this.outerHTML='<span class=\'font-tech\' style=\'font-weight:800;color:#0b63f6;\'>PULSERENT</span>'">
+    <div class="top-actions">
+      <button class="pill-btn pill-dark" onclick="shareApp()"><i class="fa-solid fa-share-nodes"></i> Share</button>
+      <button class="pill-btn pill-blue" onclick="go('orders')">Pending (<span id="pendingBadge">0</span>)</button>
     </div>
   </header>
 
   <main class="container">
 
-    <!-- HOME -->
+    <!-- HOME / WALLET -->
     <section id="page-home" class="page active">
-      <div class="card">
-        <div class="card-title"><span>PulseRent — সম্পূর্ণ গাইড ও নোটিশ</span></div>
-
-        <div class="detail-box">
-          <div class="detail-head"><i class="fa-solid fa-circle-check"></i> কী চালু আছে</div>
-          <p><strong>Wingo</strong> ও <strong>Aviator</strong> প্যানেল চালু আছে। বিস্তারিত প্যাকেজ ও রেট সংশ্লিষ্ট ট্যাবে দেখা যাবে।</p>
+      <div class="card-dark">
+        <div class="wallet-top">
+          <div>
+            <div style="font-size:11.5px;color:#cbd5e1;font-weight:700;">WALLET BALANCE</div>
+            <div class="wallet-bal">৳<span id="walletBal">0</span></div>
+            <div class="wallet-sub">সর্বনিম্ন ডিপোজিট ৳100 • সর্বনিম্ন প্যানেল ৳80</div>
+          </div>
+          <button class="btn btn-blue btn-sm" onclick="openNotice()">নোটিশ</button>
         </div>
-
-        <div class="detail-box">
-          <div class="detail-head"><i class="fa-solid fa-circle-xmark"></i> কী বন্ধ আছে</div>
-          <p><strong>Crash, WinBox ও Binary</strong> সার্ভার আপাতত মেইনটেনেন্সে বন্ধ আছে।</p>
-        </div>
-
-        <div class="detail-box">
-          <div class="detail-head"><i class="fa-solid fa-money-bill-transfer"></i> পেমেন্ট নিয়ম</div>
-          <p><strong>Nagad</strong> ও <strong>Rocket</strong> চালু আছে—উভয় মাধ্যমেই <strong>Send Money</strong> অথবা <strong>Cash Out</strong> করতে পারবেন। bKash ও Binance বন্ধ। সঠিক শেষ ৪ সংখ্যা, TrxID ও স্ক্রিনশট দিতে হবে।</p>
-        </div>
-
-        <div class="detail-box">
-          <div class="detail-head"><i class="fa-solid fa-headset"></i> সমস্যা হলে কী করবেন</div>
-          <p>সাধারণ প্রশ্নে <strong>Live Support Bot</strong> এবং জরুরি প্রয়োজনে <strong>Admin 1</strong> বা <strong>Admin 2</strong>-এ যোগাযোগ করুন।</p>
-        </div>
-
-        <div class="hero-grid" style="margin-top:12px;">
-          <button class="btn-glow" onclick="go('panels')"><i class="fa-solid fa-layer-group"></i> Hack প্যানেল</button>
-          <button class="btn-warm" onclick="go('deposit')"><i class="fa-solid fa-wallet"></i> ডিপোজিট</button>
+        <div class="wallet-grid">
+          <button class="w-btn primary" onclick="go('deposit')"><i class="fa-solid fa-plus"></i> Deposit</button>
+          <button class="w-btn" onclick="go('panels')"><i class="fa-solid fa-bolt"></i> Rent Key</button>
+          <button class="w-btn" onclick="go('orders')"><i class="fa-solid fa-key"></i> My Keys</button>
         </div>
       </div>
 
+      <div class="bonus-strip">
+        <p><strong>বোনাস অফার:</strong> নোটিশ কনফার্মে <strong>৳২০</strong> ওয়েলকাম বোনাস; অফিসিয়াল চ্যানেলে জয়েন ক্লেইমে <strong>+৳৩০</strong>।</p>
+        <button class="btn btn-blue btn-sm" id="tgClaimBtn" onclick="claimTgBonus()">Claim</button>
+      </div>
+
       <div class="card">
-        <div class="card-title"><span>প্যানেল ও প্যাকেজ রেট</span></div>
+        <div class="card-head">
+          <div class="card-title">ক্যাশব্যাক স্ল্যাব (Exact Slab)</div>
+          <span style="font-size:11px;color:var(--ink-soft);font-weight:700;">খুচরায় বোনাস নেই</span>
+        </div>
+        <div class="slab-item"><span>৳100 Deposit</span><span class="slab-tag">+৳20 Cashback</span></div>
+        <div class="slab-item"><span>৳200 Deposit</span><span class="slab-tag">+৳50 Cashback</span></div>
+        <div class="slab-item"><span>৳500 Deposit</span><span class="slab-tag">+৳150 Cashback</span></div>
+        <div class="slab-item"><span>৳700 Deposit</span><span class="slab-tag">+৳230 Cashback</span></div>
+        <div class="slab-item"><span>৳1000 Deposit</span><span class="slab-tag">+৳350 Cashback</span></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><div class="card-title">জনপ্রিয় প্যানেল</div></div>
         <div id="homePanels"></div>
       </div>
     </section>
 
-    <!-- HACK -->
+    <!-- PANELS -->
     <section id="page-panels" class="page">
       <div class="card">
-        <div class="card-title"><span>Hack প্যানেল ক্যাটাগরি</span></div>
+        <div class="card-head"><div class="card-title">Hack প্যানেল (Wallet Purchase)</div></div>
         <div class="tabs">
-          <button class="tab active" onclick="setCat('wingo', this)">Wingo</button>
+          <button class="tab active" onclick="setCat('wingo', this)">Wingo (৳80–৳350)</button>
           <button class="tab" onclick="setCat('aviator', this)">Aviator</button>
           <button class="tab" onclick="setCat('crash', this)">Crash</button>
           <button class="tab" onclick="setCat('winbox', this)">WinBox</button>
           <button class="tab" onclick="setCat('binary', this)">Binary</button>
         </div>
-        <div id="allPanels"></div>
-
-        <div id="catDemos" class="demo-wrap">
-          <div class="demo-grid" id="demoGrid"></div>
-        </div>
-
-        <div id="offlineBox" class="offline" style="display:none;">
-          <i class="fa-solid fa-server" style="font-size:26px;display:block;margin-bottom:6px;"></i>
-          <span id="offlineTxt">সার্ভার আপাতত বন্ধ আছে</span>
-        </div>
+        <div id="panelList"></div>
+        <div id="offlineNote" style="display:none;text-align:center;padding:22px;background:#fef2f2;color:#991b1b;border-radius:14px;font-weight:800;font-size:13px;"></div>
       </div>
     </section>
 
-    <!-- DEPOSIT -->
+    <!-- DEPOSIT CHECKOUT -->
     <section id="page-deposit" class="page">
       <div class="card">
-        <div class="selected-banner">
-          <div>
-            <div style="font-size:11px;color:var(--muted);font-weight:700;">সিলেক্টেড প্যানেল</div>
-            <strong id="selPanelName" style="font-size:15px;">Wingo-Lite-40</strong>
+        <div class="card-head"><div class="card-title">Deposit Checkout</div></div>
+
+        <div class="method-grid">
+          <div class="m-tile active" id="m-Nagad" onclick="pickMethod('Nagad', true)"><span class="m-badge m-on">ON</span>Nagad</div>
+          <div class="m-tile" id="m-Rocket" onclick="pickMethod('Rocket', true)"><span class="m-badge m-on">ON</span>Rocket</div>
+          <div class="m-tile" id="m-TON" onclick="pickMethod('TON', true)"><span class="m-badge m-on">TON W5</span>Crypto TON</div>
+          <div class="m-tile off" onclick="pickMethod('bKash', false)"><span class="m-badge m-off">OFF</span>bKash</div>
+        </div>
+
+        <div id="fiatBox">
+          <div class="addr-line">
+            <div>
+              <div style="font-size:10.5px;color:var(--ink-soft);font-weight:700;"><span id="mLabel">Nagad</span> (Send Money / Cash Out)</div>
+              <div class="addr-text">01915192208</div>
+            </div>
+            <button class="btn btn-blue btn-sm" onclick="copyText('01915192208')">Copy</button>
           </div>
-          <div style="text-align:right;">
-            <div id="selPanelTime" style="font-size:11.5px;color:#0369a1;font-weight:700;">40 Min</div>
-            <strong id="selPanelPrice" style="font-size:17px;color:#059669;">৳40</strong>
+        </div>
+
+        <div id="tonBox" style="display:none;">
+          <div class="qr-box">
+            <img src="Screenshot_20261225-221455~2.jpg" alt="TON QR Code">
+            <div style="font-size:11.5px;color:var(--ink-soft);font-weight:700;">শুধু TON (W5) নেটওয়ার্কে পাঠান</div>
+          </div>
+          <div class="addr-line">
+            <div class="addr-text" id="tonAddrText">UQAk...MmuZWs</div>
+            <button class="btn btn-blue btn-sm" onclick="copyTonAddr()">Copy</button>
           </div>
         </div>
 
-        <div class="pay-grid">
-          <div class="pay-tile active" id="pay-Nagad" onclick="pickPay('Nagad', true)"><span class="badge on">ON</span>Nagad</div>
-          <div class="pay-tile" id="pay-Rocket" onclick="pickPay('Rocket', true)"><span class="badge on">ON</span>Rocket</div>
-          <div class="pay-tile off" onclick="pickPay('bKash', false)"><span class="badge off">OFF</span>bKash</div>
-          <div class="pay-tile off" onclick="pickPay('Binance', false)"><span class="badge off">OFF</span>Binance</div>
-        </div>
-
-        <div class="mode-box" id="modeRule">
-          <strong>Nagad নিয়ম:</strong> আপনি Nagad-এ <strong>Cash Out</strong> অথবা <strong>Send Money</strong> দুটোই করতে পারবেন।
-        </div>
-
-        <div class="num-box">
-          <div>
-            <div style="font-size:11px;color:var(--muted);"><span id="payLabel">Nagad</span> Number</div>
-            <strong style="font-size:17px;">01915192208</strong>
-          </div>
-          <button class="btn-rent" onclick="copyNum()">Copy</button>
-        </div>
-
-        <form id="depForm" onsubmit="sendProof(event)">
+        <form id="depForm" onsubmit="submitDeposit(event)">
           <div class="fg">
-            <label>টাকার পরিমাণ (BDT)</label>
-            <input type="number" id="amt" class="fc" value="40" min="40" required>
+            <label>ডিপোজিট অ্যামাউন্ট (সর্বনিম্ন ৳100)</label>
+            <select id="depAmt" class="fc" onchange="updateSlabPreview()">
+              <option value="100">৳100 (ক্যাশব্যাক +৳20 → মোট ৳120)</option>
+              <option value="200">৳200 (ক্যাশব্যাক +৳50 → মোট ৳250)</option>
+              <option value="500">৳500 (ক্যাশব্যাক +৳150 → মোট ৳650)</option>
+              <option value="700">৳700 (ক্যাশব্যাক +৳230 → মোট ৳930)</option>
+              <option value="1000">৳1000 (ক্যাশব্যাক +৳350 → মোট ৳1350)</option>
+              <option value="150">৳150 (খুচরা — ক্যাশব্যাক ৳0)</option>
+            </select>
           </div>
           <div class="fg">
-            <label>নাম্বারের শেষ ৪ সংখ্যা</label>
-            <input type="text" id="last4" class="fc" placeholder="যেমন: 2208" maxlength="4" inputmode="numeric" required>
+            <label>Last 4 Digit / TON Sender Tag</label>
+            <input type="text" id="depRef" class="fc" placeholder="যেমন: 2208 বা UQ..." required>
           </div>
           <div class="fg">
-            <label>Transaction ID</label>
-            <input type="text" id="trx" class="fc" placeholder="যেমন: 8TX92K4L" required>
+            <label>Transaction ID / Tx Hash</label>
+            <input type="text" id="depTrx" class="fc" placeholder="যেমন: 8TX92K4L" required>
           </div>
           <div class="fg">
             <label>স্ক্রিনশট (JPG/PNG)</label>
-            <label class="upload" for="proofImg">
-              <i class="fa-solid fa-cloud-arrow-up" style="font-size:20px;color:var(--blue);display:block;margin-bottom:4px;"></i>
-              <span id="imgName">স্ক্রিনশট সিলেক্ট করুন</span>
-              <input type="file" id="proofImg" accept="image/jpeg,image/png" onchange="setImgName(this)" required>
-            </label>
+            <input type="file" id="depImg" class="fc" accept="image/jpeg,image/png" required>
           </div>
-          <button type="submit" class="btn-glow" id="sendBtn" style="width:100%;">
-            <i class="fa-solid fa-paper-plane"></i> Submit Deposit Proof
-          </button>
+          <button type="submit" class="btn btn-blue" id="depBtn" style="width:100%;">Submit Deposit Proof</button>
         </form>
       </div>
     </section>
 
-    <!-- PENDING / HISTORY -->
-    <section id="page-pending" class="page">
+    <!-- ORDERS / KEYS -->
+    <section id="page-orders" class="page">
       <div class="card">
-        <div class="card-title"><span>Pending & History</span></div>
-        <div id="pendingList"></div>
-      </div>
-    </section>
-
-    <!-- SUPPORT -->
-    <section id="page-support" class="page">
-      <div class="card">
-        <div class="card-title"><span>সাপোর্ট সেন্টার</span></div>
-
-        <a href="https://t.me/PulseRentSupport_bot" target="_blank" class="sup-btn sup-bot">
-          <span><i class="fa-solid fa-robot"></i> Live Support Bot</span>
-          <i class="fa-solid fa-chevron-right"></i>
-        </a>
-        <div class="sup-note">সাধারণ প্রশ্ন ও মেসেজের জন্য লাইভ সাপোর্ট বট।</div>
-
-        <a href="https://t.me/PulseRentADM01" target="_blank" class="sup-btn sup-adm1">
-          <span><i class="fa-solid fa-user-shield"></i> Admin 1</span>
-          <i class="fa-solid fa-chevron-right"></i>
-        </a>
-        <a href="https://t.me/PulseRentADM02" target="_blank" class="sup-btn sup-adm2">
-          <span><i class="fa-solid fa-user-tie"></i> Admin 2</span>
-          <i class="fa-solid fa-chevron-right"></i>
-        </a>
-        <div class="sup-note">জরুরি প্রয়োজন বা Key/অ্যাক্সেস সমস্যায় অ্যাডমিনে যোগাযোগ করুন।</div>
-
-        <a href="https://t.me/PulseRentOfficial" target="_blank" class="sup-btn sup-chan">
-          <span><i class="fa-brands fa-telegram"></i> Official Channel</span>
-          <i class="fa-solid fa-chevron-right"></i>
-        </a>
-        <div class="sup-note">নতুন প্যানেল ও আপডেট পেতে অফিসিয়াল চ্যানেলে যুক্ত থাকুন।</div>
+        <div class="card-head"><div class="card-title">Pending Deposits & Rental Keys</div></div>
+        <div id="ordersList"></div>
       </div>
     </section>
 
     <!-- STATS -->
     <section id="page-stats" class="page">
       <div class="card">
-        <div id="spotlightCard"></div>
-        <div id="recentCards"></div>
+        <div class="card-head"><div class="card-title">Live Stats</div></div>
+        <div id="spotBox"></div>
+        <div id="miniBox"></div>
       </div>
     </section>
 
   </main>
 
   <nav class="nav">
-    <div class="nav-btn active" id="nav-home" onclick="go('home')"><i class="fa-solid fa-house"></i><span>Home</span></div>
-    <div class="nav-btn" id="nav-panels" onclick="go('panels')"><i class="fa-solid fa-shield-halved"></i><span>Hack</span></div>
-    <div class="nav-btn" id="nav-deposit" onclick="go('deposit')"><i class="fa-solid fa-wallet"></i><span>Deposit</span></div>
-    <div class="nav-btn" id="nav-support" onclick="go('support')"><i class="fa-solid fa-headset"></i><span>Support</span></div>
+    <div class="nav-btn active" id="nav-home" onclick="go('home')"><i class="fa-solid fa-wallet"></i><span>Wallet</span></div>
+    <div class="nav-btn" id="nav-panels" onclick="go('panels')"><i class="fa-solid fa-shield-halved"></i><span>Panels</span></div>
+    <div class="nav-btn" id="nav-deposit" onclick="go('deposit')"><i class="fa-solid fa-plus-circle"></i><span>Deposit</span></div>
+    <div class="nav-btn" id="nav-orders" onclick="go('orders')"><i class="fa-solid fa-key"></i><span>Keys</span></div>
     <div class="nav-btn" id="nav-stats" onclick="go('stats')"><i class="fa-solid fa-chart-simple"></i><span>Stats</span></div>
   </nav>
 
-  <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <script>
-    const tg = window.Telegram && window.Telegram.WebApp;
-    if (tg) {
-      tg.ready();
-      tg.expand();
-    }
-
     const CHECK_BOT_TOKEN = "9148834465:AAEA2dN2D_0cQ9AuLmefEjdrJ63yfz4aLBg";
     const ADMIN_CHAT_ID = "7496172324";
-    const WORLD_STEP_SEC = 3;
+    const TON_FULL_ADDRESS = "PASTE_FULL_TON_W5_ADDRESS_HERE";
+    const WORLD_STEP_SEC = 4;
     const TOTAL_WAIT_SEC = 600;
     const ALERT_AFTER_SEC = 240;
 
+    const CASHBACK_SLABS = { 100: 20, 200: 50, 500: 150, 700: 230, 1000: 350 };
+
     const panelsByCat = {
       wingo: [
-        { id: "w1", cat: "Wingo", label: "1", cls: "b1", name: "Wingo-Lite-40", mins: "40 Min", price: 40, url: "https://stteam88.github.io/ST-TEAM-X1/" },
-        { id: "w2", cat: "Wingo", label: "2", cls: "b2", name: "Wingo-Plus-70", mins: "70 Min", price: 60, url: "https://stteam88.github.io/ST-TEAM-X2/" },
-        { id: "w3", cat: "Wingo", label: "3", cls: "b3", name: "Wingo-Pro-110", mins: "110 Min", price: 100, url: "https://stteam88.github.io/ST-TEAM-X3/" },
-        { id: "w4", cat: "Wingo", label: "4", cls: "b4", name: "Wingo-Max-160", mins: "160 Min", price: 150, url: "https://stteam88.github.io/ST-TEAM-X4/" },
-        { id: "w5", cat: "Wingo", label: "5", cls: "b5", name: "Wingo-Ultra-240", mins: "240 Min", price: 200, url: "https://stteam88.github.io/ST-TEAM-X5/" }
+        { id: "w1", cat: "Wingo", label: "1", cls: "b1", name: "Wingo-Lite-80", mins: "60 Min", price: 80, url: "https://stteam88.github.io/ST-TEAM-X1/" },
+        { id: "w2", cat: "Wingo", label: "2", cls: "b2", name: "Wingo-Plus-130", mins: "100 Min", price: 130, url: "https://stteam88.github.io/ST-TEAM-X2/" },
+        { id: "w3", cat: "Wingo", label: "3", cls: "b3", name: "Wingo-Pro-190", mins: "150 Min", price: 190, url: "https://stteam88.github.io/ST-TEAM-X3/" },
+        { id: "w4", cat: "Wingo", label: "4", cls: "b4", name: "Wingo-Max-260", mins: "210 Min", price: 260, url: "https://stteam88.github.io/ST-TEAM-X4/" },
+        { id: "w5", cat: "Wingo", label: "5", cls: "b5", name: "Wingo-Ultra-350", mins: "300 Min", price: 350, url: "https://stteam88.github.io/ST-TEAM-X5/" }
       ],
       aviator: [
         { id: "a1", cat: "Aviator", isPlane: true, name: "Aviator-Core-15", mins: "15 Min", price: 80, url: "https://stteam88.github.io/CRASH-COREV1/" },
         { id: "a2", cat: "Aviator", isPlane: true, name: "Aviator-Core-30", mins: "30 Min", price: 180, url: "https://stteam88.github.io/CRASH-COREV1/" },
         { id: "a3", cat: "Aviator", isPlane: true, name: "Aviator-Core-60", mins: "60 Min", price: 300, url: "https://stteam88.github.io/CRASH-COREV1/" }
       ],
-      crash: [],
-      winbox: [],
-      binary: []
+      crash: [], winbox: [], binary: []
     };
 
-    const demosByCat = {
-      wingo: [
-        "IMG_20261223_062333_276.jpg",
-        "IMG_20261223_062818_037.jpg",
-        "IMG_20261223_062824_040.jpg",
-        "IMG_20261223_062829_791.jpg",
-        "Screenshot_20261223-062946.png",
-        "Screenshot_20261223-063015.png",
-        "Screenshot_20261223-063028.png",
-        "Screenshot_20261223-063035.png",
-        "Screenshot_20261223-063046.png"
-      ],
-      aviator: [
-        "New Project 15 [A27B6C9].png",
-        "Screenshot_20261224-191802.png"
-      ]
-    };
-
-    const allPanelsList = [...panelsByCat.wingo, ...panelsByCat.aviator];
+    const allPanels = [...panelsByCat.wingo, ...panelsByCat.aviator];
     const prefixes = ["017", "018", "019", "016", "013", "014"];
-    const methods = ["Nagad • Send Money / Cash Out", "Rocket • Send Money / Cash Out"];
+    const methods = ["Nagad", "Rocket", "TON"];
 
     let activeCat = "wingo";
-    let curPay = "Nagad";
-    let curPanel = panelsByCat.wingo[0];
-    let channelClicked = false;
-    let pendingOrders = JSON.parse(localStorage.getItem("pulserent_pending") || "[]");
+    let activeMethod = "Nagad";
+    let walletBal = Number(localStorage.getItem("pr_wallet") || "0");
+    let welcomeClaimed = localStorage.getItem("pr_welcome") === "1";
+    let tgClaimed = localStorage.getItem("pr_tg_bonus") === "1";
+    let orders = JSON.parse(localStorage.getItem("pr_orders") || "[]");
 
-    function mixHash(n, salt = 0) {
+    const notices = [
+      { title: "স্বাগতম PulseRent-এ", body: "এখন Telegram বাধ্যতামূলক নয়। কনফার্ম করলে ওয়ালেটে ৳২০ ওয়েলকাম বোনাস যুক্ত হবে।" },
+      { title: "Wallet & Cashback নিয়ম", body: "সর্বনিম্ন ডিপোজিট ৳১০০। ৳১০০, ৳২০০, ৳৫০০, ৳৭০০, ৳১০০০ স্ল্যাবে ক্যাশব্যাক পাবে; খুচরা অ্যামাউন্টে বোনাস নেই।" },
+      { title: "Key Delivery সিস্টেম", body: "ওয়ালেট ব্যালেন্স থেকে প্যানেল কিনলে অর্ডার Keys ট্যাবে যুক্ত হবে এবং ভেরিফিকেশনের পর Key আনলক হবে।" }
+    ];
+    let noticeIdx = 0;
+
+    function saveState() {
+      localStorage.setItem("pr_wallet", String(walletBal));
+      localStorage.setItem("pr_welcome", welcomeClaimed ? "1" : "0");
+      localStorage.setItem("pr_tg_bonus", tgClaimed ? "1" : "0");
+      localStorage.setItem("pr_orders", JSON.stringify(orders));
+    }
+
+    function openNotice() {
+      noticeIdx = 0;
+      renderNotice();
+      document.getElementById("noticeModal").classList.add("show");
+    }
+    function closeNotice() { document.getElementById("noticeModal").classList.remove("show"); }
+    function renderNotice() {
+      const n = notices[noticeIdx];
+      document.getElementById("noticeStep").textContent = `নোটিশ ${noticeIdx + 1} / ${notices.length}`;
+      document.getElementById("noticeTitle").textContent = n.title;
+      document.getElementById("noticeBody").textContent = n.body;
+      document.getElementById("noticeNextBtn").textContent = noticeIdx < notices.length - 1 ? "পরের নোটিশ" : (welcomeClaimed ? "সম্পন্ন" : "Confirm (+৳20)");
+    }
+    function nextNotice() {
+      if (noticeIdx < notices.length - 1) { noticeIdx++; renderNotice(); return; }
+      if (!welcomeClaimed) {
+        walletBal += 20;
+        welcomeClaimed = true;
+        saveState();
+        renderWallet();
+        toast("৳২০ ওয়েলকাম বোনাস ওয়ালেটে যুক্ত হয়েছে!");
+      }
+      closeNotice();
+    }
+
+    function claimTgBonus() {
+      window.open("https://t.me/PulseRentOfficial", "_blank");
+      if (!tgClaimed) {
+        walletBal += 30;
+        tgClaimed = true;
+        saveState();
+        renderWallet();
+        toast("চ্যানেল বোনাস +৳৩০ ওয়ালেটে যুক্ত হয়েছে!");
+      } else {
+        toast("Telegram বোনাস আগেই নেওয়া হয়েছে।");
+      }
+    }
+
+    function renderWallet() {
+      document.getElementById("walletBal").textContent = walletBal;
+      const btn = document.getElementById("tgClaimBtn");
+      btn.textContent = tgClaimed ? "Claimed" : "Claim (+৳30)";
+    }
+
+    function logoHtml(p) {
+      return p.isPlane
+        ? `<span class="plane"><i class="fa-solid fa-plane"></i></span>`
+        : `<span class="ball ${p.cls}">${p.label}</span>`;
+    }
+
+    function panelRowHtml(p) {
+      return `
+        <div class="panel-row">
+          <div class="panel-left">
+            ${logoHtml(p)}
+            <div class="panel-meta">
+              <h4>${p.name}</h4>
+              <span>${p.mins} • ৳${p.price}</span>
+            </div>
+          </div>
+          <div class="panel-actions">
+            <button class="btn btn-blue btn-sm" onclick="buyWithWallet('${p.id}')">Buy ৳${p.price}</button>
+            <a href="${p.url}" target="_blank" class="btn btn-outline btn-sm">Open</a>
+          </div>
+        </div>`;
+    }
+
+    function renderPanels() {
+      document.getElementById("homePanels").innerHTML = [...panelsByCat.wingo.slice(0, 2), panelsByCat.aviator[0]].map(panelRowHtml).join("");
+      const list = panelsByCat[activeCat] || [];
+      const note = document.getElementById("offlineNote");
+      if (!list.length) {
+        document.getElementById("panelList").innerHTML = "";
+        note.style.display = "block";
+        note.textContent = `${activeCat.toUpperCase()} সার্ভার আপাতত বন্ধ আছে`;
+      } else {
+        note.style.display = "none";
+        document.getElementById("panelList").innerHTML = list.map(panelRowHtml).join("");
+      }
+    }
+
+    function setCat(cat, btn) {
+      activeCat = cat;
+      document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+      btn.classList.add("active");
+      renderPanels();
+    }
+
+    function buyWithWallet(id) {
+      const p = allPanels.find(x => x.id === id);
+      if (!p) return;
+      if (walletBal < p.price) {
+        toast(`ব্যালেন্স কম (৳${walletBal})। অন্তত ৳${p.price} লাগবে—Deposit করুন।`);
+        go("deposit");
+        return;
+      }
+      walletBal -= p.price;
+      const code = "PR-" + Math.random().toString(36).substring(2, 7).toUpperCase();
+      orders.unshift({
+        type: "rental",
+        title: `${p.cat} • ${p.name} (${p.mins})`,
+        amt: p.price,
+        keyCode: code,
+        createdAt: Date.now()
+      });
+      saveState();
+      renderWallet();
+      renderOrders();
+      toast(`${p.name} কেনা হয়েছে! Keys ট্যাবে Key কোড দেখুন।`);
+      go("orders");
+    }
+
+    function pickMethod(name, ok) {
+      if (!ok) return toast("bKash সার্ভার বন্ধ/সমস্যায় আছে। Nagad, Rocket বা TON ব্যবহার করুন।");
+      activeMethod = name;
+      document.querySelectorAll(".m-tile").forEach(t => t.classList.remove("active"));
+      document.getElementById("m-" + name).classList.add("active");
+      document.getElementById("fiatBox").style.display = name === "TON" ? "none" : "block";
+      document.getElementById("tonBox").style.display = name === "TON" ? "block" : "none";
+      document.getElementById("mLabel").textContent = name;
+    }
+
+    function copyText(txt) {
+      navigator.clipboard?.writeText(txt);
+      toast("কপি হয়েছে: " + txt);
+    }
+    function copyTonAddr() {
+      if (TON_FULL_ADDRESS.includes("PASTE_")) return toast("কোডের TON_FULL_ADDRESS-এ তোমার পুরো W5 অ্যাড্রেস বসাও।");
+      copyText(TON_FULL_ADDRESS);
+    }
+    function updateSlabPreview() {}
+
+    async function submitDeposit(e) {
+      e.preventDefault();
+      const amt = Number(document.getElementById("depAmt").value);
+      const ref = document.getElementById("depRef").value.trim();
+      const trx = document.getElementById("depTrx").value.trim();
+      const file = document.getElementById("depImg").files[0];
+      if (!file) return toast("স্ক্রিনশট দিন।");
+
+      const cashback = CASHBACK_SLABS[amt] || 0;
+      const btn = document.getElementById("depBtn");
+      btn.disabled = true;
+      btn.textContent = "পাঠানো হচ্ছে...";
+
+      const fd = new FormData();
+      fd.append("chat_id", ADMIN_CHAT_ID);
+      fd.append("photo", file);
+      fd.append("caption", `🔔 *PulseRent Deposit*\nMethod: ${activeMethod}\nAmount: ৳${amt}\nCashback Slab: +৳${cashback}\nRef: \`${ref}\`\nTrx: \`${trx}\``);
+      fd.append("parse_mode", "Markdown");
+      try { await fetch(`https://api.telegram.org/bot${CHECK_BOT_TOKEN}/sendPhoto`, { method: "POST", body: fd }); } catch {}
+
+      orders.unshift({
+        type: "deposit",
+        title: `${activeMethod} Deposit • ৳${amt} (+৳${cashback} CB)`,
+        amt, cashback, ref, trx,
+        createdAt: Date.now()
+      });
+      saveState();
+      document.getElementById("depForm").reset();
+      btn.disabled = false;
+      btn.textContent = "Submit Deposit Proof";
+      renderOrders();
+      toast("ডিপোজিট প্রুফ পাঠানো হয়েছে। ১০ মিনিট টাইমার শুরু।");
+      go("orders");
+    }
+
+    function renderOrders() {
+      const now = Date.now();
+      let pendingCount = 0;
+
+      const html = orders.map(o => {
+        if (o.type === "rental") {
+          return `
+            <div class="order-card">
+              <div style="display:flex;justify-content:space-between;font-weight:800;font-size:13px;">
+                <span>${o.title}</span><span style="color:var(--ok);">ACTIVE</span>
+              </div>
+              <div class="key-pill">
+                <strong style="font-size:12.5px;color:var(--blue-deep);">Key: ${o.keyCode}</strong>
+                <button class="btn btn-blue btn-sm" onclick="copyText('${o.keyCode}')">Copy</button>
+              </div>
+            </div>`;
+        }
+
+        const elapsed = Math.floor((now - o.createdAt) / 1000);
+        const rem = Math.max(0, TOTAL_WAIT_SEC - elapsed);
+        if (rem <= 0) {
+          return `
+            <div class="order-card rejected">
+              <div style="display:flex;justify-content:space-between;font-weight:800;font-size:13px;">
+                <span>${o.title}</span><span style="color:var(--danger);">DELETED</span>
+              </div>
+              <div class="alert-red">১০ মিনিট শেষ। ভুল তথ্য দেওয়ার কারণে অর্ডারটি রিজেক্ট ও ডিলিট করা হয়েছে।</div>
+            </div>`;
+        }
+        pendingCount++;
+        const m = String(Math.floor(rem / 60)).padStart(2, "0");
+        const s = String(rem % 60).padStart(2, "0");
+        const warn4 = elapsed >= ALERT_AFTER_SEC;
+
+        return `
+          <div class="order-card">
+            <div style="display:flex;justify-content:space-between;font-weight:800;font-size:13px;">
+              <span>${o.title}</span><span style="color:var(--warn);">${m}:${s}</span>
+            </div>
+            <div style="font-size:12px;color:var(--ink-soft);margin-top:4px;">Ref: ${o.ref} • Trx: ${o.trx}</div>
+            ${warn4
+              ? `<div class="alert-red">ভুল তথ্য দিয়ে থাকলে সমস্যা হয়েছে—দয়া করে সঠিক তথ্য দিয়ে যাচাই করুন বা Support-এ যোগাযোগ করুন।</div>`
+              : `<div style="font-size:11.5px;color:var(--blue-deep);margin-top:6px;font-weight:700;">যাচাই হলে ৳${o.amt + (o.cashback || 0)} ওয়ালেটে যুক্ত হবে।</div>`
+            }
+          </div>`;
+      }).join("");
+
+      document.getElementById("pendingBadge").textContent = pendingCount;
+      document.getElementById("ordersList").innerHTML = html || `<div style="text-align:center;padding:24px;color:var(--ink-soft);font-size:13px;">কোনো অর্ডার বা Key নেই।</div>`;
+    }
+
+    function mixHash(n, salt) {
       let x = (Number(n) ^ (salt * 0x9e3779b9)) >>> 0;
       x = Math.imul(x ^ (x >>> 16), 0x85ebca6b) >>> 0;
       x = Math.imul(x ^ (x >>> 13), 0xc2b2ae35) >>> 0;
       return (x ^ (x >>> 16)) >>> 0;
     }
 
-    function renderLogo(p, mini = false) {
-      if (p.isPlane) {
-        return `<span class="${mini ? "mini-logo-plane" : "plane-logo"}"><i class="fa-solid fa-plane"></i></span>`;
-      }
-      return `<span class="${mini ? "mini-logo-ball" : "ball"} ${p.cls}">${p.label}</span>`;
-    }
-
-    function renderPanelCard(p) {
-      return `
-        <div class="panel-item">
-          <div class="panel-left">
-            ${renderLogo(p, false)}
-            <div class="panel-meta">
-              <h4>${p.name}</h4>
-              <div class="panel-rate">${p.mins} • ৳${p.price}</div>
-            </div>
-          </div>
-          <div class="panel-actions">
-            <button class="btn-rent" onclick="rentPanel('${p.id}')">Rent ৳${p.price}</button>
-            <a href="${p.url}" target="_blank" class="btn-pop">Open</a>
-          </div>
-        </div>`;
-    }
-
-    function renderDemos(cat) {
-      const files = demosByCat[cat] || [];
-      const wrap = document.getElementById("catDemos");
-      if (!files.length) {
-        wrap.style.display = "none";
-        document.getElementById("demoGrid").innerHTML = "";
-        return;
-      }
-      wrap.style.display = "block";
-      document.getElementById("demoGrid").innerHTML = files.map((file, i) => `
-        <div class="demo-card" onclick="handleDemoClick(this, '${encodeURIComponent(file)}')">
-          <img src="${encodeURI(file)}" alt="" onload="this.dataset.ok='1'" onerror="showDemoMissing(this, ${i + 1})">
-        </div>`).join("");
-    }
-
-    function showDemoMissing(img, num) {
-      const card = img.parentElement;
-      img.remove();
-      card.innerHTML = `<div class="demo-missing">Demo ${num}<br>লোড হয়নি</div>`;
-    }
-
-    function handleDemoClick(card, encodedFile) {
-      const img = card.querySelector("img");
-      if (img && img.dataset.ok === "1") openLb(decodeURIComponent(encodedFile));
-      else toast("ছবিটি এখনো লোড হয়নি।");
-    }
-
-    function openLb(src) {
-      document.getElementById("lbImg").src = encodeURI(src);
-      document.getElementById("lightbox").classList.add("show");
-    }
-
-    function closeLb() {
-      document.getElementById("lightbox").classList.remove("show");
-    }
-
-    function getWorldOrderNumber(offset = 0) {
-      return Math.floor(Date.now() / 1000 / WORLD_STEP_SEC) + offset;
-    }
-
-    function makeFeedItem(orderNo) {
-      const hPanel = mixHash(orderNo, 11);
-      const hPhone = mixHash(orderNo, 37);
-      const hMethod = mixHash(orderNo, 73);
-
-      const p = allPanelsList[hPanel % allPanelsList.length];
-      const pre = prefixes[hPhone % prefixes.length];
-      const last3 = String(100 + ((hPhone >>> 8) % 900));
-      const method = methods[hMethod % methods.length];
-      return { orderNo, phone: `${pre}****${last3}`, p, method };
-    }
-
-    function renderPanels() {
-      const homeList = [...panelsByCat.wingo, panelsByCat.aviator[0]];
-      document.getElementById("homePanels").innerHTML = homeList.map(renderPanelCard).join("");
-      applyCatView(activeCat);
-      renderStats();
-      renderPending();
-    }
-
-    function applyCatView(cat) {
-      activeCat = cat;
-      const list = panelsByCat[cat] || [];
-      const hasPanels = list.length > 0;
-
-      document.getElementById("allPanels").style.display = hasPanels ? "block" : "none";
-      document.getElementById("allPanels").innerHTML = hasPanels ? list.map(renderPanelCard).join("") : "";
-      document.getElementById("offlineBox").style.display = hasPanels ? "none" : "block";
-      document.getElementById("offlineTxt").textContent = `${cat.toUpperCase()} সার্ভার আপাতত বন্ধ আছে`;
-      renderDemos(cat);
-    }
-
     function renderStats() {
-      const curNo = getWorldOrderNumber(0);
-      const cur = makeFeedItem(curNo);
-      document.getElementById("spotlightCard").innerHTML = `
-        <div class="spotlight-card">
-          <div class="spot-top">
-            <span class="spot-tag">ORDER #${cur.orderNo}</span>
-            <strong style="color:#059669;font-size:15px;">৳${cur.p.price}</strong>
+      if (!document.getElementById("page-stats").classList.contains("active")) return;
+      const base = Math.floor(Date.now() / 1000 / WORLD_STEP_SEC);
+      const make = (no) => {
+        const p = allPanels[mixHash(no, 11) % allPanels.length];
+        const pre = prefixes[mixHash(no, 37) % prefixes.length];
+        const last3 = 100 + (mixHash(no, 73) % 900);
+        const m = methods[mixHash(no, 97) % methods.length];
+        return { no, phone: `${pre}****${last3}`, p, m };
+      };
+      const cur = make(base);
+      document.getElementById("spotBox").innerHTML = `
+        <div class="spot-card">
+          <div style="display:flex;justify-content:space-between;font-weight:800;font-size:12px;">
+            <span style="color:var(--blue);">ORDER #${cur.no}</span><span style="color:var(--ok);">৳${cur.p.price}</span>
           </div>
-          <div class="spot-phone">${cur.phone}</div>
-          <div class="spot-meta">
-            ${renderLogo(cur.p, true)}
-            <span class="chip">${cur.p.cat} • ${cur.p.name} (${cur.p.mins})</span>
-            <span class="chip">${cur.method}</span>
+          <div style="font-size:17px;font-weight:800;margin:4px 0;">${cur.phone}</div>
+          <div style="display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;">
+            ${logoHtml(cur.p)} <span>${cur.p.name} • ${cur.m}</span>
           </div>
         </div>`;
-
-      const prevItems = [1, 2, 3, 4, 5].map(k => makeFeedItem(curNo - k));
-      document.getElementById("recentCards").innerHTML = prevItems.map(b => `
-        <div class="mini-card">
-          <div class="mini-left">
-            ${renderLogo(b.p, true)}
-            <span>#${b.orderNo} • ${b.phone} • ${b.p.name}</span>
-          </div>
-          <div class="mini-right" style="color:#059669;">${b.method.split(" • ")[0]} • ৳${b.p.price}</div>
-        </div>`).join("");
-    }
-
-    function renderPending() {
-      const now = Date.now();
-      let activeCount = 0;
-
-      const html = pendingOrders.map(o => {
-        const elapsed = Math.floor((now - o.createdAt) / 1000);
-        const rem = Math.max(0, TOTAL_WAIT_SEC - elapsed);
-        const m = String(Math.floor(rem / 60)).padStart(2, "0");
-        const s = String(rem % 60).padStart(2, "0");
-
-        if (rem <= 0) {
-          return `
-            <div class="pending-card rejected">
-              <div class="pending-top">
-                <strong>${o.panelName} • ৳${o.amt}</strong>
-                <span class="rejected-badge">REJECTED / DELETED</span>
-              </div>
-              <div class="alert-box">
-                ১০ মিনিটের সময় শেষ হয়েছে। ভুল তথ্য দেওয়ার কারণে অর্ডারটি রিজেক্ট ও ডিলিট করা হয়েছে। প্রয়োজনে Admin / Support-এ যোগাযোগ করুন।
-              </div>
-            </div>`;
-        }
-
-        activeCount++;
-        const showAlert = elapsed >= ALERT_AFTER_SEC;
-
-        return `
-          <div class="pending-card">
-            <div class="pending-top">
-              <strong>${o.panelName} • ৳${o.amt}</strong>
-              <span class="pending-badge">PENDING</span>
-            </div>
-            <div class="pending-notice">
-              ${o.method} • Last 4: <strong>${o.last4}</strong> • TrxID: <strong>${o.trx}</strong><br>
-              ১০ মিনিটের মধ্যে অ্যাডমিন যাচাই করে Key Unlock হবে। বাকি সময়: <strong>${m}:${s}</strong>
-            </div>
-            ${showAlert
-              ? `<div class="alert-box">
-                  ভুল তথ্য দিয়ে থাকলে সমস্যা হয়েছে—দয়া করে সঠিক তথ্য দিয়ে আবার চেষ্টা করুন অথবা Admin / Support সেন্টারে যোগাযোগ করুন।
-                </div>`
-              : `<div class="key-box">
-                  <span style="font-size:12.5px;font-weight:800;color:#0369a1;">Key Unlock</span>
-                  <button class="key-btn" onclick="toast('১০ মিনিটের মধ্যে আপনার পেমেন্ট যাচাই করে Key দেওয়া হবে বা জানানো হবে।')">Unlock Key</button>
-                </div>`
-            }
-          </div>`;
+      document.getElementById("miniBox").innerHTML = [1,2,3,4,5].map(k => {
+        const r = make(base - k);
+        return `<div class="mini-row"><div style="display:flex;align-items:center;gap:8px;">${logoHtml(r.p)}<span>#${r.no} • ${r.phone} • ${r.p.name}</span></div><span style="color:var(--blue);">${r.m} • ৳${r.p.price}</span></div>`;
       }).join("");
-
-      document.getElementById("pendingCount").textContent = activeCount;
-      document.getElementById("pendingList").innerHTML = html ||
-        `<div class="offline">কোনো Pending প্যাকেজ নেই। Deposit থেকে সাবমিট করলে এখানে আসবে।</div>`;
-    }
-
-    function rentPanel(id) {
-      curPanel = allPanelsList.find(x => x.id === id) || panelsByCat.wingo[0];
-      document.getElementById("selPanelName").textContent = `${curPanel.cat} • ${curPanel.name}`;
-      document.getElementById("selPanelTime").textContent = curPanel.mins;
-      document.getElementById("selPanelPrice").textContent = `৳${curPanel.price}`;
-      document.getElementById("amt").value = curPanel.price;
-      document.getElementById("amt").min = curPanel.price;
-      go("deposit");
-      toast(`${curPanel.cat} — ${curPanel.name} (${curPanel.mins} • ৳${curPanel.price}) সিলেক্ট হয়েছে`);
-    }
-
-    if (localStorage.getItem("pulserent_verified") === "true") {
-      document.getElementById("tgLock").style.display = "none";
-    }
-
-    function verifyJoin() {
-      if (!channelClicked) return toast("আগে অফিসিয়াল চ্যানেলে জয়েন করুন!");
-      localStorage.setItem("pulserent_verified", "true");
-      document.getElementById("tgLock").style.display = "none";
-      toast("ভেরিফাই সফল!");
-    }
-
-    function toast(msg) {
-      const t = document.getElementById("toast");
-      t.textContent = msg;
-      t.classList.add("show");
-      setTimeout(() => t.classList.remove("show"), 3000);
     }
 
     function go(p) {
       document.querySelectorAll(".page").forEach(x => x.classList.remove("active"));
       document.querySelectorAll(".nav-btn").forEach(x => x.classList.remove("active"));
       document.getElementById("page-" + p).classList.add("active");
-      const nav = document.getElementById("nav-" + p);
-      if (nav) nav.classList.add("active");
+      document.getElementById("nav-" + p)?.classList.add("active");
+      if (p === "stats") renderStats();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function setCat(cat, btn) {
-      document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
-      btn.classList.add("active");
-      applyCatView(cat);
+    function shareApp() {
+      const url = location.href;
+      if (navigator.share) navigator.share({ title: "PulseRent", url }).catch(() => {});
+      else copyText(url);
     }
 
-    function pickPay(name, active) {
-      if (!active) return toast(`${name} সার্ভার বন্ধ আছে! Nagad বা Rocket ব্যবহার করুন।`);
-      curPay = name;
-      document.getElementById("payLabel").textContent = name;
-      document.querySelectorAll(".pay-tile").forEach(t => t.classList.remove("active"));
-      document.getElementById("pay-" + name).classList.add("active");
-      document.getElementById("modeRule").innerHTML =
-        `<strong>${name} নিয়ম:</strong> আপনি ${name}-এ <strong>Cash Out</strong> অথবা <strong>Send Money</strong> দুটোই করতে পারবেন।`;
+    function toast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2600);
     }
 
-    function copyNum() {
-      navigator.clipboard?.writeText("01915192208");
-      toast("নাম্বার কপি হয়েছে: 01915192208");
-    }
-
-    function setImgName(inp) {
-      if (inp.files && inp.files[0]) document.getElementById("imgName").textContent = inp.files[0].name;
-    }
-
-    async function sendProof(e) {
-      e.preventDefault();
-      const amt = document.getElementById("amt").value.trim();
-      const last4 = document.getElementById("last4").value.trim();
-      const trx = document.getElementById("trx").value.trim();
-      const file = document.getElementById("proofImg").files[0];
-
-      if (!/^\d{4}$/.test(last4)) return toast("ঠিক ৪ সংখ্যার লাস্ট নাম্বার দিন!");
-      if (!/^[a-zA-Z0-9]{6,}$/.test(trx)) return toast("সঠিক Transaction ID দিন!");
-      if (!file || !["image/jpeg", "image/png"].includes(file.type)) return toast("JPG/PNG স্ক্রিনশট দিন!");
-
-      const btn = document.getElementById("sendBtn");
-      btn.disabled = true;
-      btn.textContent = "লোড হচ্ছে...";
-
-      const fd = new FormData();
-      fd.append("chat_id", ADMIN_CHAT_ID);
-      fd.append("photo", file);
-      fd.append("caption", `🔔 *PulseRent Proof*\nCategory: ${curPanel.cat}\nPanel: ${curPanel.name} (${curPanel.mins})\nMethod: ${curPay} (Send Money / Cash Out)\nAmount: ${amt} BDT\nLast 4: \`${last4}\`\nTrxID: \`${trx}\``);
-      fd.append("parse_mode", "Markdown");
-
-      try {
-        await fetch(`https://api.telegram.org/bot${CHECK_BOT_TOKEN}/sendPhoto`, { method: "POST", body: fd });
-      } catch {}
-
-      pendingOrders.unshift({
-        panelName: `${curPanel.cat} • ${curPanel.name} (${curPanel.mins})`,
-        amt,
-        method: curPay,
-        last4,
-        trx,
-        createdAt: Date.now()
-      });
-      localStorage.setItem("pulserent_pending", JSON.stringify(pendingOrders));
-
-      document.getElementById("depForm").reset();
-      document.getElementById("amt").value = curPanel.price;
-      document.getElementById("imgName").textContent = "স্ক্রিনশট সিলেক্ট করুন";
-      btn.disabled = false;
-      btn.innerHTML = `<i class="fa-solid fa-paper-plane"></i> Submit Deposit Proof`;
-
-      renderPending();
-      toast("সাবমিট সম্পন্ন! Pending হিস্টোরিতে যাওয়া হচ্ছে...");
-      setTimeout(() => go("pending"), 900);
-    }
-
+    renderWallet();
     renderPanels();
-    setInterval(() => {
-      renderStats();
-      renderPending();
-    }, 1000);
+    renderOrders();
+    if (!welcomeClaimed) openNotice();
+    setInterval(() => { renderOrders(); renderStats(); }, 2000);
   </script>
 </body>
 </html>
